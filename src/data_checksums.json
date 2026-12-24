@@ -1,0 +1,13 @@
+{
+  "nab/machine_temperature_system_failure.csv": "92bf5b87fc7f9bba8ca0b7ec63ccaac8cb4a1371a258e8c29a10ae9c018d82a4",
+  "nab/combined_windows.json": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1",
+  "nab/combined_labels.json": "98724014c162fcfd4be605683517f194051a54e98756c53667bd33ddbc644d9b",
+  "nab/README.md": "1d32963e44a52323b44affff374a1222ebe5ef19ef8f7f6c6fd7a747aa52db30",
+  "nab/LICENSE.txt": "0a0b4d0b10cb1f7ed9ab2993ef93defc03447e6eba9daca1315dd32dae4877e3",
+  "kpi/phase2_train.csv.zip": "5611dec5c912353427ac28f6c6481126a485b1229d0ca9692dc3462aa9116081",
+  "kpi/phase2_ground_truth.hdf.zip": "308b0e58555ccdc71d852aa53d15be8f24d415fef599136763e3df3849e29bd2",
+  "kpi/LICENSE": "b4b00343c7c5eebf5c7748b8279de5dec09e2134e72552a23a51704e1610af84",
+  "mitbih/mit-bih-arrhythmia-database-1.0.0.zip": "47b26926927c11bd9174154d367c811afc1b186f650f8a205931ca8c520f0a87",
+  "nab/nyc_taxi.csv": "d8fa6f7f0734bf5c8be12c52a94e20a82664c397d9dec4449156bd453d32856d",
+  "nab/ec2_request_latency_system_failure.csv": "98378580aa80157e057c61d59d81daddccc6c65a2c0c800e3f01f603b8215c3f"
+}

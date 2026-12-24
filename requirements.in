@@ -1,0 +1,17 @@
+# Direct dependencies. requirements.txt holds the exact versions we tested.
+torch==2.14.1+cu130
+numpy
+pandas
+scipy
+scikit-learn
+stumpy
+matplotlib
+wfdb
+tables        # reads the KPI .hdf file
+pyyaml
+tqdm
+jupyterlab
+pytest
+onnx          # these three packages export and check the models for the app
+onnxscript
+onnxruntime

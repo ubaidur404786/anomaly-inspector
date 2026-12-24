@@ -1,0 +1,846 @@
+
+pytorch2.14.1+cu130:‡Ø
+ª	
+x
+val_22viewnode_Reshape_24"Reshape*
+	allowzero JŸ
+	namespace‘: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.0: torch.nn.modules.flatten.Unflatten/view: aten.view.defaultJ<
+!pkg.onnxscript.rewriter.rule_nameMaterializeReshapeShapeJ¥
+pkg.torch.onnx.class_hierarchy‚['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.flatten.Unflatten', 'aten.view.default']J˜
+pkg.torch.onnx.fx_node~%view : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%x, [%sym_size_int_1, 1, 288]), kwargs = {})JB
+pkg.torch.onnx.name_scopes$['', 'squeeze', 'squeeze.0', 'view']Jƒ
+pkg.torch.onnx.stack_traceäFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\flatten.py", line 130, in forward
+    return input.unflatten(self.dim, self.unflattened_size)
+õ	
+view
+squeeze.1.weight
+squeeze.1.biasconv1dnode_conv1d"Conv*
+kernel_shape@ *
+group *
+auto_pad"NOTSET *
+	dilations@ *
+strides@ *
+pads@@ J
+	namespace: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.1: torch.nn.modules.conv.Conv1d/conv1d: aten.conv1d.defaultJ 
+pkg.torch.onnx.class_hierarchy~['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']J·
+pkg.torch.onnx.fx_nodeœ%conv1d : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%view, %p_squeeze_1_weight, %p_squeeze_1_bias, [2], [3]), kwargs = {})JD
+pkg.torch.onnx.name_scopes&['', 'squeeze', 'squeeze.1', 'conv1d']J
+pkg.torch.onnx.stack_traceâFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+«
+conv1drelu	node_relu"ReluJ
+	namespace: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.2: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jƒ
+pkg.torch.onnx.fx_nodei%relu : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv1d,), kwargs = {})JB
+pkg.torch.onnx.name_scopes$['', 'squeeze', 'squeeze.2', 'relu']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ÿ	
+relu
+squeeze.3.weight
+squeeze.3.biasconv1d_1node_conv1d_1"Conv*
+kernel_shape@ *
+group *
+auto_pad"NOTSET *
+	dilations@ *
+strides@ *
+pads@@ JŸ
+	namespace‘: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.3: torch.nn.modules.conv.Conv1d/conv1d_1: aten.conv1d.defaultJ 
+pkg.torch.onnx.class_hierarchy~['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']J¹
+pkg.torch.onnx.fx_node%conv1d_1 : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%relu, %p_squeeze_3_weight, %p_squeeze_3_bias, [2], [3]), kwargs = {})JF
+pkg.torch.onnx.name_scopes(['', 'squeeze', 'squeeze.3', 'conv1d_1']J
+pkg.torch.onnx.stack_traceâFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+¹
+conv1d_1relu_1node_relu_1"ReluJŸ
+	namespace‘: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.4: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv1d_1,), kwargs = {})JD
+pkg.torch.onnx.name_scopes&['', 'squeeze', 'squeeze.4', 'relu_1']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ƒ
+
+relu_1
+squeeze.5.weight
+squeeze.5.biasconv1d_2node_conv1d_2"Conv*
+kernel_shape@ *
+group *
+auto_pad"NOTSET *
+	dilations@ *
+strides@ *
+pads@@ JŸ
+	namespace‘: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.5: torch.nn.modules.conv.Conv1d/conv1d_2: aten.conv1d.defaultJ 
+pkg.torch.onnx.class_hierarchy~['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']J»
+pkg.torch.onnx.fx_node %conv1d_2 : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%relu_1, %p_squeeze_5_weight, %p_squeeze_5_bias, [2], [3]), kwargs = {})JF
+pkg.torch.onnx.name_scopes(['', 'squeeze', 'squeeze.5', 'conv1d_2']J
+pkg.torch.onnx.stack_traceâFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+¹
+conv1d_2relu_2node_relu_2"ReluJŸ
+	namespace‘: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.6: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv1d_2,), kwargs = {})JD
+pkg.torch.onnx.name_scopes&['', 'squeeze', 'squeeze.6', 'relu_2']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+°	
+relu_2
+val_23view_1node_Reshape_27"Reshape*
+	allowzero JŸ
+	namespace‘: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.7: torch.nn.modules.flatten.Flatten/view_1: aten.view.defaultJ<
+!pkg.onnxscript.rewriter.rule_nameMaterializeReshapeShapeJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.flatten.Flatten', 'aten.view.default']J
+pkg.torch.onnx.fx_node‚%view_1 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%relu_2, [%sym_size_int_1, 576]), kwargs = {})JD
+pkg.torch.onnx.name_scopes&['', 'squeeze', 'squeeze.7', 'view_1']Jı
+pkg.torch.onnx.stack_traceŞFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\flatten.py", line 55, in forward
+    return input.flatten(self.start_dim, self.end_dim)
+À	
+view_1
+squeeze.8.weight
+squeeze.8.biaslinearnode_linear"Gemm*
+transA  *
+transB *
+alpha  €? *
+beta  €? JŸ
+	namespace‘: src.models.ConvAutoencoder/squeeze: torch.nn.modules.container.Sequential/squeeze.8: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J¯
+pkg.torch.onnx.fx_node”%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%view_1, %p_squeeze_8_weight, %p_squeeze_8_bias), kwargs = {})JD
+pkg.torch.onnx.name_scopes&['', 'squeeze', 'squeeze.8', 'linear']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+²	
+linear
+draw.0.weight
+draw.0.biaslinear_1node_linear_1"Gemm*
+transA  *
+transB *
+alpha  €? *
+beta  €? J›
+	namespace: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.0: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J«
+pkg.torch.onnx.fx_node%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%linear, %p_draw_0_weight, %p_draw_0_bias), kwargs = {})J@
+pkg.torch.onnx.name_scopes"['', 'draw', 'draw.0', 'linear_1']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+­
+linear_1relu_3node_relu_3"ReluJ™
+	namespace‹: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.1: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_1,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'draw', 'draw.1', 'relu_3']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+±	
+relu_3
+val_24view_2node_Reshape_30"Reshape*
+	allowzero J›
+	namespace: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.2: torch.nn.modules.flatten.Unflatten/view_2: aten.view.defaultJ<
+!pkg.onnxscript.rewriter.rule_nameMaterializeReshapeShapeJ¥
+pkg.torch.onnx.class_hierarchy‚['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.flatten.Unflatten', 'aten.view.default']J 
+pkg.torch.onnx.fx_node…%view_2 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%relu_3, [%sym_size_int_1, 16, 36]), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'draw', 'draw.2', 'view_2']Jƒ
+pkg.torch.onnx.stack_traceäFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\flatten.py", line 130, in forward
+    return input.unflatten(self.dim, self.unflattened_size)
+ø
+
+view_2
+ 
+val_15upsample_nearest1dnode_upsample_nearest1d"Resize*
+mode"nearest *
+cubic_coeff_a  @¿ */
+coordinate_transformation_mode"
+asymmetric *
+exclude_outside  *
+nearest_mode"floor *
+	antialias  *
+extrapolation_value     *&
+keep_aspect_ratio_policy"stretch J³
+	namespace¥: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.3: torch.nn.modules.upsampling.Upsample/upsample_nearest1d: aten.upsample_nearest1d.vecJ±
+pkg.torch.onnx.class_hierarchy['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.upsampling.Upsample', 'aten.upsample_nearest1d.vec']J¨
+pkg.torch.onnx.fx_node%upsample_nearest1d : [num_users=1] = call_function[target=torch.ops.aten.upsample_nearest1d.vec](args = (%view_2, None, [2.0]), kwargs = {})JJ
+pkg.torch.onnx.name_scopes,['', 'draw', 'draw.3', 'upsample_nearest1d']Jä
+pkg.torch.onnx.stack_traceÅFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\upsampling.py", line 174, in forward
+    return F.interpolate(
+ƒ
+
+upsample_nearest1d
+draw.4.weight
+draw.4.biasconv1d_3node_conv1d_3"Conv*
+kernel_shape@ *
+group *
+auto_pad"NOTSET *
+	dilations@ *
+strides@ *
+pads@@ J™
+	namespace‹: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.4: torch.nn.modules.conv.Conv1d/conv1d_3: aten.conv1d.defaultJ 
+pkg.torch.onnx.class_hierarchy~['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']JÁ
+pkg.torch.onnx.fx_node¦%conv1d_3 : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%upsample_nearest1d, %p_draw_4_weight, %p_draw_4_bias, [1], [3]), kwargs = {})J@
+pkg.torch.onnx.name_scopes"['', 'draw', 'draw.4', 'conv1d_3']J
+pkg.torch.onnx.stack_traceâFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+­
+conv1d_3relu_4node_relu_4"ReluJ™
+	namespace‹: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.5: torch.nn.modules.activation.ReLU/relu_4: aten.relu.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_4 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv1d_3,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'draw', 'draw.5', 'relu_4']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+‚
+relu_4
+ 
+val_15upsample_nearest1d_1node_upsample_nearest1d_1"Resize*
+mode"nearest *
+cubic_coeff_a  @¿ */
+coordinate_transformation_mode"
+asymmetric *
+exclude_outside  *
+nearest_mode"floor *
+	antialias  *
+extrapolation_value     *&
+keep_aspect_ratio_policy"stretch Jµ
+	namespace§: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.6: torch.nn.modules.upsampling.Upsample/upsample_nearest1d_1: aten.upsample_nearest1d.vecJ±
+pkg.torch.onnx.class_hierarchy['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.upsampling.Upsample', 'aten.upsample_nearest1d.vec']Jª
+pkg.torch.onnx.fx_node%upsample_nearest1d_1 : [num_users=1] = call_function[target=torch.ops.aten.upsample_nearest1d.vec](args = (%relu_4, None, [2.0]), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'draw', 'draw.6', 'upsample_nearest1d_1']Jä
+pkg.torch.onnx.stack_traceÅFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\upsampling.py", line 174, in forward
+    return F.interpolate(
+‡
+
+upsample_nearest1d_1
+draw.7.weight
+draw.7.biasconv1d_4node_conv1d_4"Conv*
+kernel_shape@ *
+group *
+auto_pad"NOTSET *
+	dilations@ *
+strides@ *
+pads@@ J™
+	namespace‹: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.7: torch.nn.modules.conv.Conv1d/conv1d_4: aten.conv1d.defaultJ 
+pkg.torch.onnx.class_hierarchy~['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']JÃ
+pkg.torch.onnx.fx_node¨%conv1d_4 : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%upsample_nearest1d_1, %p_draw_7_weight, %p_draw_7_bias, [1], [3]), kwargs = {})J@
+pkg.torch.onnx.name_scopes"['', 'draw', 'draw.7', 'conv1d_4']J
+pkg.torch.onnx.stack_traceâFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+­
+conv1d_4relu_5node_relu_5"ReluJ™
+	namespace‹: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.8: torch.nn.modules.activation.ReLU/relu_5: aten.relu.defaultJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_5 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv1d_4,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'draw', 'draw.8', 'relu_5']Jù
+pkg.torch.onnx.stack_traceÚFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+‚
+relu_5
+ 
+val_15upsample_nearest1d_2node_upsample_nearest1d_2"Resize*
+mode"nearest *
+cubic_coeff_a  @¿ */
+coordinate_transformation_mode"
+asymmetric *
+exclude_outside  *
+nearest_mode"floor *
+	antialias  *
+extrapolation_value     *&
+keep_aspect_ratio_policy"stretch Jµ
+	namespace§: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.9: torch.nn.modules.upsampling.Upsample/upsample_nearest1d_2: aten.upsample_nearest1d.vecJ±
+pkg.torch.onnx.class_hierarchy['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.upsampling.Upsample', 'aten.upsample_nearest1d.vec']Jª
+pkg.torch.onnx.fx_node%upsample_nearest1d_2 : [num_users=1] = call_function[target=torch.ops.aten.upsample_nearest1d.vec](args = (%relu_5, None, [2.0]), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'draw', 'draw.9', 'upsample_nearest1d_2']Jä
+pkg.torch.onnx.stack_traceÅFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\upsampling.py", line 174, in forward
+    return F.interpolate(
+
+
+upsample_nearest1d_2
+draw.10.weight
+draw.10.biasconv1d_5node_conv1d_5"Conv*
+kernel_shape@ *
+group *
+auto_pad"NOTSET *
+	dilations@ *
+strides@ *
+pads@@ Jš
+	namespaceŒ: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.10: torch.nn.modules.conv.Conv1d/conv1d_5: aten.conv1d.defaultJ 
+pkg.torch.onnx.class_hierarchy~['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']JÅ
+pkg.torch.onnx.fx_nodeª%conv1d_5 : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%upsample_nearest1d_2, %p_draw_10_weight, %p_draw_10_bias, [1], [3]), kwargs = {})JA
+pkg.torch.onnx.name_scopes#['', 'draw', 'draw.10', 'conv1d_5']J
+pkg.torch.onnx.stack_traceâFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+¥	
+conv1d_5
+val_25ynode_Reshape_33"Reshape*
+	allowzero Jš
+	namespaceŒ: src.models.ConvAutoencoder/draw: torch.nn.modules.container.Sequential/draw.11: torch.nn.modules.flatten.Flatten/view_3: aten.view.defaultJ<
+!pkg.onnxscript.rewriter.rule_nameMaterializeReshapeShapeJ£
+pkg.torch.onnx.class_hierarchy€['src.models.ConvAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.flatten.Flatten', 'aten.view.default']JŸ
+pkg.torch.onnx.fx_node„%view_3 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%conv1d_5, [%sym_size_int_1, 288]), kwargs = {})J?
+pkg.torch.onnx.name_scopes!['', 'draw', 'draw.11', 'view_3']Jı
+pkg.torch.onnx.stack_traceŞFile "D:\Documents\portfolio_projects\anomoly_inspector\src\models.py", line 156, in forward
+    return self.draw(self.squeeze(x))
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Documents\portfolio_projects\anomoly_inspector\.venv\Lib\site-packages\torch\nn\modules\flatten.py", line 55, in forward
+    return input.flatten(self.start_dim, self.end_dim)
+main_graph*ıBsqueeze.1.weightJàá	€=Í(N>M­¨¾#÷š¾zÊ4¾ÔºÄ=0ı£<Û*Ã>=»e=ŒP;>ßSp½d½Â/¨¾5:¾¾'¾øÉŒ;‰=>}¡[>İ£‰¾R[8¾<š>dÚ«>Ìç4½;NŸ>«›d½û<ô<ßU>¿¾§¾Kbû½‹29¾-fz>ÕG›¾+İG¾¨Éj¾QÇ£¾ÌÅ4¾¸;¾>Ó¦\>@Yl>ïa‹=Ès¾‘Ü½âÿ¾–`Ë¾øZ“¾ÏI>N}>0É|½RZ<d‰>GsĞ>”J<>÷n¶=#‹>¯?¾*6Bsqueeze.1.biasJ ÷íÁ==›l¾á8¾2Z¾?M‰=ÇPÿ=£ùÿ½+×=*Bsqueeze.3.weightJ€0Á¹¾Hø¼ø£<±€>bW>ma=Ğ%¾Òæ ½;Vş=Qà|>‘Âr>kÁ>ÚP^<Ö¹)= hI<øæŒ½“ÿ½'¥
+>„Ğ=½¾ÈåÌ<‡™ï<±Ï“=×óí<±ù=% ½õC=¢6X=£Hº=LDû=OT¾B¥ø:ÊX×=Ò§ß<Vr´½ªÇ9½EúU> Õ>Ğ¾`Dş½Td¾#b;˜#í=ùG¿2="«ª<Sn>gÚÂ>5R¾2>"ï>hÈH½A™‚9L9Û;û:÷<†Ø½1¾/±Æ=$Ÿ½ìq‡<)ú¾‰Û½ëÈ÷=Cì,½±²)¼ÒÀŸ½´>ˆ¼óÉ<ï'Ì¼·O¼,éÃ=NÉP;Àds;ñSÚ¼Œİ<€®=y>ôBñ=E>Ã^Ú<C
+Î½£°‰½¢\=>S0<ëÑ{<Eä·<§Z^¾"!Ÿ½+Ä¾;ô3>l>y ¾#Ì=ã	¾‡€¼„Oï<gMv=Š½N½ä“ı¾oˆ¾O²¬=kqP=²Î½µ	Ç½-¼½ÇZ=:?>ôw&½õBè=Ûî‡=û|½§´¶=r2¼§5½ÿ$ÿ=/w”½ù†‘<°-¼m´=™GŒ<§ª>Óóû=O$;½vÑ©<Î;ì½aÏ=ØJÙ=öÄ®=vÁ½‚“’ºWìÀ½©©½äxŸ½”ˆ=Ö_¼À)=bCg<-V¤=.M¿½½s£½®6½òûÿ=Y:/¼I>»P¶==oñ=¤ş¼X’;¬…Y½	!É¼uKÙ;"Ô½½e²Z½¥ĞP>|I¼s=“)…>‘ã3>Ë=İ2½*ñ™=Áº½¬I5½ıïJ½‰Dà¼z2d<Wg>,­½ºqü¾%¾]Rå½DÖK>°…<$’¨¾„Ôì¾-Û¾»@\½îĞ0>§Ş>H±=poÍ½²ÜÅ=m8ç½€gñ:Ã5¼2#½]Ñ—<²Nâ=ç›½@2Œ¾¹Ãt<|IŒ=Ëö0>c£ƒ¼Õ@½/áÏ½	q!=dK=?‹<èSÄ½†•¾ßÔÑ=à™3=RYF>x~>[‰s=PÌª½Sv¾%´y¾Òƒ==n—s¾ïu‘½´ù¾7dÂ½@’¾ºšİ=˜”C¾ùî}½,e‰>ş³.>H‡9>À™Š¼ì‘7=XÍ½ïÃ|<"+-½pÚñ=VsZ=²áÅ½G`‡½™]ñ½ûT>bOî¼tÿ¤=µN‚½œĞÏ½'Ğ=¤)½à	<=€úÖ<şä½(D¶<¨v=”¨X=åÑ»nÆ/½˜Ìî<â¦”=²ÔP½²Æ¬=&'>]–M½Å»½=2j8=åÆ=ZûU;šB§;d¾ty9=Ä ü=qËé=õ¤0=i+û<Gİ=ÈÚJ½
+:¾´‚¾>au*>d;5=Äš'=ÙºÉ½Òw&>šĞ%>xè>Ç‚ê¼6ø3½7‹>f'Ï=úÄÛ½+'>`Ñ=¬)=\‘v½ùN<Ù½Ç‹Ù=er¨<E¢Ë=Œ”½€"½|E¾…Ú =†'¿½2Xe<¨*¹½gñ½ÕÆÛ½¯è½=v”=Æi>*–$>*ôÖ½ş³½tâ³½´µ›½Ãê>!›l½© '¼ı½XW‡½R9Á=úh‹=mGb=ğ{ÿ=?%·=2S
+½p·#=¶‚>‹ô=Û£U>À\%½‚Ny½^#=~³7>òrš¼)a¾u¹"¾­¦€½¸Ø»½Tx‘=UÖ‰=¿–ú¼•½o,>8¶j=d¿¼6²È½OòŞ=n±C<ÿ[¾æİ=>5…½RÚ½=Ä²Ã½hêe¼Gÿ=@ºÕ<]ŒÁ½[U½f“½
+ü¼ ‡Q<"?>`qê;E©h½Ç9=Öz®=ú4Ù=ï¹½):½<EİJ½'w›½ôí<çä½W÷=ü´¾=ñªË:×ëé½:”X½b„=kõí½ñ©=Ít¾)ê½¦¤Ä½&Û¥½³O¯<eÚ>¾”½<ş6½ˆ—¼ˆÄº{0İ½Ê>Áø°=ò>æ0Á=ÿ>R½0 0>r"v=åJ>8Çb½áŞ½„û†¾™áA¾ŸÂÜ½üc=mø¤¾ ¸…>²üs¾DL¾BP¾vÉW½¤Cp=Hmò=_=òs ¼é?=
+Q¾"¿é½MÏÀ=î|!=ôÀÛ=¦˜d½®½›/¸½ÕPİ=¨ƒ…=5n->íñ¼=ıü»fç¼FÂû½Ã	â½©êN¼´ÑE=/‡y½Ào>ò^à<ğ"b½iî½Ê>a„>YZû= ¤>®Ü=~=‚½¼´>\ã¾@Z=ª„Œ=í^›¼7&­=ÁÈœ<øÿ	>gg¼\jS½>Ÿ=¾K=Xbè¼æm=2Á>;ë<ƒb"¾ÖëÃ¼Î‚¼G¾ ¡8¾…ÁÅ¼Â‚û=t)½ J¿¹‰Î—½‘š>ı’ü=gÎ½S£^¾¢‡¾QË¼€Q^¼‘é©½áÜ;DŠ½=§!½kŠ=·ÿ4¼¾ ë¼ÙM=Ñ>  X½&şˆ=ÌÊÀ<Ò¨B>[â¢½5c†½	0>c¬½Ißº:Ÿ¾°¾½—Ş/½«ˆ´¼Ûeõ½à÷¾Õ3<½j¢…¼‘^ë= :½P(">6´;+Áu¼âV÷=­F¬=·™¶=ñ…=ÜP½U½ºï	½B>ØÎŠ½M¸5¾&Fæ<…	9>qíj;”Ñ½r=ø½¯oy<ğÇ%¼dëS½0Fİ<ëƒ=Ê¨Ù=„%ó=(5­¼²âó½¹Ô¦½âÑ%>´tÆ=Ç²‘=I£¤½–Æ>Ñæ/>6Ú>A²½‰;½“&­½â³Ë=	dº½ªa’½LUˆ=^½3Á¿½~'½¼YÒ=#Âì=n€>GRô;\tÃ=‹i>Zr@>;Gş;]cĞ=¤ú”<)½­>i==ĞÀ¾t½!·Ë½9[Ñ=?‚½t:	¾Á.î»½—¨=?sá<¶=¸GŞ¼¡,š¼1½ãÓ:r~	¾|+Î½'=¢½ß0²<´µ.=Ìt<üo±½\†ú=³`½½µ°=˜ğ´½¬k¢;r >záô¼…oÚ=ÿãØ½ëK
+¾d9ˆ½­:Ä;‡æî=OTÈ½C‰õ<.Ó½t—¼Q>ª½Uë…»Üø=³&Ä½Ï’=iŸ´½vk¼¶€¾+c¾Sâ¼İw;=uÃ.=jİ=äe3<„¬!=îEã=ã ½Yø=ï:º½Í0ß¼] Ñ¼âbp=ƒ¯–=½¯ş4½˜K¥;Ë¿Ü<¬/·=ä0½™%>bB>@ú=<Éş¾À=o\®½8¤û<÷à÷<€½ã‰=îÛ½¼5`=”½^ÿ(=o³=ğ$>ü¿†½Â§™=(½m„¨½ô¾A¾'û=%ˆÓ¼ço<ù¦ƒ=.>>:–>ğöö=¾ÑŸ½*J:ØÖ”½¶~½¨J;¯+À=Ê£¾ÓK=–ëx½©Âc¼ÖŸ><Ÿ <Ó™k=¡Z½
+>YÒ¼ŒvÇ½¢Z=‰´
+¾•Ÿ¾êÛ;®£º=îà¼6 0>”L>eyÅ<)Í‰½5?;—ë=<šÜ½³
+áºNìÍ=’Iá=àEL<óO4=Êõl½Êà>¦<(=`u‡½Ü0=£Ù=ír†½èÃ;>9Wc=cñ»½äÄ>½ü,Ó=%zÑ½Ê™½!û=D×½ÀÛ=pyš= È=ñ‹½÷¯>	‹½–>l8¾×««½¿=ŠO
+¾ù³%¾9û¿½…q¸¼ô½€¼ˆQó½óWË<f¾C=B›
+=Ìî=áK«=ĞO1=Ê#™½X¦1½
+,ğ½'Z¾ìÜÒ¼OuÅ¼öº{==–¼… ø=uôÈ½eş¢;@J	>Å>Ÿ_y½ˆÿÂ<Öûº/P€½Tïs½@=òOŒ½„k=—{É=XÚ¼¯4ö=EÂ=-½ã=Ûbé=±-;½uQS= ¶½DCµ¼} †8¹³C¼“µb½>]=cwÕ¼Zé‡=6 ½íç*=ûWG½¨K‚¾Ó½¹f»ó\½¬7¶¼qT½yÑ½½“kç=d–=IQ¡=ë’i=©sµ¼w²==>z»‹à<¹§¬»ª´=–4µ½{ËÀ½1â"=€[½Î¬o<ãô¼[{«=§cá½XÎ=¥š!>€İ<Ã <;²>ğ&½Øq/¼÷¼•½4—¼RÌ©=É™=Iğ	<X0»½”×ô<­İ)=üU_=û(Ø=õ|>°ê™½|Û#;º½®‹ù½}œë½?h>BÇ=¡'•=VZ¤=—öÄ½¦ß<Ï“ô=³¶¾½,Ú¿=â“k=ñ$İ=AµI½r¦É¼ã2¾*€Ã<‘$œ=¼U‘=‰·	>Ç">û>iùå=L¹<ğ,%¾T¿/¾á¢¾õ¾=dÅ½Œ§h¾(¿=­x_¿ß]F¾LÿÚ½>8<VP¾{f½¨>q=DVë<"x…=Õ’¾‘ü½6Ó§=,¯=ãcM¾¥Á¼¼ŒÃ3¾Q•>_M=<>> æ/½LI¾ Ò=}†A>PÛH>õÌY>ğ>=ü­½#º½Ğó$=pÁ½)àı¼E}±<ÈË=oe½šã¨½Û|L¾®¾;¦ş½‚Mé½Øƒ)=ë¤_½¸k¨½\ÈÜ=¨é=äK=»Ò«¼j™ë=eà=*VBsqueeze.3.biasJ@|†¾É^-=ÆôÛ=jU:¾¬Û¾t$•<jR¬=Ë«Ğ½m°Å=æ…=3q=yğ=› >º…x=RÈ³½_]j;*8Bsqueeze.5.weightJ€8gŞs=àÌ>pjb½	~Ç=X¥¼.ûÓ½iú±=ò=•½*¦H=¡|½¶S§½:+‚<MR½å%·=¾_¼XQo=¾f<Œ*½ôr8=”l^¼U÷Îºøù†=1üj¾â¥Ö=Å’6>oä½&£Â=: ,½ãã¼(ß=q¶O½1ô·¼ F‚<æ6-;Š_d=W±h9'H²=Dƒ½n.º<:Ã”=aR¥=)Vc»ÖÓ!½ê-=Èñ@=×z5½˜‹i½>ñ5=ÄO_<`Ş#¾×¼+ >”Æê<n™ı=±Põ=.İ'=4!¤½¢uV½ ^v½‹!d¼€Š´½åe½aç¾½â´i=ÄÅ½){Ï=iL#½qSP½±=åo:Ô.‰=_¤Z=İ%¤½ÿ±a=<âµº3V#½p‹¢=ihœ=Fq½¥¢:t¥=Ñš<=ˆİÉ=¬¾Ã¼®Ÿ‡½¢y£=[S;=şÒ=„Ú½™ÏX½
+L‚¼?J²½£˜=pş=A€2=°È¨<X=4½ ,Ø=7is½²²½>ì„;ÖÄí=ÎD=%[‘=D]j½ÛNô=ÏÊ=~¬B>/€>éä=Zh=€º¾»·½r½Ùı½®‚{=03½N]p=Ôx½ÀG´¼ Ê;©•±½€TwºĞ¼X¼x½š¼§˜=KĞ=y(ƒ½ÖÉ3=ÀÊ—½ï¾¤½œì<€¶:ù4½¦º½áÕ½
+E=Ğ³½ñş»½°jD<9i‹½‚‰©½—½@y¼ÄÙ¯½š7½PË;X{¶½(™Y¼òèy½]'†½ò=Ûò”½ˆ§’½"¸\=¨¹<9=°=àçÎ¼¬ñ:½pF¼ ¥ú9Ó•“=[ÂÀ½0uÜ»¾4+=J"U½)«D½¶
+;=m¹½°k·<¢Ñ•½ra@=.w¥½Šóm=¶0·½&ª¢½À„¶:c}˜=Qº¥½¤,½›ö©=LÏ¼ÆW =î)º½<nó¼”ŒD½¹%£=¢ =Š4½0šy< Yºq½é]½ğn ½/‰˜=D¹Š½ãÙ‰½ØĞî¼Àt×: ¶Ò<ÀÓ9;¼Vº¼Û­j½ÄäŠ¼oÍ½?Yœ=A_¼½Èßv½¶q½|w¼£Í–=? ©=Ìw¨½ '†»B-c=¶š*=İ‚=`Å+»ñ‚½—€=\¸½ÖfH=hÂ¾¼SV>êÊÂ=·3Ë>|v¦ºÇ·¥¾k±z¾’€€½¦F›=E¼È"½ĞÒé;j¾…ÄĞ:©Â¾ñš=zP¦½Çş>³Z5>†óD½~¯¼ó<<jÙ<?½Œ=ìmı=Yñ¾»Ï:¾)÷r½)ß=9[d>mº¦½`>>ÎãÕ=mâ~¾tŠ<ö=ïzş=Z½•º’<Aú)>åÀ½L¼¬j=Êœb=@üp»I˜
+¼›N¾ C<½TBÁ½x¬E=ä ²=|“‚;b¯V<t€?§ß™¼}¡2=Ö<¿=7 h>¡jl¾Ïªºk¬Œ=Z:Z¾–F¾Ñ@û<!Ÿş½è0L>jÅ×<‡°ú=½Ü'>…àû;ÿÖ=Tì#<M¨>—4Š½É#=³”ß¼ñIÇ½ÔG»=Dô$>%N>ï>ô½?¸Ç½dE=÷Ôk=Œÿ >çÿİ¸Ğ»”»zb>Ô|½~)E½v£=‰N)>œè"=,ôj=ú „½$µ¾¯ªn=é6H½¨6<>Óß}<æÛ$¼Rº;ÿ®!=Ô¹»=‹K~=Î=1L¾ğA¾BÍe¾Ğ5¾kyd>@¾(å±=‚‡_½Êe
+<+j=:i‚½êâS½÷{2=™ä=U'$<¨»<ßæ’ºû›R½ÉŸ§½Ÿ÷=Mû°ºü~½(m¾¼è;‘½ø
+t½íãÚ½€LŠ=A‡=4”1¾|îq;®ŒÜ=Dp¼àA> ş‘¼>ä½3j=:Ê…<»Ó=Ø_¼İ¼È¶æ=cpš½¾ë<t‰Ú=™DÕ¼2ş˜=o¾q=ãTä= ¼®¹$ü¡=p{6½§#‹¼lK=dI<Ãí,=³J‚=f×‚½WÂ=l…J=ã”x=r,¾ÒÆ½'UÎ½]µ=G†½nÜ}= ½Ã¡¼F=½ù<@O<	?4=™e¼S-<¬“=0„¥½¥‡<)gù¼R=Æ={Ã=ú‹W<…jÈ¼) S½Išu=^>¼û°Ö=[×=áU¯=:h=’Je½û·Ğ<¸a<½§6d=Éc«ºj›Ì»†À¢½óq”½"y8=ú=GÊ<³=lè¯¼è°=ñù*½I?*=²ıö¹d®=Ğvã=MÓ={ù”:r=×j¿½ıZË<0ß<××<z½ÆŠŸº‘‡×<éº¿½FoD»İ¨V=f=´ä7½_³±½/ œ½,ö'¼8Y=ÑåM½~šR½vwN½P¼mÆ·½ËÄª½C¾=úÄi½3ğí¼´½•Â½iÅê¼ÀÇŠ<¤(½öƒ»tæJ¼Ş¥À½ï¡Œ=ƒQœ=«±V=K0½=©Oµ½´~¿¼o¼v®½`ñâ<ä„a½G¼¼—ê ½ØKÎ½â¼å‘¼½}0=à«=3Iµ=|3½¶ë»cåÕ;Ÿ¨=‹a±=ÑÈw½2ª¤½'ıÅ½€j½	µ¢=Zü=]·º=p=@³:v’Œ½¬½©=¿j„=Œ…ö<µM‚½Ğ¶=å\_»¿N=‡Èà<ä_=Ò`Â½­äƒ½Õğ6=CÒ½ÏÀ½/‹—=;ód¼°Ïƒ=´Ğ¯½A=ÁÈ½åÏS½…½@½T*#=¤“¼‡º’=	«<È³Ù¼wVˆ½>ÁÉ½Y"½~ÌË½—Éñ¼A+¼&”¼Y?o½¥‚[=ÖÚ(=‘Œ½cJ½RSs=}]¨=^É½È>§¼È«¼hP=½HªŒ=¨­d¼?‹=%Ì:¼´ûµ¼9j‰½ÇŠ‰=óXÅ:c¨=¥¿}¼Ú>Ú2½Ê•À=xñå=Ña-½Şì¹=¥È;˜aS½Ê¶½¯§.=4Ø"½rŞÇ<Ô•µ=š=…é¼B§<fs‚½WÎœ½bd>œN¾®½2G=SØD>-;¾Òœ=¨-/½/7<[(½ÿï½*òŒ=ŞƒÌ½Ó¢>½h=¢>½—¹å¼«àƒ½~±i=R‘…½Ëas¹kã=|Mà:w€<«&X½¶“u=ü#à<’=´ö—<Şƒ=K>\íô<Fi>Í€°=±4+½’’œ¼u\=–õC<áİÕ½œé¶¼e¦v<ÿà(½¸†%½¾
+©=^Zp= <¶ç¸e-w»Èá<;W¼’¯P½¯Ìı<WJ<Èş¢<Œæ¼áfä<À”—½sí<Ëî=_?¼©õ–½¶n¼:v];Ä±§½û7”½¾sÂ=š)~=d==F£‰=M,=9Àn=a*¨=¶…è;ka¹§T¥=ùKSº}A{½Çõ[½´=b¸Ù=AÊ¼=œm¨<9‚=9Cº¼½>q[o½‹KI>Çü£=~>´ı&»´3¼gF½Äç=Ï$=fnw½ÏoC½´
+Ì=v0=/¿Í<¸šC½›ò%=ä¯<e°½¯§<½†<<qà*=¦½=9B½é§=Å1€=E=RÁ’=ª«=íŸ;?àP<$¨¢=tğ=úë=ÄR¼ü’½€K³¼Ö€½Hè=MA»İ“n½0@½#/½r—8½ÜÀ…=âï°½°"}=ç®=±k—;›³<=ıó_½¾š=ÙdÙ=?³!=€¿é=@6Ñ½À‰/¼Z¯É;HIH½a6
+=au×¼Ï;\½W5ì½É½»–Î½XK½5o’< 
+ş<yö<[Q9½î¾I½V³=¬N<å§=…„?=|Õ·=¡ƒ½ v¥=WJ½Ï<'¼ÑÏV;³W;dÙß<JÂ=è½„½¨=ÒVr½÷€=Ì½=™ì€=?æ¬=k,Z=g˜ƒº“l=jFü¼M¦=>éŒ=ÎçK½·©=Ô¤~<eØ<ô :•âz;9Yì<åã½ÔQ·½³ô¼'<åEÕ=67Ø=t$=½}ˆw¼«Ûõ¼MğÓ»¦ûW=+E= Åc=1½]ì‘=7ıÕ½<;b½øíê=/ÎÒ;^ T=ÌZe<¬hÇ:^!Ë½xÁ…½§æŞ¼#º</rŒ=u#Š¼»-¦=4ƒ†½N•½²é(;Ñ…=Ó Æ=øÜñ=g/?=çbA½0y;==ıã<dÎ=G«–½*F¾Gx­= èî<$Rá=pİ=ÒnÌ=‡=â?¼'ak=Œ¬=’Ÿ‡=/¥‰¼˜Ö<ƒÿ÷<E¾½(\Æ<¶½!ş@=SI¬¼éË¼]ßX½[c=Û;L©Ã=Hpˆ=YÜH=>n;‘©=¿|<pÖ;PÉ¨<{CŠ½-B¹¼›:¹r¼J(ı»p6ì½|@½…É<'4§=*¸½Ó¥]=JiÖ½Vsí½f€h½0Ãï»Úş<=Ê¨>½_ºÌ=Î|Ø=…ï•;CœÈ=â».y¼'q¼2Üƒ<Ú€½+…„½€ÜA=rvj=ıº=á¦½y 8=R	“½ª)G=ë¶“<+ä=Ëì®=S×=×Ğ„=ÒŒ1½cÄ=y¼»¼8
+>§´>qà=ÕÅÜ¼§=¼ÉìÊ=q	=}§ö=K~ç=·>+Ë#½¢1½é"‘=œ>r0$½ˆ$î½eØß½·è<¥Ş½úM½=ãUÁ½62]½¤+¾8Í;»’Îš½2#=ÌÔ•½Mln½J(½;K<„e³=Ü´=õ¡’=p˜=ÿô<M ó;ê	½H8n=M§=Ñ«=Àó
+=Õ¤©¼Á_f½JTï»İM½ÿíØ¼ÿM¦<GBÍ½§°=¾ö<è‡p½–Sw=àL½ÿ'5=ä-ñ=òÀ;Ûî<õA2=eã¤=NT‚¼—º­¼¼Â¾½?C=Ç&½ääÊ=
+¸½ö*½Õ[¹»”Æ¼OùÑ½	ƒ£½êÓh<È_=Ú¢…=îZ‡<”6"=É=¨ª½@?±½R—½*%ˆ;«<½û¢¼Rª»88>=ìÒš</H·=‚Éµ=ú-½ÿs4<eYß<…ä¶=C©c¼(WÌ¼Ìñ}½£Û´=À"‹¼UŸ¼ï¸=¹àÒ=jån<äûn½¹Ú³=û‡¼ÅnŞ¼M2“½ãN½ó¦†½\P½d”Ÿ½ç‰¼Fé<”¬½ìÄË»tc½›
+=ìÀ=gÊ™¾zÏ¾lX0¾ÿª"¾7Î›¼6½‰V=RFK;>lÒ=o»¬½œ=”²>¾©½Ä¡L½éZV=!w»pI½éRW=Éa#=pyØ<«¬;½lËJ=ƒ§==ø‘;\?¼ä×=ş·M=Œá <s:á;}9x=UÍË½L¾G>ÜQ»Z©=´;½,C5=BJÇ=¶¬Z=×ˆo<áâà=˜rƒ½Nq½‡QÒ½A“Ğ¼bJ=¸j½(D=“€<ˆ==*è½NØ¼Ÿ=nËç;Fgß=&ú
+½Gß	»j3½fä{=!¾‰=½¾9=ÚP½zr½%ù¼©…<=õ-ª=Æ4¾<pô4<„Ú<YÍB½eÊ½Õ.½ÒÂ€½)>M=rû/¼³§Ë¼´æ»ÃP¼¾¿=ú^Ö=äõR½R—l=¹Şd=–¨=8É›»uC&=ÿ2=Ä£ë=ÿÈ´½‡t&½ q½­=9½ªAõ<ˆ§=ôA’½’=v²=ä›2½eÍ<µkÒ¼™}s=Yì£¼TWå»3g½iæ½T´=Š<ÛÜ%=¹§¼ˆ´Å=S<½Î$L½É~€½Êú½
+½=ìæ	½¹oª=£öñ¼—…²=h ›=@èÄ¼sAÀ=Ù£ <_<ˆ1-½ŸÄ<Ûõ=Z»=»»?ö=a…=\rš½%óó:àº&½¶Åa<RÙ•=tÊ<‘øé»vÆ½è=˜}j=ªÂ< œ>ªB‡=c1 ¾'Q>Ä€<Ë=i‹±=ÿk=Ãó=eP½ú¨Ñ¼srP¼_†½v=ÂO¾óeÙ=‘È^> ùÁ½×#ì=néŠ=a²‹½#EÃ=Iwé½pª¯½#™<s¼>3Ò=ğ¼h=XÛº¾P
+õ;2İx>1*„=œ„W=2”M="h®<«ã¾ğ<ÿN™½`ú9»šJ!:c\³=Ê3·Èİ¼·½ö»«I…½ã¾;€ r=VTÈ<C ‰<_íï<İmµ½§ Ã»„Xğ=Ê=Ï±d¼èô4=¤AW=ÕÎ»B‘<ké<0Ë´<ÿ–¼2,=CÍ²½Úâ¼Órÿ=~n=•f=Ó=5<U¼¿M½äÛ\=›ä=÷Ü¨:–\Q=kğ#=-n;K›¶½_j¼ßÃ;™‹Ì=‹h‚¼+µÇ=­¤S=#u7¾9ZI¾]ñÊ½3j>‹à½Ì›‰½`œĞ<¶½.´>¿M*¾3§>nÀí=™G=Ã#È<¶r)¾pKë¼Ôy=—ãi¾IĞ¿¼Ea¼¹‰¿<«7½äå>ÙÊ½²Ïå=°S½Óp==B‡½»|”><-û½±º5¾Ó²>ßj>Ôe5;$™>ƒ½/S»=Uµ½Kõÿ½ÇK_½õÙ‡½N	=?¾Ë‡¼x¼ı‘½Ãw¼ã,·=Å=}Ôª=µ¶f¼2PÕ¼‡¿=+ ½¥îš;Ù£>4­>ìh<w+?7[¼=ƒV=¬‰¨½4Í<¥’»&[’½Ğ½yX»Ê=³Aà<Vk=;—^½= Ù°=\šc=3W ½!Ÿ=Gƒù<©Å<zŸV¼1¡¼Ş¤:£É<êßm½"ûÊ½¦âT=²Á¤½ÔË¼X7;=³*o;kj=^úC<ç!<9½Á¯;›€=¾3Š=9tZ½E
+n½[ïX½o0p½¤£=ìGš½¿î½²\˜=©Q£½"å=€É!<qız=¶(Î=úï½‰+>472>Aæ2=Ş>=d'ÿ½O„½G^L½	Òx=Üşİ=á:ù=Íoì¼à'½:ğŠ½,ÑP¾];>zĞ«=(ß/=½=¯=¼¦>{„0<“Wc=Eı¼0`»Û­¼`f2=A·½NH”½É4‹¼€.ñ<äú>RG8=Ü‚£=R}ˆ½{¢:>hÂ¾‚ı=jP–<KÁ¨<V+´=s´æ=“º‹=k"$½ˆê®¼ë@k>ï÷Ç=e–\>ë!=)3]>f—¨»¶í>:OÒ¼[Á_½û±¦=+çr<µ¯=®ò >¬8<Âß;Óé;.×=óŒ„½¨áL½rİÚ¼”’÷=pî=˜>æ>Í$_>zm>Iğg=w”%¼QrÀ=óAõ<ıC{<œ…Ù½íÔÔ½|é¯=:°Ç=+=TO¢<¯T>®í=Mh²<>>"Ìõ=a*v¼vró¼Hõ>>Ôæ«=ßaã¼'B=•e×<E¬<=Í¨«;;Ô¼¢fJ<‰¼P<J½N”)>zÄ³=QçŠ=ıÛD>‰!=Iê=J•{=ˆÃ½\FÑ=×Uä=JÏE= ß¤¼‡²å<á1=İj÷=E˜Ä=/·¬½.½½i*’>^><b/¹]o•¼£-¶=ğ>¹âÛ=/-'>"??ºäÉ½ù½¼<YÑ<àf=î®Ç»ï'÷½æ¥D½%Íg=CşÁ¼·¢ë¼‘H3½·‚½o›<sÿ<·ëd½"ğ<F­=õ3Š¼¢´@¾@Ô=×>!¹w;ĞRl<çÛ<¦é§=Ù€(½¹@=?ÈH=i¡¿¼ŞE£<øÂ½ß@ç=ÆU˜="!½÷ÙŞ½Œ-Ö¼‚ÔŸ=	pà¼L	½=°X½Êî•½@’+=—¡›½‚P†º’²@½dU<8F½[÷Z½¿¶±¼5md>/–½W1¼I<ê½íã¦;åÚd=³Mh=É,ç½J<wòK=Öi¬=‰½¬Õ<ğ¡*=*é4=ºQL½ç!„=¡å¼­·
+½e¼§<ÒÛÈ=ù8œ½ı~=Z»g¨ì<CP³=„ÕQ=Ÿh—½6í¼£€ù<RF½Ğ •<VÃ3½ ~•;¿l=C+½”RH½ài=¿À¡½K¨=)U†½Ğl”<è^œ;4=h=I­D½M×è<Äy=’®=¨Jj½ãŸ½„ë<œç='¾-a¾•{™=ÖÙ­=Í“¾rÊ½•\í½`²=7%Ê=–	Ô;¤wF<Iã;<•œ=‡¿›½V«<HŒ>_±å=;‘½ŞâE=	°'=Ik¼JK-½b½ƒ=Õ½9Ú¼¶`<SP½¦¬=ªw6>ZZ½Û¶>>L1½òÌ¹=Ü¿Ë=y²”="|i=LI½@„=à‘·=.š<îU\½>_»=ŸA=’3d=²;8'=¬¶³=*¦= Ív<š­ß=f_š=±=êJ½(w<òı¯½KÔ=«>>OÂ=Å__¼ò1=*ÇÙ=åñD¼Qç ¼y´7½÷ô–;Bêd=K¦=P q½š¨6=ïÃ½xÏF½µÓ"=âÆ½ÓZ<Š]½IS5½9?¬<ê‡ı¼">¢:á=*©‘¼GH=CUË=¬aŒ=bÄR<q³Š½Ü´=Ä½„’«<¯¼*=YÛn¼—ª‘»NÿU½ºbú<­ß_;wBõ=<P<ú=âDX=`N;ëGÈ;ø°<ÂÓ6=·~=…µ›=«ÿ=®Œh=>™=‚²¾=c°=Ó'›=ÿTü=.7>¹Òw½³Nï=ˆ€½Ö7˜½œ*>fŒ•={0Ü=ˆx’>â1¿iÓ¢½í©½`d<9<³=äC½\Ë=n'>à¼ÖP>?)>ºX>ñ?>ø’=Hy6>ø	>[p='·{>ï"¿ï­l>
+0¾t¤è¾h
+>%¿£½ãÆ¢<yİr½IşÙ½ß^=ÑI·=Öç=T0Ç<?ã‰½Gx^=#ÿ½€Ø°¼‚
+Í>cT½Zİ=èÀ>Óúı=„z±=aQ¢=¡Èß½m ª;>¢%>µÄÎ>¡©>7à½»QŒ=Aå±>EW"=].Y¾S«¾S¶o¾§„¾Ÿ3¾ƒlU>¤yÏ=-…=¯ıÎ=>[>N—<>zˆ>47m»¹ò=íeÿ½lƒ¾ÌA+¾AfÒ¼Ê&Ì½³Y½~¶)>úY»¼x™'¾‚V%¾ ·L¾ëÎù½şC>+0>?ÇO=ãÍ½lj|<Û(½L&!<<D=äGq=‰.½Ãó+=m"Œ=98l½.ôn¼ì•=ãÎ[=\½§l¿=â›˜;1CÄ;ÿ\½=ŸŠş=Ö®Ê¼JÃ½¾²˜¾(‚=–Ê ¾é/D>sê¾>*VBsqueeze.5.biasJ@áŒ·¹ÀÒ0»>†A<›wì<™zk½Õ'ü</ W½ª3`=ôL¶=É—<=’ªŠ<Û=“yl½Ó“=îø¿¹3ÃÙ=*ÀBsqueeze.8.weightJ€PÚKºyW¡;}»(»”É.=OØ§ºşÉ</^%==©¤<T¯Ü»@ÿ¼ìŞ ½ Ù<O½~H¾<Ù‰.=¨°X=>Ú;0Æ“¼÷Õ'¼':=pü‹¼ßPC¼ÁÂe=™%¼=óºd»Àäs<4‡u<bÄ‹¼¹¢%=\½®(½CQ½&·½‚v,=¼¶=“«¼Ò«²< wt»ôp<-¿=Níœ¼«ş§¼.	¼P<g»à¸ª¼Àå#¼àjºŞ™<ıä=¦Âü< €;ğ,»ğİ.<àğŞº˜.³»´¿j<¼Ú
+½&$½ ù09<êN¼®Ô¨¼ƒá½B¥ä<à™ÙºÓc·¼F
+‹¼¤y3<ş‹÷¼@a/;@²º h<NÁ•==ln=Cª=2Fe<Û½IB);ÿ¹=½ÓÂŞ»ªc
+=Š¨¼Gp]<. ×=0øÄ=^ ³½˜ ’½o¸œ½½ãe<öéÎ<tx(=¸‰U¾B1­;Ó8¦>‰p=·Š¾‚ì
+½¤íQ»Ã¾ÿº‡d <•/<>–M<"±á¼Œİ-<=¿²æ=däs>T	Â¾Èß¼«] <€¸c»Ñ==§3;P5Í¼³ç@=}ğ<ıD=“ü<Ö—@<£GÆº´Óƒ¼Îœ¼v¸<SÆµ<)C=Æ;ª=1€B>?‰;ãÌy=Õœ];/I&={€/>¯¦=ıã>œ¼‚=’¥›=yåé=N‘‡=$W«=uË»;åÿa½a‹ ¾F½f½’¬—=)Z =€I;°…`;²Ó½+Ø =È³Ì»8^¼Ò½¥Q="Û¡<N˜Í<À_;cç¼hÒ‹<xv;ğe<`ı)¼–¡¼=\×d<†ˆŠ¼€Øs;œ @;€„i»æg¿<4Ö½u=†¼å< ,8ğ‹¼ 0<pîá¼¶İ<„´¼¼p<;è'½u¢'=üŒ9=çG=ˆ¨´<R,=(y:=Flh=÷-7=6È8¼şxù<Ş¿¼;¸î¼PF<ó:.¢ê<ñO=<À=
+®½=8Ìœ½*{°½iö«<µ= ™k½%€<àËì<ûÑ	=º£¬<šUğ;çÑ<ÆK½“!ˆ:ˆ'‹½ì“<=ÙR;6®<ê {;vM;ÀŞº¶Œ¼uî<2uæ<Z[½RÕ!¼‚İÃ<p=¬÷%¼ÔF<išN¼/Ê¼ÊlD<’·Ÿ¼xK=® =ã:Š½Ã¡M=jŠ³=‹R²»ö§=U›>=„§» ÙEº®Dã¼5"=@Å—¼Y<&<“3¢¼êY9<*Xæ¹jj³<0BÍº[ú;]RÉ<òAöºâ¦v¼ñ$=Ù*º»Úä<v¨Ì<[ 
+=uúf<=î€<õİ ;Í˜<<}»jíÊ¼ôKì» ÄG=ÆlÌ=P}=Œ¯ºßö_=¤5/=öÓ=y3‹<¬û{½€û]=`ñO=b6kº)iŒ<oU¤»>Z¤¼õ´Ì<µşÓ<¸.º¼&:=<â¡»@=§¼´= d=¾™k=öã¼v¬¼Ï/½<äËU½·…n¼¬ ù¼Íå¼iÙ…¹ğhc<è=÷Ï<”í=@_¡<ÊF½å¥æ»Ÿ‚=¿<¢ÙŞ¼xo=<é’=¹ô­;6Q¼e)¼dÊ<5c•¼4Ìß<5û½›|d»…şc<"™ä<øM3=‰ıù»ìR1<îf€=tb!=.=µaŒ¼;Á›¼²	E¼ìÚD<¾+¶<Ã$¼¹Ü<Óá×;UŒ=ôÄ½¯+Ô<§Y>¼ò<î¦!»îi‚=É-‚»O¬;vP_½şcµ=®q²<µq‡¼i; é¿<ß¼¤›T<ÈøS=ÅPŠ<ás;Q&¹ºHĞ;¨´¼ñ=A‰V=Ø=&×W½
+]›¼&Â¯¼ô=`Äà¼m)½ÇÏl<5m=ŠÓ¼­$½ãÿô»¶$½¢ºü»<~:ñ1z½yÎÇ»ä'×=r/>!áÑ½áœ>Hl°;‡ß†=nq= J<„.O=Øäk=è	¤»!<M=¿e…»¢x8½tOİ<ÑŞ‰½üß¼Wä—¸­	]=={%¾³¨°¼œÔÜ<Ç¢½-'<·åd<•
+G=vn=T\±<(-ª<ß<oÜ€=Â5$½;ş@=`ió<ü­É»È©x=X/*ºÀâø<Q­í¾¾æ=Îÿ®<‘Z©=|+==iRw½†½Rµò¼qÇ–¼1Ë¼¹……ºŠ±<é}ù<¼Æ<Ò=¾<Ë{=šê<ÁsK¼ŞÔ½(³Ì½z¥G½ZS.½éŸ½…Œt¼ßÆ\»m+{¼è–w½åU™½Ôñ‰½4÷K½Pı»g …<%¦=‚sA=W·ç=ß¶Ã=ğt©=Õ—¼DnÖ;÷ë“=C­„=
+“Ä;×k>¥U>é$r>ñ:}>Bd>@">Ä6(>=@>Où<Xã:¨K¬=ßÁï=¶ì†<É+½Æ?<UF9:³NT½¦¦q½HÖn½ÌÆ¼¹°<æYH=°&Ï¼Ãç<½¡ÂÊ<—>w¼Áy°¼b
+½Èq¹<‹ñ¼Ã-{¾GBá½Ä³­='¹&¼dû¨ºx×Û½±«¼BŠ<ùû¦¼1‹ª<DÒ;®9@=‡¬u»¾Å‘=ò~]=vÑš¼ƒ¼†»><ÿŞ7¼(`B½×	Ä<²Ú=ÊË9õÁâ;Rh@=V=œñï¼>¤\¼K½>[;ˆ·õ¼th˜ºÛ‘»¡,ø<®¥=]â=!‡;=]ß¢<à² =]qÂ=ûå;=f,>ÿi?>æF>ó‹>²°=I°Ç=fà=´ˆ–=êç†½ªàŒ½ ¾’“¼íŠ;=£™.="C>€B…>i®>gµÜ¼BÃÙ½‚'<M‚¼6Ç‚½B¦Æ½·Ğp¼ñ>{Ó	½´?ç>¿>ñ×å¾¬\¾I’ ½:çƒ½œğ;G"c¼”‰<fœ“»k-%¾L2¾N¾3m4¾~¡¾ıN¾õiP¾´ci¾RD¾{À(¾„{˜½”<¼TG>Bt­¼7 ‰¼©öË¼Ošä»¡º:<b‘< ±+<)Ï»Rª<V¤<­=Š¬~¼SÏ’<è¥ß»
+(=Ş‚Ä=»‚“<9w7=( B½¸'¼ë·¼²†ò<¿—=®ß“=¦ ½u™ñ<34<g?í»-yU=`Í8=½‡ß¼ÀbÃ¼¤…½‡^N¼Ğˆ$=lë¼`İÙ;œ"Z< ùhºé®=XõÆ;Á'½&ï½3)½ á:Šƒ¸<!´»Ùr=  õ»L’<§å=ú¾¬<€;®ºÛc$=>ïË¼ÔF~<Š×<ËYÓ¼ŒP ½ô[Z<€¼C@¬¼<É<ãœ÷¼=ğu», Z¼•¬=0><0<¸3£¼y¨"=Ìñe;™¢ä=¶%½œìÂ¸İTó;YQ½C;İ;W“ğ¼¬áÀ<(ä<44½UÍ<,š>Œé=mD€<EZ¼+A<¦îœ;ü×½7¹½…ñŒ¼{BT¾ú7v=Ò°>=àÛ¼7ÎG½kÏY½¨¥¤¼y‚‰½Ñ¦³»Æ›F½j•½dr:{£=#©î=Ve_¾]ëÇ;xå=Œ®¼óÎƒ<Dªª<v _<Ì<ƒ<6w—<ïÎ¼çÜ=&ªo=é$[=”ñ]<dµh=´K<-Éw=d¼€;òÑ>£–½ƒno¼8Â(=ØÑ=çİ©=µ<º¼d:j r<Á Ÿ¼Ñ…<Eb–=Ä£_<Ù@b<ß);<¡gî½Ç‹‚½©#½Ã½&Ô£< ¼Ò¡Ö<¹3; ü]¸û½À&q:ÌG¼ËÆÂ¼°ş¼€Á;&˜ ½Xã;>í<àÛ<é"=ĞGŸ<š˜½‹Z†¼dG$¼ô6L<Ù1<½U	=›;†+Ø¼ÀFz¼ğü½<;<¼¢Ñ§<€óÒ9œ¿"½p­½„w<jË½‹ ½ı±ñ»¨#\=³”»Z<j«: Ÿ;=Š!·<‚ù<:‘Ø<–½ş<­[=-¶<äƒ=±­=u¤’»ˆ\Æ;“W°=rİ;'Ñ½k†æ½Áó$=l+½JoÉ¼™Çë=Ó=8G <ÿN><:Éé¼åèœ:-Š¼¡Rú¼éÖH<å†¼Mó‰<¯§¼á‡Ê¼²N=†Ş¼×şW=–ô"=ï‹š¼üU=G÷–<Úqº…sZ¼B¬l¼i"²<_ôŒ¼“%U=Ç—<:xW=u¾«<=ˆj¹¼íı±»>aì;“Y¯»²
+»"<}cÑ<ˆ¸¼À·¼ïëŸ¼,[=À†<a<w=7X®<o‡½Ì6j:0<m-¼‘³< uU»ùQ¼\Ô«<7p¥ºß¹Q=R2î<f°9=Xˆc;l×=¹²<ÿ‡o¼0@=FC|<Ş+'<	fµ<ñmí¼gøF¼¡¯õ¼ì¿¼ÎT=ƒW4=Iš=Ùİ¯½ç!¼¶¥¼v¤¼Ñtƒ¼ñsñ;=³;mZ¶¼g=wñ<âu½Çğ=;äæ¼ç“<•Vã=òÑ<ÅNG½ù¼Ä<B¤ï¹ıû¾»O‚@¼O9=/™<e´>= Å3=ÆTy:bC©<¬Š(¼SWı<Ø­ì»>l)=7u»<“õê¼=¼6_œ½d½Ÿ=I±
+¼ z¶:Ç^&=s¿Æ¼‘]a¼¬3¬<¥=€æO={£1<¹±)=Vf¨¼Ã<.’=İ¦1=—.C<×,Ê<É~=şcã<|O›<(<¹Ò®¼ìé”<+;0[^¼×ªQ=$´Š<Ø™ø<½R¼?Çp¼[k¥<4¼»w³½1<­½Nl=É°…<š‹u=G%î<È•½˜ =Ñµ;— =|@ğ<›\¼¼˜j<KÙ<ÒÄùº;ÓÆ;PF½†»}Ü=ƒ‹¼è<.İ†¼d¾½X~˜»LÁÕ<põ<§5=mê§¼£7É;a¶=7ˆ7»<Ë7¼ƒ;v<-j=`ÕN=£ëÏ=Ø(¾Y3|>€ô½…z“;ëµ…=8êš=»ó	½êV­¼p=’ªx½"“U=`:Ó¼z<.^3=¸§Ù½¡l½èB½6½§½ã©œ=x^<_ ±;@¼¡¼Ÿ0@:WDR=sğ<¥ä·<lj<¥Ã½T¦¼;M=Íá=]¼“è¼Cíu<tFÉ»’â»6¾çÛ¶=R[Z½h17=Sd>€6G<ığV½„õ<J3 »½¢ <jÒá»½µ¼[k¼SÈ»f©"=Q—=)ñË=»;¤š’=C©=S‰<3µ.=ÚA=¬=ÒŸZ½óMx:ÄQ`½Í¼&×3½‹áı¼¢?’»¹ùE=Z\<ğÂe= ©<•›:=¸ë½…Ë½3˜½ùQ&½E“=H¤=áüŠ;.‘Š;IÁt=ó%	=¾’=Q&>'×Î=qî>ú
+½§÷¾%2Ğ½Â}­ºÙÇõ<ÕX=¶Ú$¼4÷…<Æë¢¼°=;„i¼ ÜÑ¼9ø;.4</l)»¦˜;£ˆ7¼H]»¼£O<=˜]= ÀF='@ñ¼DÕ¬=WŞK½Ål˜=mT…<  /=éº½{–İ»"§¶<®Î¬;œ§¿ºNk¶<ÒD	½Š¹;%Ú<“@¦=4í”;_<(îS<i°|<¸i=Ô†n<U Ä<˜±h=‡É=ºŸÑ
+=Ÿ­R<xG“<U‰Í<Š ½LÊ=èí=Ô;ßê.=Q+ö;–?„»Ğ¥»ÓÍL¼ìq½ĞN½` k=*´š=öÂ¼¼óÎ¤<oñ<]œ¼hGê<°¯Z=)’8=ßÃÈ<u¼ÕÓ¾CÖË½©ÆÊ½Ü‘½`¢º­c¾6T_½STF<ç=Íû%>]£.>õ”;µ´ñ<°¿…»ıØ.½€?!½ö/%¾÷v`>ú"¾æé¼½¾ó¬¾ ¬d=À¢ˆ¾¿©>28“½Ñî‰º7á%>ßRƒ¾Ã¡u=(½‹´¼ö†ü¼ü.½ßv½É4½7iø½ı©k½ &“¼
+êè¼#‹¾>Ö(¿=÷¯=DÚ)¼ò%K¼¦uß¼¡‘<zÌ\<NÊ„:í”å<2¨Â¼OÍ½Ü}J¼pÆ:½Òî½…<¼wÁá¼/½Él=+ö <‰ˆb½õ+¼ 6=Òä=½ƒ_I½ÉJ¬»e1=d¬<—^õ<Z÷°»w¾(=¡
+<cÂ¼°Rw¼÷®<=ˆ2T=ûL<yî¼+UÔ¼Ÿ4=(‡Ã¼âñ<Ğd¼€[Ú9ˆ1&½é]¼UŞ=w9½ö¾«<c¡½8#Ç;Œ»½½_Ç	½ ·l¼xæ¹;Aú¼0-<â”Í<• =»=êºà<<I¼Ğ§{»e =Ì©<Æ	5¼iÚ =\&½q=bú¾<ÓZú¼®2½f•‚<“ ¿½èî=¹˜=²›=ŸİM=2f <h;¬<Ö¦¬< ÏB=Ü©•=gT¼çà¯<á*=¹îE=¯Ï ¼d½³¬–<z½a·w=i]<;«|Æ<e^½&Y½½ˆ¼H¼µ“'=MB¼;m=`²C=ÿ±›<…«<šƒR<}ä±=kZ=ı”O¾> k¯=»=º=!º <®‚¼üL(½Ê!½;xkÅ¼XÃA<ˆ¹m¼¶Î2< v.½V@½Ü¸Ç¼]’½€œK½”ÍO½ Â<ee/:„æ¡;yÀ;½ ø÷;_™/½/P1¼Ä¹e=ÉVO=£ß=Lså=òÁ>\iÍ=Yˆ²=Á7<ëğ‚:»­x<ƒôx=DGÙ=s[	½X/·»Ëv½¼	Û=¡=à'=Y=ö/‡<”®½&ˆç¼°¦#<+_½®Ø<fd”<lá"<.ö½bMø<8€»ƒ<¼ª6²<ÀÁf;¾Ö—¼‚»ğã¼¹=Á–=°j<&“´<§)½0¾½¼:$½«ç±¼Ì~½ê>û<N'¸<É<Ô‡=ÿV€=b0ã<°°)< ,=ôÏ6=½“¼¯H=0Õ™ºzÎ;²N½Æë:¼>eø¼FËz½‡—_½QˆH¼•'•¼™F4½°H,=œ—»“É½+  ¼L”;½Á©½xß÷<‡ëÎ<o¸à<ïõÊ¼3à¾9?¡9=«Y‡¼/Ïæ<ÕI#=<ª¼Í<‹…–=‹ìP=‚=“/=äR=µ³ª»Q° <ŸÚ	=«¶¼› ½d·<óƒ¼Ê@€¼óà<i¹´¼=à&½eÆÅ¼É½GÕw<˜•¼n¯\½ùæ«<È³|<åá±¼M©F¼‰Y;¡ò=Óe,<bC<N}‰¼¹¡<å½±Ùg<ûº»¼Û:z!}= 'd:T à=
+†ç<‹-ˆ=‘5g<gŒ¼Ë<y‰Ä¼­X‘¼Ó¼½]ª6¼Wûœ¼)‘l½€,–<£ì7½ó°½dò*½Zq…<|f=„»PŞ2½—½!Ë<½,V;V˜=áu<t¼ÿœ„<Eî¼<°î»Rv=zÛ?=˜€<\úT¼Ô|=äQ<&X=uªq¼a	=‚tÑ=;·Ï=BÚ1»qu~;ug„½ÿã¼àÀ=«„¡<ÃßÎ¼h¼ª2½K8¥<ÚÑ;ñé<Kş!½€Šõ<¼*Ô»—’ä<yÊ;ÒÖl<™½v¼Ğ;Í$œ»1=°=À‹Ÿ¼%Z½¾ ½9Š¼)Ï<ß!=8D’»'Ó!=ª\y=~S(=Ù’<P}a=b.=:—£¼¯«ø¹2UB½TÿÄºéËm<Ï"9{„¼ˆÎQ<ë}u¼ka–:hV«½Ea½½zå¹9 ;=éïe;¨}}½„\C<Œ¾P½¯í<Bï =¨Z$;eç=î ª<?£Ÿ¼n<ä<~Ìü<©'L¼3”< §;<xîı<#õ¡=Ü®w½[Ø&>‚Ü=Jş„===ª Œ¼è~€¼ßæÊ»MÍ=œÏÆ¼O
+<º£y<wlà»Ê*•½{ÓºÕp½lğ½²G½ì =©Bp<YÍw=×^d¼Øv‚½º½*š³={«=ÊÀÒ=¬¶…=\¥N=éœ>-5Œ=+|3=á¼É„ÇºBï«=ÀrS=¡–½a.D=²7U=·ìE=R§»hóF= š;2ƒº—vU=Z[ =še=šİÆ:­M½ÜlÊ¼>Çã<"ş¤½ÆÛN¼o’°¼œ€>cq=Ï‰½9iÈ½\=YÉ;™*¤¼±‘<]>A½]*½!Ó¼—J¼Ë =Õ0=‹@=ìÈİ<Q¹<;0ˆ;ÂÃ=J(4=²ƒš9šx¤<8]n¼¨Xó½æêÍ½Ù×Ö½5‹½òñr<<EÔ<™g„;ø c<¤»¼CÙ¸¼!»½Šô¼>…½•-½)İ(½Y<µ½¥ø¼×AŸ»m8>$b>å4>~>ˆˆ>¸Üu> vY>‘Û.>ŞÌ=ø»ô=m:‚>—”¥>eó =o›=ÕXe=<7û>¼:½wÎ«<+7U¼#éI¼
+=Ô¼bõ½*»Ú;¯ƒ=Nf= ÖÍ¼µyN½;ÈŠ½èM<›y¿<ıD½+8=´‡„½½Œ½]s=^ú¿¼ø-®:Q"=Z-=O¨Û<zÖ(<Ğ³=Ë…ğ<_Zç<ç™<½Ù´Î»=zÜ=z >2#>‰Û¤=“6=¦5Î<noì;tª4½ F<
+‡©¼s©¼+Ö+<ù:¼v…‚¼¾ÀN½cb½ûî¼Ò]ß¼hÙî<|‡€½l
+8IHº¼.q¼£“\¼ùÛÌ=yÿò=Íz.>¼Û.>î>ş=Ö#B>çG>(¯ >qéá<£‰á<åÆK=}7>}ˆ=¾µ~½ÑCŞ¾3ì¾˜]·¾ıÓ'¾4$º^w­=äĞÄ=kv™=Üıó=á=&ª¾x+½‹¼¾ví>L‘û=»Ù«>¨¯ğ=îk®<¶f¼¨¨B>,´L<Ò£X½	r ¾Ğ~Ü½ö¾¥vÚ½Ûˆ!¾{”¾dh¾-H¾{]¾6I&¾·8Ö½)Î¼Tğ9¾è–½G›½–´$<=µ/½ßhF½h‡<9ú<<
+H¼Jlˆ¼	nÂ¼¤\§<Î0<F=ëap=©²<!hn=Ô³¼áÕÖ<N/¸½5ßÅ½‰·}½9ğ<ƒ½¸L»‡u<œÈC¼Ïûº-Â¼Ç˜¼=ı”¼qÎS<î=M¥V½8†©¼¶½ÃÊY½Ü}<Øíê;«õ= À‚·Ë ‚¼&*¼€ :ñÿ¼Ğ½C’¼àJŒ:6„æ¼+ØÂ¼Úµó<_·=ÖÕU¼Şk½@®‚¼NÃ‰<T]<` S¼8O½EM¼¤¼ªÄ<ÈA©¼6ÛÌ< e½;ØÓä»@½]~(=@vó»6ÄÖ<›°¼P3&½ë	½uqÅ<X>ec“½»‰”¼«C½(W	<>£§<ş@q<ËÜì¼óa
+¼ø´g;ÈVZ=2ê<t\¼ÅŸ[½ E	½“—=ÙHé<â½ĞÈŸ½b¼<†‚>Ş•®½¯Y½ãº€=–Cx=~pó<ql=ÍìÔ<™7½[»Óº¤YŒ¼²“½ı°:½ŞÄ=½B>ç>n½KgÁ½<‚¹½ª¾Ì¼w{#½ç¢¼¼\½RC¡9TÓ9½ ‹š<3<@†,¼ü™°<QËü<³·-<»@<oU=¦À=j¬=Æ?½´İ¼><Û¼Tœ ¼€Ú¼äáÆ<sá¼»w›²¼¹^½Å¢<§üğ<Óø<š¢ª<fNf=Ú¢¼µœb½Ö³Å½Vşû¼à-¼|K¼ ¶	<³g÷¼ZMõ<<b½6§¡¼{–¼°Z(;Â<Œç3¼Õ;tœ!¼ö?†¼€ú¾»s	<úÆ%½0•í¼cU=†Xš<à’ºÌğ.¼Àv¼;¼ª<–
+é¼ :¼>¢½û,½„r ¼@F´»}|= ,ë;bİ» M—ºÎ¡¾<¨™—½½%©8½Jœ½{¦½Ší½¸ë#½zÄ7½dq<ûˆk½;­<|É;¶ú¼UÍ;=B“Ó<ñ3Ş»u§¤<Y§>=Á½²½º"s½i9½c¹>¼¸Á<(#½¤¼ú={àÁ¼?ĞºUÜ;2©¼šõø<}2<½;¥<DA?¼äĞy½üŞ¶½åO½R¼kË^½ı(½Ûˆk½¤]½Xc”¼$×<_ à».ç9%ˆ½ ‹¼¶“<İÆ;îäu=…[:=~—[»}u\;ß@w½Íí–½ª„™¼V˜½Ïh½jv½¬=öU5»²©o;·áÄ;÷‘P¼¾®< Ùê<TM¼·¸T¼ø¸;˜Ï;v?-¼˜­Á½#ŞÛ½[\Ş¼-H»œ>½Q¬»mç„»­Ø}½<öù»—<¼õ¼2g’¼ıÍš;GwO=Şï³=u¢=qó<+ğ½ÜÙ¼Òœ½-–Æ½ñÿã»áI=*Èë=õ¿<ù] ºÍÆ¾;²í´;ÏdÉ¼ŞR­»›I"»³¶‚¼f·½UÔ«¼´Ş	½ÙXÆ½AI=#Zg<ô›g<ÿÖ½3Q½Ú1¼øUV¼ôÒo»0B=ºÕ¼7Ğ>½Î€³¼Ìm =‡AÌ¼w>Ú<ñ¦÷»s2<Œş:B”;šó½Ö ¼£¾I=GÜl¼+f/½¾ú(¼Ã<Õ‰‘<™>»ÅÃ¼Xî.½
+Mœ¼ c<‘S<Ş,«¼ÊZ#<‹=™ÀÀ½èÂ­½°F ¼R3C<
+6½iT½I®¼oàü<×1½€64¼Â¢<)âó¼gS™¼4g¼‚ú	=<ˆ=.=0v=tu¼*!½¨1x½Cç3»Ò ½°j„¼ö‚¼æ^<]‚=Ï"¼YÕ!½aI½½.½ø0<N*ú<u><ŸØƒ¼“ßr¼qã4>¦ÿ ¼0æV½à­P½ÔÔˆ¼n&‚½?U\½=Ë;¸X];Kg'½oâZ¼ùùã¼G>€<c‰=â¼#W$=SL=>â>uÒÁ½b7%=]¯
+¼M?¶¼Ôa­½et¼²¼§Û
+<oCá¼¤Û½ö M<ä;qßA;gğ.=o½½K‚½Ÿñ<<´§Ø:Àb=¡Øp¼nËA½Ö#½œc½°58½#">½B€½áCÓ¼L¤P½ùí<ÑV;Õ‰Ë<Â‰Ğ¼Ÿ\¥<ÏŸ2=Ò=¼Æ‚<„³?¾60
+½:h¼ù¢K=ûÇ˜=v~5½L2Y¼5‹î;®GĞ<ï(¼MıØº³“» (x¼·Ë¦¼úq½´‡†½.f<ğ1¼¼ê²=¾¿û½b%±½5Ëé½Ç'—½‰.…½Üàq¼£¦š¼}a½e4»Ø4½¹¾c¼´uã;Ï=õgû=ó) =®ÍŞ=9>+P½¦J¡½»Õæ<ó¦½Iõ¢½Ÿ[—½€6’=ÊÂV=p:W=©›¼¸q†=iÀÜ:‰=§ş>=×5=Xúù=»=õà)>(°€=BT‘<–½9 ş9Â®Á<æ!÷¼é$é<@bU<áØ<&z¹¼5)<È*Ä»_0=‹6¤»/ì<˜¢$<kË<Æ½˜Ò½œCÁ½Dí•<DW½}É½ÊGÅ<Ñ>¼jˆÎ<êP¼¶Î½NjŸ<r×$=uV¯:Y¾<¼fá;vs½…„<ÿ®¨¼îÒé½ìtÉ½X½ü"À½ÏRö¼
+õ!½h«¼Gæ~¼:›¼fjN½¶»!¼‘™Â¼„÷<–¨µ<—ì:Dã= ½=ÁÍ=èü}½bÖˆ½'g½o¥°½ËÀh½ÄZL=¤ğæ<[‚<8Æ€<à¾»£Á<c 
+½â…m=S¬I=q=²»Ñx½ËÀ¼ ,r=Z¿>– ?66Ú>H>„4’=hÑA;tğx;»¼;”€ğ¼0_=HO>œâ²»ˆÂk>3¬¾‹:¾>¯½¨II½Ñ°¾Ú+<,{½”ê«»Øœ¸5Ú®»ÎÔ?¼ò÷’¼ßğ´<n³¡¼G–
+=X”¼Õæ¼»GÂŒ½ZÜ½z :¾ç¯ß½3æ•= …½•â‘;ƒƒ=•=|Ğ¥=¸Ì=i÷x=üaJ=8=l <uç;´K°<f1Î:#ZX½«Äÿ¼QµÑ¼Ö“	;Ehù</#¼GÅ‚½ÕÊD½¾>û/Ã<1Ê6½Œs»Õöz¼íO =#ËC½äÜ¼	ÇÄ<<‰ó<—Í;y¹:öx*ºşü•=s[Á=PN¼W„½½G<îNï¼èß¼Ô:<Ø§»Ğ½9»E=ˆ{ï»æÅÏ<<vT¼Òüı<DCP<­= n< Ğq¼~Å”<g=Tc<N]<Î"ğ¼bò¸<OT!½}ß=úŒ<p³3;l¼½™2=ò¥Ù<U=.†<$èe<`Õ0¼á‹¼8N‡<zª"<tdH=Ş*¾Rğá<Fã¯½û J½ã¨‚»>má=&ğX=uY»Ö<½æ«=™D=0U}½e	>îs‹=1Ót½Iâä¼H‡º½ÑlA»˜{U·¶¯q¾î,½fLŒ¼Şš;Ï‰æ:®bl»»[[;>ƒ¼<á«ë<ô\±<E¡ù=%>G7§=½‡>Æbã¾Ÿ®½#‘½dIb½—S,=X=={Uö=™ı=Šç—=0~=1‘÷<¬ZH=#†¼îŸ«;Ó~¡»Æ½‹ ]½‘Ip¼|>­Û+>ª~‹½®„½¯Š­<v¼H p<ñò;÷Ú¬=V‚…=óX3<ØÃ:<ÎœÈ»•y¼ìß½7¾çÛ[¼Meq=/7=V>›<î@ô¼0s»«=z¼¼Iğ=~¦±<†ƒ\¼|¹l<¸˜æ¼pÅ[;`_A<½=À ¿¼°Â¼s\ª¼?B&½Ğ
+<ÒE½üA7¼ğK˜¼°¬;^É<Ã
+ø¼€ˆI¼øBƒ»›QÅ¼0´<€¸|<Có¼±2=*ò< M¼`&Ë;€=¦;À`¼»5+ğ½D%Ü<öì	=‡0³»NI»©=„J$=K«\<=4J=»=ßŠ<Õú<â¹X¼¶Gş<àf½lwq½BR¼[Â*¼Ä5<1~ÿ¼Ûó¼­P½!ÅZ½u+Â½OÂD¼ËYÏ<Çò<m(=X¾i½k‘½ƒ_T¼êü<kŞG=«,:=|° =Œ- =u#°¼F~=·‹<ÀöU¼3àL;úcS=Î‹<Tå»‰¾S¼õJ<æRà¼8• ½d_<gà<ÂÆP=íH=äŸY½ÚV;~q½…ì…¼*~X<kï½`½k
+ºŒ4J½L±¼Ôh½\Yñºot$½PĞì¼XM×<ã¨¼5mk=¶ ˆ=ú²w=¢¼ğ¢ñ½<$—¼[¼!=•ÄÕ<Ø2˜=÷”‘=N²'=j˜<¦¼ß4a¼·*ºoşØ<Ï½£n[<EĞU½úŸ½R;=Ò6=~ø†½pñ¨<¡Ê½2¢=—ğò=•“š½1!<$Äv<9@;»¦N@½îçf½Æ˜<=‘ç;†<İ^R½¾† ¼¤ñ±=ï!>¿&h=Zs<åÛÀ½fñä½–y½8LË¼õ3[½”¦¯»Á–S½F<½¦T;ŠI×:(6¡¼`†<cD½4*=HıX½=¢½¯:O<VîA¼‚V<mD½F ¼§h¼°õú¼Ê@½.>½1˜¥<şB6½ ¼Èa®;SºY½/»ú›µ»Uw´¹´¹:z´E½½X
+­:T¸¡<a|¼©¿<’¼„:S4=y¦<¯õÓ¼øã5¼Eõ»{^½7%5»pTª¼<"ø»'~…¼©,=õ™…;iÌ=IKC;~(¼ R<u{Á;çÇˆ;ìÚÊ¼ûóI½½ÚÌ¼˜¼ÚŸ½åVï<n½nq°¼¶sŒ½ÔŠ9=äé=Â3f> Ş½„sv½Í½€=æ]P=[&ô=å÷§=½ow=K—u¼ñR¼nZ‰=2SG=k2½hg{<›¤½”W^¼m}Y½ø=è=,6£½Ãbá·üÈ“¼úŠ<¢Å½øm7=M=«=Àm?=Û¾É<ÏiÈ=–}¨¼(Äï¼H=äÓ¾.=ô|–=Ü\P½Éäï½y@š½Çp8¼oÊƒ=êª=Er<ˆe£<8{ ;­ğß<ìÙ¢<¢5U=®H=s¦=;ÂÙ<îX=5“½±z½õé8½$œ>‹"ç½¢¢	¾3¾¸²½?—;UX ¼a#½$&½\Ä<X½#½Gò¼‘×=òk•=%‰=‹/=FÄ[<C‹Á;É6¾»q½=p½7n=Øü>«€->//->¡àš=‡Ì=r´”<û/½bn><’?X½Í¡œ;>@¼]rÜ¼Uâ¬<ÿK‰=£”·=Ó–Ÿ=ßC<X0­<¨u‹<—~=Š\ü=9c=ÓXÁ=ón=ä2¶; ßn:3ù ºø¾ıÒ<¾h¦ö¼taî=grl>w €º3a­¼ûˆ½‘¿Ä<¾§½›õB=nr;?f»,§Æ¹­½Á;³I¼šÅ;¼8Ì?=2¾i=cEÜ<b÷=»¶¼½â&³=ÁNØ½›ä´<¦I»½¥¼_+b¼#¼©(½<”»Èø—¼§”<,<Ó<×íô;,jE=KÛí<d@·¼•3¼rñ½²R“<Šw½Àş½À=JûE=ƒ >-*>ªâ=!ı>Ã•W=·¦¥<ø%Í;8°»í1¼+Z»‰¼ wå¼ÊQ<œqÕ=ˆ•¢½`†"½¿¼%{½¾Ô#¼¶²=–…Ş=§Ù>Î”‰=w®ì=²B	=òæ==ı¼ñO¾ª*¾C˜¼Ôn >,]>v@J>Ú N?Ìæ'?$Q >
+£½Ê¿nt ¿ƒ²¹¾™‰Œ¾§&@¼í<Wcv¾Ê~=äÒ¾Ùˆ3?@ä?%}û;.Â½/\¼Ó¼[<ÇäÅ½Æ`C½úê¼<RŸ¾<â/¾¶×½LÁ½Uü÷½Sœ½ÖšG½Ûw«½Ï#Y½ü˜¼aÇô=l¡=‚
+{¾?½À&œ½ÊŞ½¦S½L‹‰½-|"½îQ0½,½×ş<A})<Zñ\½#éj½k"½¾¬½fa
+½\¥ï<`Ë½y%0<+pß<£<¸O>_•+¼hñö¼ÃF;´üÇ»Âáë<3KÌ<pNS¼5Ó½¼¾Ÿ¼? @½øÿ–<™{š¼³'!½ä[_½Jc¼€â‰¼´Y½H¯¼¼" ş<ã—ª¼½Œ‡<˜Ô¼ *çºk¦Ø¼ =<8äŞ»ø$´;úÆ<kÈÛ¼ÀÀh¼À›ã¼©=`mt¼¦‹€<0<f`(½†Qò¼ r/¼®Õ½úı´<ÒÖ< N ¸@.§;Pæ3<€c<œ
+¼öN†¼ Ó¼ wÙ:Qô=Ç½†½­Iƒ=èß2= å¨<9˜ö;Ãïº†,»²ïX:İé<ëÆ=J»AH=Ó!š=û=ú4@=D;õi=*u‰<;°½\~½äü¿_Â‚=½©´>`wT:ai*=JjÙ<6mW='=ógU<2Ëm<Ğ’'½Ğe½-_Ñ¼$Kœ=ş}t>ú;4½õ<Ë:'’½
+¾½>J•½3Á½PYc½"¨ ½­Üæ¼ÈÉA½Él¼ğq‘º—é9¼9€:â¬E;7IM¼&ò€<œt<÷>ÑğM<q< ªĞ<uÌç<³>²ğú<çrq»zV=r`$=..»<|De¼IÙ<âŠ‡=Oj®=C¨»ãµÆ½ô<f½@›{¼šb®<(6Õ¼øQì;æÎD¼ß-=XºË»{Bù¼@T¼B ğ<¯‚<ğ)<ØÔ<ÀÏƒ<è¯»~È´¼ R#½h&¤<=Nu‚¼fj™¼ˆgë;Qq¼u
+=À=º €¤º¬ª½]P< Ó9!<B¯Ğ<6‘< p¦8ĞcR»Cg¬¼9=X²<hO!½kzB»í°»ùçÍ¼8Û¼îùæ¼Ü½_Zã¼o»Øº$½Šò»¾má¼ÒÇ¼¾8<QO³;Wç;™ËÑ<÷+B¼ ¶=¸ú<>Îø=Ì^G=.xß=ùm	½A¼=#=­›e¼¢¦’º¡µ¼-ñI½Â‘ñ¼Í9½ÏMÆ½E;š½ş½æÚ½Ê—\½Â[=½B“<½´p½ç„½5HY;A‘í¼EĞ½5€+½…7¼ŞÔ¼/Â¼‰á<ÿ›:½v)†¼U9ñ<¤Ä­½W¥#½éu¯<÷h<+’Ö¼W½‚=nQğ<ˆwÏ¼'Kü<öş¼É½g¼z2<±Æ&½@{½tl½(œ½ŸG½PN½J=Û½ï#½7Ù¼C‚C:¯>Î»ª8"¼{‰½ùdç»y»¼îV#½CŞoº¶â¢»4ü<Ùl<1¦Í¼qó<2ıH=upş<º¬;"Ò®<I9=6øµ<±×©=³«A¾}ÒS¾ä¥«<b}ÿ»› =b)½§)ë¼Â½l½òÂi½Äökº µ½Ï!Ø¼½½M:'½¶L½d¾Ó¼a<â“å<°@X<íº< “ì¼wô<œÃº²\¶¼-›A» ÃU½ï££½-l„½eö½WÖI¼]¼;ù˜`:-&x;ï8€¼w²½‹@¼B%½¹aA½ßrn¼>á½»ğ¼À½9½>>!¼ŒÓ»¢Ú¼_RÍ¼8só;N[½9i¤»·l×<åşû¼Dá‡½å”½âh’¼Êt,¼âAÆ¸ÃØö¼·L½¥v½~ëÀ¼)¢Æ»©"=·§"½“û½O<ÆÉ¼€ƒ¼˜J"=‘t=\\½ú5w<­\A;…I=Ä¾O½ƒ…#;‚F½2T½9Y½fŸ|½³¸¼¼c³<³7ğ¼1Ú{½«ç½•Ñª½ánª»ğİÎ<%Ïÿ<Êä¼x2½éL½h­S¼‡½…#n½ßDD<=ê==*b=âóî»Õä,=êŠ·<¶-<Ò$¬<\6æ=»g=S³°½_Ş½M#«<¿ä`;pU;>óË˜»¶”¼Õ=}—®<Dæ…¼¾K=(Í=Çô«½y"½m"0=péÛ½MzÃ9Ä¨Œ½×'Š½&kW<	[^»8kÈ<—tƒ½•|c½ÑfÒ¼>@:½k³<,UM=¯t÷¸Tˆ½Rs½#yR½\_¢¼Ó¢¼ò	=.ß¯¾Ö¸½P¤é=Zš>ØZ™=3™_<ß¯Ô¼ù.«¼¹Ù=2Ş»ù0"9,ğ‚¼[Œ½…º…½“eH½rP½*TÕ½Ìª¼›†ù½Â¾tI¾¢½^û½B?½)ì„½³ÿî;Oó¥<Ú¼Yfœ<‹8j<’iT½w ¼DØ¡;.¼ñLü<˜]¹=Y=iî>îO<«ùƒ= Å<ƒ4£>Ş=rÚ‹=…À=.Ñ=}>wmú=eá=Rñ.>$M>ñªÑ<oR™½ª?¤½A
+.½Q/½	 _¼77m½cÔÁ¼îáF½.—È¼r<ı¿<öò_½‡®Ü»Ö/3½H½W·¼[ŸT<õ*¼ªa½ƒ×I½ûúp>¬é=çd÷½Š¶;»ÇĞ7=>Ä<3/“<µ*½%‹<ˆäi<Uœğ<t_¼!\!½hZ½Uë»­]½]É!=¦s¾½ólë¼Şâ³½p›=½ãq½n·¾½*›½Õ´½,J½‘¤¼v%»û
+å¼áx2:ß ½=b%½>&±<®Y…<‚w=›= M=G0=N8ó»W8‹=Gâ>­İ=¤o¤=l=‹lÜ=ù¹i=sS=âR¿=%+×=J4Ú=+õ^¼–Ø¹½Oo½j #=pÙè=>Ã>ƒ‡Š=}ÆG=T86½oéù¼6Ö=¨G=ÌÊÖ<E¥”½ıH½;Ùò=	">«O>Í-ˆ¾7F—½_r¾¦Ç=âìš=†”¾â-¤¼Z»\½°ª¾æû"½ó2Ä½Ì#Œ½ei½=ª½ÀÏ½§š½óÕê½­T.¾FÊ½øÉ<=/Ta>b-L=/R½®Â<ÅŸ!=ó=òğg¼ÆB;­†L;”¼t°=~G¨<áß9¼[¯ì:°xK¼	è»åÜ<	N-½,\4½<S½¿şU¼¬ªL=ØÖ½Úªà½pª7;Ÿ'½ì½IXÏ¹øş¯<©gŸ»YÉQ»ÃØµ»o<P¼·½`µù½u¿½²?=Ä'½š_³<Š÷<6Zâ<œ9P<h±—;¶¢<ÖeË< ÷«:kšõ¼®\Ô< ˜;ÊÍ<Ş½ä¼ì¥*¼¨EÛ¼Pf;=0Á<±=ZÊú<¸Æê¼ÕÓ#=P«;å= 1<Xé»+â=Xü¼À u:è@¿»€Äö:¬ÛC¼u€=€º»
+<ıÎ+=
+P8¾-l =š·„¼†ç—½&@²¼ó»fM½€Šà»sêo=ôã¼9®*=v°Ç=[T<Ã=‹¯‹»ä^+¼pe=ü“x½Äò5¾*A¼a‚=ÕQ¼ál¼H1½ã4±¼×2<En½î¼¼o<a|˜;Ş¨í¼(Oš¼¡í˜=MZ>å ˆ<aß=Ü§¨=Ü“{ºëî6=í6V<%$c¼Jk<Î2™ºïQ= hœ<5¿º: Æ½¢¦›<»H<0¡ª¼—eŞ»R$ó;J7©=]–ñ=·°«¼œƒ/½\^Ç½¥H½üUš=Éª+=È÷,<=	?=D‡=²z%½E¸=½U¬éºT—=iÙŞ½Û•.¾áú;¾Â¯¼½Şs¸¼»dÜ¼´<àÕº`½”¼ó=á—»Îôã¼hßÂ»0$¼ÀÄk¼/½Õ;=)+=Kù½r†Õ<`‰G<jŠ¼9H¼ ½è;ÔÓ<%å=ÉĞã<p˜;ãˆ =ğŞÉ¼ î¸96ô½¸‚£<L(<kÃÎ¼~9½¼Öë€¼‹¼¤½øé%¼ÉÙ]<Zp(½ªÔ<å³6<lYâ»ú¶÷º¬8¨<DMN»Óm»WKâ<p¹»Èö½ºÒF<ê(½¯=Ö¾j;‘Öt»ĞŸ½©‡;â$¡½ıƒŞ<K6d<±¼÷¼ÆĞ ¼ù~”<Iá…½³)½2Z½hIN<\³,¼EA>½}H½7Ë:½ähC¼¢ğg½Ä‹·<GÓ½\Ö=S¡¼8}<::=Ì²<àì=¼ÔA7; ²<vñÊ¼?eÜ¼ü4½l•<uûo»Ø†n<¶g½-½qEô9bBF½`2s½È”¼›H½D0‹½^o*½‘ÿ{¼Ur¼A$½CÙ
+¼íR½UV2½Áñ@:!Q½fèH½w÷«<È2ª¼£DÙ¼¿¬=)È=¨~Ê¼ıi ½Î)½Ãñ¼F¼Ä+<0g><g\Â;í`.½ù8•<£´™;êƒ »üR‰=7æ<U\½¼;u½ÎO¼¡º½6æ¼pÈ¤½kØ]<†C½¯Şª»¤»7½…^½DZG½4°Ø;k£ò¼¡uÃ»¦S™½¬dÊ½zâ›½Éú¼|Æj½ì¬½F´`<®È½‡÷¼Ÿ;†½ÀYI½_ƒŞ<Ñæø:Aşw<AWm»ca	=x »¤n½¬ÈK½Ù†\¼eØ¼óL-½Ï’K½¾t;¦êĞº:Še=Îé½ù5t½°B½¿„Ù¼¥}ÿ<Ö½.0½§‚<ç'=)k­¼¿³4ºrtı<‹ş¼É+½Ü•¼Èëé¼Ï$G<¬€U¼¸¦½á`=u$<#µ1¼Å¢­;c˜¼%Æ¸¼c ½Ï@­<D	`½ÑÙq½[™æ<(ÓÅ¼Ìäº˜K<{ü¶½Ï×½(Ò…½Œ`½*w¼;@í‹<ó"½<Zçã<T“+½KO½{=¯;K…;}%´¼ğ»<7Q½½®¾›¼_Í½Z]¾¼º§=‡r<š±™<°›»€W½<fŸ»¹J¦»Ã#¡¼“ )=k¨é<?+‚=|v–<è¨:îÈ&»p
+½ON½FS>AĞ¢½İŸ½½—³k=+üK½éìÌ½è·­<Š+®=[8º=Pº=’;Œ:GI=:‡|¼)ö!<”Ä˜¼Y]¼„tË<øF†½.Ş6¾4³¼7(<ÛJ‰º0ğä»á¶È¼ÂmE=ŞO¼ÉOÁ»²Y»Àô“¼>©œ<[T±;r&%½W0¼*tø»)áÖ<ù‘Â¼œT!<Ö¬P¾ØTrºªİ=Ña:ß‘3=•µs½^¨¼’'½Rd3½Àbå¼'a½œfõ¼Fô¨;nè6<O»Ş;}<G›~¼YÑ¼7>oÉ.>[=U´³=`Ë=³ÉÏ=-Œ=X >Ğæ=/öÕ=ä>>K1›=‹Hk<îæ=¡•=Â§Œ;YmÄ¼Ç¼”²=®Xi½ÎY¼2‰½å½¼ã‚C=†/>hÅ>ÌZ•=œE>‚>‡=e+=¥@>fÚÑ=ä‡ÿ½vV¦¾| ¦¾V*é¾,Új½<3W½ßP=£¥É<.‘õ»£Ò~99Sş<)À¼Æ…ƒ<)Õß¼/®¼á¿|<-Í<™8È<›Ã<¼çö¼±D!=))p<·¦¹½^ı;½ëg!½p½qÇ¯½Èƒ=ÉL«»&Ë½ ½DX–<â|<6¯.½ñB½Ç[4=ÁLT¼$K>Ór7=‚Ö½ïc°=PV=;D4=Öy=õ~”=%¥=Ìq=l<4¾±<İº"=Yb¤=KãP=âO<Ç5_½Ìç»ÌÙ¼/^=y >~©ï<­*Æ¼16#½¢©m½0qœ<uæ>>×‹>Ó°¬=/=ç,š=­Hš¼¬¼)$=.®=yõ1¾Y½E¾€¾øR¾Œ,¾ET|¾R¤n¾}Å4¾©Ê½tó¿=h‹¿=Åå=íŒ~=A$j=Ë.=»6wª»uœ3=æ–\>®Ü0>)ïu¾ÎD=ˆå½&Î³¼Jœğ½9Ì¨=ë}ˆ¼V¶­½Ÿ^=ÇÕ£½¯ö¼“˜j½@<½âä?½¥Æt½I˜½Ìµ.½ÁE^½Eø£;3©‡>Ü7?|KZ<Š`;w¿È¼ YÄ;;Ç³¼mİ¼ÛİS;L¼@)½°¿¼F#:½o¦æ½ô«¼ñğ¼oOZ<ÎÜ<·Ö½f{½…›l¼¼Â&¼Ç¾2=å<—½rä¼`ÍT=Á¡…½Èı”½öæN½ö9½Ã
+½ÄÚã¼Òş'½YN ½Æ,%=²R¦=(ç¼ínÇ¼p­”¼Ûû¼P;îk½ ÜûºÀ×º»B)½š¼:3•<VµC¼w¡½	Ù
+=¼ÖT¼¤;Õ>	=ğõ©<„ò	½¿=°K>¼<$.<õ—<¤Hn<†Mé<	š¼º«ı<:úØ<L®½–…~¼/}=°Xı¼<m½ÎÒ<\p<¨²•;å=pu;V‘m9Ó,<fø=Õ€§=ƒ/Â¼I›2<i?—=à£¨<§$½ÈS½©Ä›<ßø0>,ö=£Ÿ½ïzS¾¦ìü½äF>D™Å=Àé½giy¾Á¯(<Îä½¥”ˆ=ç&>ü"È¼©F¼õZ½S‘½P
+¦¼ˆ”ˆ½ u‡½¼ã3¼Èê”=Ë#0=ûœR½;½Ô„=F2“<SFw;îmÖ»qzl=Å¼TU½zKu¼öøU:Ü‰¼
+¾½h“¾q‚µ½ÍFp½š»I½Ò»R=ÿÇ	½`X½àÀ0>ˆü¼R¡¼™†½şO½C\¬=Y©¼”lÎ½)œ½6gp½¸S4½ıÕŸ¼Dì¼{Éº½Á½Rc=|°‘=8•P¹.¹Ä<(==›J¼¼×r=@¼ÚS½:nô<0µğ¼ñŞ=C'=¸iå¼²â<¤-¼€1¼è#Ï;¾ë€<ÛPè¼u\'=ê*ï<ã2Å¼Î.¡<±?–»ª•»< Z~ºtòf<\Ê><Í~=`xÀ;‡=€äá;ã[<˜»8I”»\E ½¡$=KØ¿<&ó)<b¶Ñ;.¶<…	ƒ½)Õ¼`ˆ½jÂt½|¹A¼ƒ¥½Có ½TS'½mœ|½Ñ p½Gi=êÜÎ<¥> <½¾}Ÿ½#Ö¼¹2^½=Â>4ŸZ=ƒŞ™=t¥<şó	¼ªnq¼@_Ï¼¢eã¼\0
+½œw¥½(ä»<şâ<ÜU2<10?»àè;Ádö<2Š¢<o½½††;»<I8µ<>¢Š:Í7½Ü³<Sñ¼î›Z½çsü¼»d¼LÉ¯»ØI¡<L»2±<Q­Ş½|sê»îí?½ŒB§<Şy(½!³Ñ;^&½>Ÿe»-½è6$<A¼«#+½‰½UŒ½·=òŞ©;;Ş¼ÃíºÒ!¼s+ <ó°Ì<ûf¼óõ°< û9½Í4½İõ ¼Y; ½jö½Øaï½G“õ½gT½®Ãğ¼*Ô%=SãE=åE|»ªó²½ÅiJ½ ç&½ÏYb½h"¼+)Ó½AÚ:í%¸¼ÃÿÈ¼Á0«¼ª“"½½™Š½k¼â¼Q"º¼	•<=¯k:î^Õ<ÿV¼úz¸#î•½õ(•½}ıƒ½€4©½Öé>½¼”;f?=Ø^<çŞU<#ÉÛ9Éƒ<ßÍ;¯é<°
+½JP+¼â²¾¸º¡=-Gs½ÙîÙ¼q¿‘»¤Â!=ï¹ A½'n¼›Ñ¼¤°¼>+	½˜rc<öà:"3›<Œİ”8‚V1=	d½M¿ã¼XD¢;t·¾¼òR=	A<î =ÔÇ<Üî='K“¼Â\½<‹Ëa¼ç¤¼Y¢¼Pi¼Ş!–½)?”½<j~½,¤<uS<ÀXa¼ÕIC½Õò½{¥p½ÃÓm½™?<S¯ß:¥;c»zb?½aÂ½tIl<<?¼ûüP½jØ¼
+ñ<£<FÙ=õ¡<m*µ<;Ğ=ê­¾rm>¼I=„°İ¼9ç¼äîd<¸®¹¼< ¶<ô•¥¼…‚q½½üà½ŒÛ ¾´FÀ;ÚØ½¡<ÔÇî=C©	>\°(¾Íí=Êëñ¼zLo¼Qä¼ã±¾=şºl½«š”<>ê½¥1=ZÛ»õWŒ½÷Â‹½¤·=½JY›=#Yµ=*r½£Á=^ÏÁ½ï*v=:ÖÁ¼€Í¼ÜÚØ¼ µ¼ö$ù;_ú»ù©½W‰¼Ó0Q½°ğ½gm½ı°è¼›h^½Ï\=ôª=ad­:·+¿B+q;Ğ'5>Âƒn>Õ»>Ûº½í+Ğ;VÈ½‡Õ¾¼Õ£í<³x:½F¯r½²*½2­¼Ék›=g>¼=nRj½2“Î¼úÆ)>™”¶=4•½=èè=İİ”=n‚=õw=£÷=Y%½7±·½’¥	¾ ¡#¾?|¾ã`½ÃC=i÷I=*mg=ô)=ùL<Í€»Æ°r¼‚O+<Åù¼ÂZĞ<Ä‚*¾‹ ¾eT¾(„°½Ä¤½q°ç½Á€Ê½A˜¾›¾ßc6½g	Ú<>¸Æ¼EN9gI$½`è<6v´=‹£'½„úâ<¢·º€tz=Of»¶hu=“½›¢½§Ğ»2Ìæ½µ(ÿ<)»£„ÿ=ï™“½É
+=âÆ0<±É™½£¤F<²u”;¥2x<?²;éßF½¼=¤–½¼tlî<Ô
+½Ó+à¼uß4=šˆ¦<È ½İ]=R÷6½:ø™=·
+g=*a=êN<ì›ö<C ¼x{º¼›ı¼Ğo¼ê"½ş-ó½o½Üôı½ş,½Cˆ€½/ç=¿¢h=¤Êd½èq¼JÊ´¼ˆe½„<q½ãey=´ib½V¯½‘˜¾\é½Fr¹½5@½|Êí¼oş1½[¡ë½ Çã»ˆ*‹=ÛuÃ<.{š<K<4½p×Ï¾Ê¾§‡¾l|"¾>Mİ»®ƒ=CÛ‡=@Ò¾nÚ·¾^½oà?Æ À=pOH?Ø»¾ Ål¿LºX;qjÊ=œ"	¾ÿ~¼‡İŒ½Ÿ$C½f	·vk<^ÂÁ=Qgü<WÈÎ=Rk™=~æ\=Î†ä< :>#q>q«l>¼>xÂ´<ıº¾*6Bsqueeze.8.biasJ ˜)1<ğØË¹›‘<ã£lºœ’1¼A½Ø¼€S¯¼; ½*šÀBdraw.0.weightJ€ÊS‚>IoÒ¾¨è·>bÍA>\Ê>”uØ=CîÇ¾ä4à<›·¾G =>—>I¥¾ä\¾Ïš.¾ã©>Ó¿³½½†¾Ñ)”>[m>@Á½À°&=@Ï1=¿õ®>¶úQ>A€²<ØZ?;/Ó7>3ÔH¾­¿‡>ühõ=ï©=â•p>ä>Õ½À5Ì¾÷ Š¾‚Œ·>3k½»ƒ¾Ğùü>â	¾²‚>1|>Ôg=ä”>¹X–>©³½0B¾Í¿é=Xk¤=‡J¾>…¾*6œ>b±÷½.ŸI¾ãŠ>Ï˜ ¾æ³ü½
+ôı½Ÿ§>.Æ	>ç_±><æÿ½5ƒ>-ä’¾¢±>Jô¿½0Š†½WÂn>I+—;$
+¾°ª–½Uh=j+b½\ğ6= #Y¾uĞ)¾VÙÅ>;èÉ½½g™¾•zª>È—½†¨<lL>¿TÉ=…s¦¾Ò%=ï¤>ÊÜ½  >‚Áœ>úg#>Êø˜¾ùÄ`>'[>œó=Ô=½ÍU¶¾}E¼Ğµ‘½^ó¶>²¿¢¾•lú=ß‰;ª†„ºü0½6:^>=u„¾g=çG¾p®=$Üÿ;µSş=À>Î -¾fz_¾ìnĞ½záµ>’`¾ÿ*>%¾nÿµ¼Ãè¯=K¨‹½î *¾M/>£Bˆ>;àj>ôİc=!‘Õ½%$×<6Zc>·Ca¾šn>—5v¾g½¡¢F¾`~Ì½ïÒ‡¾vºå½oy§>KÑ>{\¾ÖéÔ>æ>v½JÛ=N¬¶>8'*¾*ëñ½ıàb¼iQ£¾¥ÙÖ½"‹¾ºÚş¼ãt>‰h->šL<.mÏ>_áL>â÷ò½‡>°F•¼jù;>ñ&‰;´qË=ˆBi¾Æ:¯¾HÓ“¾²<¡¾€Ü¾|eÆ=cµ=öka=?€>Õ†ƒ>lï‹>ß›m>™_:½=yR¾Ê•ì<ÏÀ.½O›¾çĞY>è$›½O>~E?>úö’¾û†¡=Pïe¾°2r¾¬—=µ·>Tf`¾L¹¥=ODç½…N¾§À¾`„„¾Æ=ìîm>îëf>xŞf¾¼ç½Mù>9p;Í£<çô¾Ç°¾KÒp¾şı½±é=uc8=šœ¾ùt>¡S¾XC+>*d¾,m9>]ş>0Ï¾h¤)>±{K¾ü‘¾Ö‰¼b¨ª¾š˜M<Âs>€£…½"{½\Œ=!™Ö½-Y>&_Ñ¾Q„<%à ¾` {¾O¿@>7®=œ×¥½Üõ®>ğpw¾	%>â¦´½ÊÄı=h@¾½9Æ¾ê€“¾F›B½<õ¡¾×i>Ç¾|•r¾«;=;%s¾y%«½8ÜÇ>óM¾w®—¾2yv>^`R¾bÖy>°g½ˆ3+½IÈ©>¢B=):¾•¶¾ğïÓ¾;ÈC¾"	N=®Äf>Mi>}d(¿DÎh>À«>Sm½Œˆƒ½Ÿí¾©B?³=\ëØ=è¹(>ƒ>{ã¾Bâ>ŞÀ½İ¹>ê¾N`ê½¾
+©=ğ >0ê>~D"=Ÿí=îˆ0¾wâ
+=Æ_e>`@ >È ™¾
+!N¾DgY¾ÔÙk¾¼R³¾>Ñ?¾ş‡=ñO¹½Ÿ¼=nëï;Kö¾B½‰=ºÈ&¾ûÈ¾-¸D=¹V½ÂÁâ=AÕ½Íé1½›ñÀ½Ê‹Å>õ®¾J‚ ¾Y8½b4Ê½DüR>=E“>Â¢>³)¾µÒ9¾46>DkK>¶¤‹¾˜ª{½x~x½Ê+â¼Zˆ½ı'›¾æ/¾½Ü½ÃÇ„¼ìŒ³½÷Ò¾15¨>?Ú½ÃCv>ñó¡¾“±¦¾^£=> Óƒ>pŞ!¾$
+
+>°Š¾ÌK\<âQ½˜¤ƒ>À”=Íô;>·½¼²®>Môô=ÃßŠ=‹Ğ>U˜¾H>z¿
+¾\[l¾×‰>°è8¼+×Ä¾ãñ°=ûê=‘¯T¾xL>è U= Äˆ¾ÓS¾Â-¾4 ¾£là<qåC>×¾íH'¼iLG¾İfu¾ŸÛ‹½¨à`¼”>h™>o´>º¤¶=ú^¾l÷I½Zâš¾ 4½@¢4>„º=G,4>YR•>ÙZ7> +³½îû>áŠö=ÈÒ{¾÷÷Ü=Gî€>“l=×.Ç> ¬¾¨»½;¡>Yš¾Êİî½4W¥>‚˜">™eÕ>Õ•ú<ë\>‹v­¾õB¾(a’=Ó¢Î¾şàÙ¼ÓÓ_¼‚Õ´>§£=økR>]Õé;Ç)>ƒ÷¾ƒÿz¼À¼¤¾|ÎÄ¾ˆäî>ñZ	?	 ¾ïD>ôv˜½‡:…¾³b>ñŸ>4J¾Gİ=Á ¾{B¦¾§RŒ¾ñÓ$½Z’>Ë3>¦ùÃ>Üæ}>İn;½×âˆ¾~
+µ¾-J¾×j¾D¡‡>˜£à½JŒ ½²1F=Œ}Œ>µM±ºpÉ¾>ü1†¾Æ´˜¾ˆ.^½ß%>ÎÉb>H>“2‰>pßT¾ÀÓ¢=œ–>ÊO€¾‹Âe>—ˆƒ¾?ƒ>#*A>¾²«>ò-¼¾V<$>Ç¾]Ö>Uè„½j¬ú¼úŒ!¾3r¶=)ë7¾p¸‹¾hñL½gŸi=".=7Õ»;ˆ<i÷‚½ÙÔ·>¦›6¾©^E>>Ÿ½T«>…k>oÉF¾‘š”>H{
+=+5½P÷&>ç+=Áœ•¾/¾×i>ıØ‰¾Z¿ >âÒ>æO ¾hÀõ=3œË¾]º=ã%¾¥'<±çG=†‹,¾]`½ç>mF5¾§>Æèa>‘Ö¬;†ˆm<­çŸ>ÿWT¾2Zb¼}‚	¾&ì¸¾¤ˆ¾«˜Á¾J8—>—mÁ>á+x;’®£>&éù½Ù)>û¬-¾qş–>	ÿV>aB>lœ<ÈÂ">g$‚>´G>‘;½ûi¿=Ú‰½fgR¾ÓüN=“U„>´ƒ>ç½m$>•>	<”°³>GWá¾y*§=µf¾[59>n£ˆ>ú€>€×½­.=Åëâ=\Ä<÷ø=CaŸ>¬ô„>¥$¼õ+=¤AT¾‘òn¾ºÂâ½ O½’gd>ÂR>ê~>¨{Û½«„Œ>YÉ¬>µ÷›¾óß¢> ù=xqü=
+|>b÷R> ã±;hsº½œ«‰=(3¾¦À½†q¾Ïçj>äİ’¾¯úÍ>z¾‚I~>Ü8½°)¢¾S¥=¸B!¾'º«¾"p=Iy¬½O =Ö!>#;¾¾¾>²àñ½¥c†½ÚUB>áûI¾+_½¾ƒ<ö-¨=~òû<Wë>.
+>Hƒ¾w:¾(Åİ=#‘¼ØZ9¾S,)>Ñw¨>®4¾`º˜¼‡t»Œ×>k6<¼H6œ>Ãîû=I>¾Ú›¾„ø¶=|b+>±¿ŞOE¾¸¥¾óô½G^Î=J"h>gšw¾KÔÎ>\¾'mŸ¾ŠWh>Ï˜>@ª”¼¼üÏ½8í4=æŞ)>âl'>NV6¾ A<ÔNÇ=ÈÉQ=°–=øÂ¤=,ò¿=ùÏ5>uË½C…>Gå•½$.¾ÈÖ>ÒÏB¾Úº¾+½ Ş—>0µ¡¾£½=ş¸&¾[Ê<²ƒ3>ÄjT¾ÛÃ¾¢—¾\ïõ½CÅË¼r³Õ½I»Ø=ùÍH>HB¾828=JĞ§¾Å¥>ğ‡È¼µG©>»c>Â—O¾kŒ>ˆy¢¾Œ«¾£Ú–>¶ÆÔ½ôP <NÛF¾™d~¾°/ı¾÷9=´6›¾°EÊ½*d>¨“‹¾*v>§.³>ğ…\½ı>à<«
+À½çÿÿ>‰1í>/·7½’T¶>ä‡¾(¦¾öÓ‰>­;	¿+v½%ÁC¾³( ¾ÎĞ=>ª¢¾-<İ=¡Q¾½+ k>9½Ş‰Ü¾x÷K>yl>T|´¾\U=Y/½’,–>Ë„y¾í>°;¸¾œ"¾îDä=å Ğ="o%¾S…>£‰=š->ö­V¾4¯=0¯=Ò³R>Ár—> »H>T»Õ>OÖÎ½01P¾ÜªZ¼œjÉ<÷fÑ¼;µœ¾@”Ø¼ï¤ô<2‚q>õ>K¡=gßˆ>¹1j¼~p÷=•dĞ¾ïÕ½S()½?£ã=Ö-„<VBd¾úŒé¼Ûı¾›¦(>²‡<Zä¡¾»• ¾¡g¾=²=]>ªŸ½RC™>mì…=ÅYc>©­½ Cl>u)>9ü=.ƒ ¾¬ki=¡öà½(¾­Ë½$Ej¾Ÿ7>´3E>Dï'¾â©Ü<ŸÎª¾Áõ=­IÜ¾³ãH¾–í—<åŞ¼Ø‰´¼âw“¾¯ñ¬=ÿº>Ëµ:>Ü»r¾X…½|£>=ÖV{¾×«<Å÷=g‰<Ó?¾	è¾ú‹ë>Æ_p>é† ¾„¦ì½â>Š„»“º‚>”´V½Á¹a=ï©>«‡Æ¾<è/Í¾/@¾—lE¾~c1¾^k¾™>Ÿ3Î=1¯>ÑMc¾ò²‰¾şğ±¼ÏÏY¾¼ó%>áLZ>¦eâ<¬&½—Ä”<êUÉ¾6q¿½¯8¾ ú>§’½ŒF”¾úá6>³>`M‰<€õM½g$ ¾,ì=€?ç<ˆ%¾¾cx>FU>•¹…>ŠÁy>·ÓV¾»¥>À;å»a„Í¾ì&>ì6¾ƒ)½”a*>îd7>:õv>Øq1¾{°¾WY=K¹í<ÎM*>´›É>¿iÁ½ğKC¾•[½Nu¾(Ùš¾
+;>lVŸ¾‰[—>Éè>aĞ¥>nÄ®¾år8>€5Á½ìV¾Q!E½ì_f>šUH<Y@<¾Ÿ>Å&F½™\Ã=`·=%½1½tbY>·ë>îdg>Ê·½À;Ó‰=sR¾‰ˆ™>"%?>
+ã>û¥§>‘>½Î­J>¢=c >:¾	Ø¾Ëq>OZ>Zï"¾ÌÈÅ=o†¾ÇC>‡«>é.¬>7ëi=ËÈa>Ã­¾¥%›¼ësA>ySÙ<(v»uj&=¢ê¤=<=ôd¿¬Z½´³2>ï=fíQ>Vß<óŞ:¾f!>—­¾ |j½ ä¼!¿˜>E!¢>âš3>¾ºÖ=Lù=ö‰>ù]=)ò°¾¶úó=Ãçg¾;¶¼’ˆ*>ÛŠ£=Úóœ>^ƒ¬>.·¾¢4>ÊüÈ=3äÉ½ÌY¾ı—ª>Lâ°¾p}p¾
+–¾;£Z¾'hy=¡Lp>ÖĞz½€Z¾³ls>yƒ$=Â¬o¾ã¼ò…>’-=AY›>·j.>áz¾	H˜>aƒ|>ÁÚ»kT„>²Ş«½Jà{½‹á>s™¾kF:¾ä?%¾+Ú«¼nÌ‰½¨À"=pF¾hk”>‚½=ç¼Î¾ş5¬¾E•4¾ò4A=y=œ=ñF>²Â¨¾¨Õ>²5ƒ>/«¾Üµ°¾Ec¢¾
+kK½òp¾´xÌ¾pi«½¯<j>¸¢¦½OãŸ¾ûÿK¾ n>u+ë<N/¾ùÄ¥¾´T–=e¥·½Sƒ~¾’Ö¯>W_O> âñ<ÿ•í=÷ƒ>ÙS{¾J0q½ ½}€¾³kË>Q¾ù %½/L">R‹>ÂºO¼Ê¥>€>ÂŒ¾‚¾X¾V"5<]é‹> J¾ñ7½á{}>S¶é½¡/8>Ğ  ¼Äz¾cCd¾«¸>J¼5¾ƒ]‡<f>M3™=)×'¼‚®˜½#-¾Ø>àôÊ½±>uğ8>Ôé>ñ%%¾eğx¾0ÊÅ½È‡ç==ó°>êt>€a)¾×‚>ä2j¾ÚŒC¾u¾“>¹O¾ü®½G§¾ ª >Öê¬>†=ÊZ^¾·â+¾q}1>À2¾ -=(’¾ä®Å>ÅÀ¾L~è¼÷,=ÀÑ=9õŸ½U
+ğ>Íc¾H$È<×ÎR¾hv¾‚B>ıÙ„>¶Q+>¬ŞØ=ª}q>ÎB>Üeú½ñÎ#¾‰ı=õ_v>—~X>«V¥<œ¿½>Û^k¾>ó=mƒ>êX°=¡n‹>u°>•Şk¾`Ô>zÏc>"—X>å#>`Ï|>ÍÀ~¼™Ş£>¦v?¾G„²¾T>
+?nÉW=BÉ€>cî¾¿­>Ø¾‹/½˜òA»éQ²¾^g>R¾§íI>¢»İ€P¾ïí>Õ§™>ƒÅ¾ÍA>+^1>áu{¾çœ§="Û¯¾õNg¼ø™¾H²>€“v=¥Íœ>5<ÀN8¾¾=µNä=½u>£Ú½¶8¤>Pv¾PšŸ¾Í¾(>*ô‡>É¥à=(‹J½´ü˜¾ñ]A>òÆ¿¾h4¾KM>Ä‘¾l¾!Jê½(*¿=ÉA>¾@ÈJ¼Ìö";Cˆ>WV_>—ô=,‹=}‰»rX=E.>
+aª<$O“>'¡6¾€q½Âa–¾¯y”=h¾ıF,=÷_„¾´Y¿=Ì®m=A£¶>êÍ˜<ğ½‹<½/ª>Àk’;5X‚>cU±>š>ª<$>Ú<g>jŞ@>é¶w=º%>RÀ/¾…ìÇ½Íõ=_ ¾â+m½åÜ^=kaÃ=>Ög¼gJT½®a¤½F>_h¾3e{¼ÃÛ=ûR>öÊ‰>õM«¼z¸¸½¹¸Ë½UˆÀ½½¿y¾€€ä½£jW>Î0Ç=®a<¾L«O>jQ=s¢< >oD2¾’»”¼·}>ôET>'_>·q–½z3_<^­X>¹²¥<èD>Ÿrè=²3>É1>ĞFœ¾VŠ‘¾à(¦¾œŠ¡>zîí½F ¾¾h#>®\Ç½…¿I=ÛL5½§Ò¶>Ş «¾›c²¾!ê›>G¾hq±=ªï>˜Ic=…®d¾’<~¾×¢>~‡”=¤1v>¼¹Š>vû,>ÌÅ>’+L>­Ïf¾]—ˆ>@§›½mæ‹> éÁ¼NÅ'>Å«…>yk™=1J'½ üò=qÇÈ¾ÄÌ/½	5½î€¡¾ú½P½D™´¼şÜÁ¾)®C>÷ ›>Áææ>f›@½´¾²Ø£>ó²>.)=¾õ•G¾Ó‰G½Øõ­>SÃ¼@é¬¾ÎH2¾™–¾£@>\+¾áÜ­>©¯)>0ĞB=ürH;âÔ’>©2©=[`\¾D`¥>Çy‹½s#‡=\ü¬=xÄ¾B¼"bı»pI¾Xš>Øï„>ÿ ½#ø¼Ğ™r>/¥×½,"å=·«©¾oX	½øÂ>}%¶>ßtÛ½1Ãğ¼"t><M>B¥'>’‹>Ì”¾“U‰= k>>åÈ£¾î¬L=Œ=Ò²›=#MÚ>¹z(½j>„<ˆ-œ¾Ë¿Š>ûWp¾Ù©h>Œe”¾ÿ\—>ÛTY½Î|ã>®™=ÕN¾×™Î½l¸¾ñ¯>2¨>u¾¯æ€¾˜¯¼ëM{¼àä<¾åö8>!o ½.Âà=8´Ÿ>ıÅ¾•qb½_•¾·]¾:H>’‘ƒ¾”: ‡t>íó•>góŠ>§ÿ;>É
+>‡d½ã!>w!½	ö&>Äz9¾ Ä>ı¾Í£î½q!Ç¾Ue<]sèºlb¾ÇeL¾œ™->û›>Øõ¸>ˆŠj>Mê´¾eò6>}T>êZ¥=„T¾éû»¾•n¾ëş3>û_‰>Ã0x>T½Œ¾!¾  d=Xb³¾ÿX¤¼E
+>áQî=©3N=º¯É½R5;> í§¾tø>"S>ñvÑ¾‚åo=g¼ú=ém>Yc–>×ÖÔ½ö½„F"¾ÆªN>Y®¾ê7)¾Jê¾>÷¢n>CT˜>}¸>Ü¾7ÎØ½.½·‹±>%‹¤½hD½*’]>ƒœM>ØR¾0=¾“¹¾pç=‡B¬>V>#>^|Q>øÙŞ=œ¸½xşn½¯B˜>L;š=€­=jİS>y|‚>´Î=À$½%PT¾‰Û¾m¿¾¨>a'¶>FL¾
+’°>µÚ/½:×€»_'2>“˜­¾Ş$¾0<r;¾È/ú=yİ)¾;mÀ¾…»¾¸­>è
+\>hX“¾ ,h¾İ5¾ånÉ>^3ğ=uì
+>‚}T>L9‹=ê\>É‡¾X=¹>!X>ğF°=º‘>À«½[ZM¾¥Bø½N$U¾k@¼Ş{è={xª=4X½í=I°m¾ü1±¾ Ë1¾8¾Ì>ø§Ø¾®Î<>¿™‘>üß¾)¾ u*>¦5¾jÆ¬¾[ K½9	½*n%¾a¸™<È 7>Ö P>Ã,Ã=ífx>Õ6¾
+ó¼}E=_AÁ=Óá”½=4¨>	~•¾NÁ:¾Ÿ”¾‘wø<cÊ’¾§ò†>è'f¾+×=]à¦>©Ùª>Û×=¡H­>#+>‡>eR‘=³¸o¾s¤>7ç¾PŸ>yS†> À’>êê½lìû=[~j>{[j¾ >79¾Tô¢¾Â#‘¾°Ú=ãŒ>ÓF«¾PûÑ=ö>×Í¦¾Éˆ>ì²¯¾ÿo‘=l‡A¾5g^>×ÃŞ¾b>ÜiY¾uÑ$>1E>XT×¾ ƒ¾Ó¸;¶§=9Åy¾k«
+>mk¾¼Üé½½ğ.>yˆ¥½F9?>jk?Í²¾û8š=Í[>x#f=9'>bC>kè„>‹øŒ>B¾Y>D‡Ä=¶ª>Ånv>µ@¼ì®Ç½l|¼~X”½ÊÀ>³d·½œÁ¾Ì¥=€¾¶<ÕÚd=»s½»u?='F|½ßû¡>/Æó½Rîú¾º½,¾¨Fº"ÉÇ>}?¾â¶¾úHj¾§ ö<'ÄN½ñl¾
+.>ÑÆƒ>ÓØ=x§>Åç˜>ÓKí½½Î>ôï§=³,§=¤§‘>|ï¾-¶=.½£>«–¼Û›=t¹º~i¾®¸>_Îw>ñò>Õ^’>ÕÉö½rš>g˜…½eç½;¸¾Ó®.¾“O=QI¾áC*= lU¾û ¼‚ù >]I=Òıç>¯àç½Ë,»Züá>vµ;>HÇõ=ÿµ½ú]Ö½W‡·=S¸¾Nüˆ¾¾7,>rvÃ=Ÿ¥T¾|ó‚<kÛQ¼¡]?S¾1´…>/B¾ŠÕ)=*—¼½£†}¾š5"¾Ñœ(¾,ÇŞ=Ì÷‘>ˆ:f¾">ÿ¾©hD>_±x¾Ú}Í¾D‹q>OÔU½¾*¾’ğ°½?†C¾î„5>æĞ=-û¸¾èø>·–¾ĞŒ“¾…`Ñ½>%-½KX(>êå>Òœ=>>ÓZê¼dª¼©Ù¨>¥,J<[?j>Oª@¾ ù[>‘d>C>µ©¾/JÊ¾{„=ŠªL½‹¡‘>@DÔ½2H¾×ÅI=NHÏ¾ßõ«¾İ±>Iğµ>®©é=6¾úz>Dâ¾şß#>Vß=>t =)$¾'¦‚¾ØU¾Î3­¾¤(º¾,8¾é.%=ùŒô=I~ã½]Ö¾¨#O½=Î†>O&>ƒgˆ>	a€>`t¢>¤3‹=ë"!¾1ä>ÔÔª>—z©½I“N=ƒû³¾î:>”é¾œ—½»Ä¾TT¾[9¾ø	¨¾L ‡>Ö#Y¾TÚ=Èö•¾p=¡û>e¯%¾[!¾Ñƒ†½`5E¾éº¾Æ‰>~,T¾¦=nè­¾ÂRi¾	Åa¾‰éö=Åt„=ÉÛ±>­a!>íáØ;Ê•R¾~a[½§¶—½Û¼>tWºà½Ï?—=VU>›#¾™?”½$fN¾2@ñ<¬ö‚¾Í'¶>Íä>dµ1¾Ù’¾Z˜¾Æ`>Ñú·=Mì²¾CË½ÓÕ>I*™<’£¾Ô6û=5÷³>}¥>À&ı<ÜÇ½hB=qŒ…>x¢=åt¥¾9D€>0Ç•>go¾\°:¾5£>NÒz>Ü”¾@Jç=­,J>Dd=ŸÏG>×§Á=:/­=t'J>ré½x2š;õí¾¾,_6=S¤µ¾hˆ<¾|ˆV>ÌÓ5>÷ô?®ø^½”Ã-¾é6m>Ó‡¾ è=‰Àb>iîY¾Ä½.G›>Åšã¼>Í¾¬v¾æ¶­¾CÃÍ½ÅM9>È ,½çÿh½òZ˜==½ÂÆ½Ó½ãb¶=@û`½ÔL¬½÷e½ª >•yÏ½ ~X<ùIª¼óœ>BH:>F>ªNq=cy^¾2=Kåí¾²¼X;ë„m>]¾x{Ã>ğ~·¾^L?>l¥Ó=00¾×}Ä¾bfm¾q%‚¾É$‰>1ø™¾ÀI½à‰Ú=Ïwr½Ià‡¾Óó¬½ËSp=?À¾+¸›½‹…>{¹[>ÕxÄ½EÕÂ>˜¡á=UåÇ=o¼Ş«™¾¦F>
+m°¾Ì´½EÖ¾[[';$Ğµ>e‰¾d¸½’Ó¾7É¸=bE¤¾}­Ó½`U¾Ô]2>D”¤=]F´½GÿC>F“?X¾©3”½È¬œ>Ë½yP{¾îÖ˜>ËÆ£>SïX>m™~>àL>½AÕ€¾s ¾vm>ìĞÊ½Iÿ°>0¦!=êÏj> °º<Ød¦½n‡#=ßÜ¾\¦ê¾¬Vğ½°g½üí¼¾€)C>Œ@½&€Ÿ½Ç]=?¾À´¯½`“¾œÛ=%kü>^ú¼„¡4¼¯1>¥B>È¸‚=ˆ“Ï½ŞÑô»Ât¼·Å>Ã«<WYO>û0>åî£>°2¸=UŸ=‚–½ƒ‚>´GA>_y¨>£>®¾ÛPÈ=Xª¾—q~¾4š¾<¾cN|>)Ó3>‹ŠÉ¾ 5B=Ä]Z>(Õ>ş„d>>X¾2Ö«¸:Sª>@‚Ÿ>ıÔ•¾ÊÜ¾y¾ÎŞÇ=Då´¾Wås½éd>u¢€¾é¤•¾	yl½¿ÿ¾©f">úDÇ½9”µ=Å
+=ÓãŞ½ U¦>Üû6¾_†K¾-ı½5uv=^Á
+¾BŒ=ö½¼?1>ÛS“¾ñ¼=Ó!`>'š¡=&×#¾“ö<¾*ñ:½¹Õ…¾O¼¾˜ë ¾\FC¾œ
+Æ=|º\¾¼ÑL>²9A>İZ‰>M¾Î³;¹è >]^å½á9<7®>ç¼0uW¾Ô?È=ºÚ¾)y¾ıØ½%İ¾àÏ¡¾æø‡>ñš´>;¾ ÉQ¾#ƒ4¾¡*”>ï"E>†<3¾$œ²¾òÏ=‹–	>¸L>Ô½g¾ø€=z/>E5”>°-™=Şıa>!”“>€Ò¼é¾—>”å'=;èÉ>6B§>°#5>óV†¾^·‹>ÒÍ;ÈÙw¼{æ>t='*‹¾óZ¹=@8t¾ù¿D¾¦ß†¼”N=s;n½® >®æ¡½vÛK¾¤ğ«=Æ‰½]v>ö´¼Èá¢>lÿ¢>qª¸><kL= Í>…¼ğt=Â™0¾•2Š¾ˆñO¾¢ÉŠ¾10é½¿¯Ã¾åòg>)Y¿Îx’>[Oº=Oª¾or™>Á¼‹<y	™ºi¬ƒ>¦½o³N>pÄ<¾ZŒ½Kpº=;ŠH¾Â€=ÊS³>å‚G=B5Æ=,ìÂ>ÇR¾IS<š˜r>×V—¼Š+>®Ü—>á±º½‘,—<éJ>l ½ÃzÎ¾O‚¯¾İÑ1½şVô½T–ƒ¾!4š>‹>¾19¾Ì>’>ñm>öÊó>¯mŒ=:'u>Rßs¾:ó­¾ø¦½ò®¾Æ¹½VUŸ½n%´<²xé½2Ù ½®R“¾òWĞ½0eI>R0Ÿ>CDã>r¸0¼
+½¹é>Âw‘=W›Æ½¨™<lP¾VHQ¾æÊ¾°ú¼Œ_—¾Ç>²~>iN@>+ùÇ½àµ>>§
+<ú©Ó½ğ¤‡>Ìœ¾Ó>\j¾KÅ‰¾Z[®¾ÚŒš¾4°¾;ZW>4X¼[ö™¾ÛA½>(’Û>ÊcN>tê>`‡³>rØª½}iœ>&ªD¾$Aú½«4„¾÷½ÌÎ‡¾4~>Rù¾í²½=Ÿ—§>ÏWò=4=İw>òÕ½5¹>œº¢¾2è´>õû¼_¾w¾;æ9¾Y>+‚›>†íZ>]„>Ÿ†®>–‰Ÿ¾f6>û`¡=>$W>é¶§=œ:Ş=ã¦°<Ğ=¾¤¨Ş½B6¨¾²5>ªƒ$=Ş¥‹¾ i#>+=>*•!¾rÂö>8¼R>JïQ>ım+¾4#¾ö ¾p­Z½ƒ ½ 8>lMË¾P”¾‹} ;PÔ>¦ì¸;[¼e¼µé½íQ½Ò=‰ƒ¹¾ñl¾÷…=¹=Öˆ®>.3\¾ã$>Ù>>I–ñ=ø×¥½
+Š~>!ãƒ¾¡¦Ò½n‚º½„±ü»„~¾¼i$>ÿ >¨×½½*ÇB½6>­¾»¦½¤ ˜=“Òg>g1’>¥s®=k	$>"á•¾á‹¤½İØW>Í£’<s6y½œÇ½çîC>à²L>pâY½Ù¶÷=R©p>ùZ>N)>všz>¯åE=y<=rWÄ¾·ÙÑ<´‰¾4ÈË=’‡ñ¼RÛ¦¾š[ >J;I¾aš¾€Ÿ½¤iô½›=½àû­¾âœó=Û=7>¼¾ñ-¼‘ë¾Êux½7Ç¥:d–>‡½
+«¼>UÍ=	¾Ü’,<0m^>uÔ}>lD¾<óƒ=Ö¡¾a^8¾4K+=CºÖ=İú#>£áö<Ô@¾+µ¡=%º¾ZÆ÷½*äŠ>S½{g¾‰KÚ¾ÆÆ½Ÿ\î=¸±µ¾z>uğä½!4½=ü†>¨Vô¾İNA<'ÜZ>Áù=D—> û×=û¿¾&’Á>²›Ğ¾L¾¾Øz>î)6¾Åíx½4¦¾B‘^=½[¾áø=°>§:o¾û'>Â‹0½Î>è¾øêŞ=©²f¾¸’>ù«½nÙQ¾¨Ê¾8Fl=|Æ¶¾\Oş=WÔ>Ô£¾VÑ2>‚:‚¾Ëò›¼ ±M¼™“>ûƒ¾ƒGû½w.¾ªÎø<ì§)>1ëi¾.G>è>'e,¾X
+”>'I]>‹£©=64¦<¦£½Z=¾®H•>µ> >ş}>mfË½A¹¾,Ìœ¾Â¬Ø¾Ñ9>P>R+…¾ØqB¾Ò\=$¡½ñïu¾PØì=<L ¾‹Çº½/ØØ=½˜Ù<Æb½Bß>`İŒ>Cd‰¾İª ¾É2È>mâp=–Üa<W¯¼>mMt>f§g;«:¾Ç×±>Àü¾<ÈÑ¾â‡G¼j¾àÃ‡¾Ìª>(êÆ=Äà¾¿”A>ïÔ¤>ÿ[¾7Ï@>€-”>ıÜ>ãù½I‹¾>:¨=1¼Ú¥ã¾»ºÉ¾‘ú½¿ƒ=ûx<¯¾‰]<ğ¾gOì½:?>©ªo>,…>Ãø·>D`\="¾Öœ:¼DÅ=¬ ¾öÖ™>Q>'‰¾ú$b=ˆ²U=‡æù=ÿÕ·¾#ıŸ>ì?–½kIâ=I¡p½í¼=Âæ‘½tBb¾æì¡¾Ôùş=˜œF=‡ß=ÊF¾!š=¶¾ØcÉ=>>'³¼¾R]8>”-,¾my>óT<¤a{> n0¾Êà†>ÉH>=Œø½¢Õö½ê†b>~´ö½W&>dJO¾3şÄ¾İØP=_Ä½Î§E¾ôH->¤c>ƒY¾>ğÊ>€¥>K#î½Ç]ˆ½
+”…>®Q„¾hï>ù,>+6÷=d#=ş’¦¾‰¹1>ä!1<LŸ=(¾ÌG“>5Ü¼–°½ØH³¾A7´>Nµp¾›å>lò>
+>R1„¾–‘¾ªF=ÌÄ‚¾ÆGº½ ö¦¼LQ¼Ş„„>öá?LıH¾Í±>P`=°2›>OO„¾wkı½Kh½Ã>¶€›>ÚâŒ¾âÎ~¾ªj¾?nU>ÿ>%º¾Tû7¼(AO»øW>,ìŸ½¬ÅO¾Í¿ù=¡=
+¾+İš>±w>eÍ¾óT¨>î*>9š>(ß= „X½à»F= <<å‰¾àÓ½ã>aJ}=Ú
+>¢Cg=”=ïy€¾µ‘¾ÄÚù½
+Á	¾*7¾z³©½=r˜¼[(Ø½Âş½•YU¾8ÑÔ½ «:¾éh«>$)¾ŠÔ¡>ÄH¾İx=Ì¢
+¾f;¸¾>ÜV¾˜xr>.–1>	"L=)>€	|¾šß£=ğe‡¾—ã×>	"?=ØÉ>ÅĞ¼>ù{|¾§ö¿½²;¢>×[e¾õ±¼0‚¦¼G·¾ü¦¾’úà½˜..¼E9P>Ô¼>Ê2’¾ÌY&> „7¾>¥ór>æUB¾‰6†¾"kY¾Õ±¾€ L½‹±<uoi½ß¾­‰ã>ú„a¾àŒ¾n@=6=Ÿ¾Òq+>Í¦¾@¾é”;¾'÷›½z‘A¾Ròq>S+¾[·v¾æ½.¾ÿ¿A‘¾Úb>f¦>ßİw½¹|ğ½¶4>v=I> q¬¾ºQ¾7”R>64=Õ¸D¾
+n=áü–¾Aa;¾&AŒ¾Û‹/>qFV¾çmÃ>u?f¾ºµ>=ƒjµ½'ñ>¾¶‚¾v›™¾–‰¹=©áî¾Ï¿çÉœ=ƒ
+>ãHH¾¥Š¢½W¾¹ğ¯>Ôj¾ıvy¾o9T>öÀå=º¦a¼áö=Ò'=§t¾œ”> £Œ>$Øh=[.¾Íf•>"é¹>5e°¾n»¾o!8½ˆ…Ş¾…a¾%â>˜ Ù=WGL>@õ‘=·>²F>)Æí=™(>^†¾Ó
+•>‰Zp¼¨vr>Ãv6¾ÈQ¾Ãv>¶ˆ­¾şD–»5n>4`=E¾Åñ¾UÆ¡½Yí¾¾W‹µ>Tóİ=Ï”j>,¦É=b¦S>0vÿ<vk>‘B½hØ>$Ëš= H;Á[>27>~º>Àj¡;¹"F½v÷¦>¹Ä@½ª/>Ö™¾t >uÖ—¾x0ª>÷e¾>uQ¾íÿÚ<w; >çŸ=i¨i¾äO¿¾±KQ>oå½ˆÕš¾À÷•¾¶"ù=x…l¾Ò›¾1®F¾Ü¾FÖ‘½%êE>tÌa¾â'¢>8ü®¾X¾1¡½T|¯>ªQ¾™[–½$Ot¾Ÿƒ
+½[¾ù=©e¢>˜•¦>ÿæ˜½KO¾ë·È=\‚>¹à©>D,=F¡¿½~ÒO¾êğ7¾óË>ÿò]¾Y¾;˜Õ½X¿ı½Ô7>	µ]>zEš>r¥E>>¥ß=mFƒ½õ4@¾sëŠ¾İ(½L^­>™î˜½ğ—Íºìys=jÈ½Ş½ê>œÒ½T5x½Äço½«È¼bíR¾/¾B@2¾ó=¾Â8>z‘m=ı½8ê“>w].<f`>D¢ä½Á&‘¾Ì£¬¾ù†¾O>z{>gLÁ=Ô³=
+€„¾&›½lş8=ÈõR¾#ÙÂ¾†J¾®9½p÷V»à‹{;ôÌ‚>üY¾gc¾¬ÇÌ½«Ïf>¨ÇH=˜yˆ¾ÍŸs>q—²½3|_½¸8b>ø•¼Ö<•>º6½¶¼¿AuB>>d£¾Ø…>ó6>ñJ= Öà½×Æ¾üŠš>¾¨ >*Ã>Ç…°¾j	¾s¾,¬<™ç ¾éæè=p.>™Ã¼}(%=­È{¾$çø¼Xü>=ÿ–”>´RB>g¯Y=Ì>c‘>÷8B="ÊÎ>>x;¾T >Nùé<~Šc>AS¾k(0>™¾
+|½Q®\¾K¨½½s¾t¾Ô8¾sÖY¾]dm>’ğâ¼c€¾$mÎ½¾ş³¾şS±<¹®–>’{“¾#w">l=>êu9>,¿i¾Tï·¼uÈŞ=a+¾ocy>ÁóÑ½èÄ£¾,‚¾ØÃ¤<uyí¼êN¾Z8½Œı=5v(>U‘¾µc´»”î¤=À>¹\>8x>J@=o‡¿;Qğl¾Pà½{á=[•ç<œ¤u>˜Üƒ¾ü»™>Â[•>mŞŒ>¶¬>Ñk¾}•>dmÛ¾Ÿu¾N°J=nÅ>+Ä»ä÷?¾lp¾qÙ½=ïsá<‘<>¹p¾õäœ=~<wâ¾Öc?OA¾ÊßQ¾¿›=ì£½°·N<n[¾'ea>¨´>Ô¨>YS>¨„¾Ş{ş½³­0¾™‡ ½G§8¾¡ß<>r¾¾l¸™=¼­>æ=°¾ı¾UŠH>Ÿğ½Dx¾]í=[^Ü¾ò¹>olu>ßÌ0½4¢ >†¼Œ¾¾Ğ£>‹´½±¼½İ·> JÓ=í)ƒ>îèn>è¬>xA·=Ï«„¾Ås˜¾K÷m>}Oˆ>ì›§>R^¾Ë·›>è¾n	‡=Şw8>çï¾éŒ¾ø—>ö,¾w	Œ>sˆ>ÿvŸ>Ş½R ¾ÿi¢=ÅÚ:˜¾
+ù­=_¯¾¯	¨>K8?¾1 ¥½Ïqƒ¾Ö¨¯>3 8>lJ§>„òb>ÊG¾è¹Ì>[Ü<='•>˜»½s\…>š¾»ÅL>¾t¾$Ó¹¾L>/Zè½5ú¾~VÏ>¾8:">Œ¬>\8¾³ËÃ¾	‰W¾ÖCg=¯õ<‹>/Z«>ü7¾ÁÓ¾I¾£·á=”­ˆ>"NÃ½:+=Icl<ÄŠ¾I·>e>=fšÀ>üàœ¾?$Û½zòQ¼m >½*GP¾á>”>Õ>µ´>F«Y>ş(n>Š2o¾€?Ø</—û½B‘—½]xê;Œ	/>İ€¾a‹»Ç¬O¾ö¨ú½=òo¾†¡Ã¾ƒ>H¾KÅ¾íÉ½üb8¾£Ó²¾ê\:>	C ¾—ú+>¼Øñ=“f=¦%±>[€F¾ÜîS>Òk¢>ƒY>Åó‹¾Ïr½“rÄ½Ğ7“¾}Ø>c
+8¾7ï€>cñB¾V ¾4>à	9=Š}O>®q>æ>Êo…¾:·>Â­/>İt§¾èÊ«½ª?íb¾R‹&¾<:å½—=š<éÀ¾J‰‚>J{É=xşò=B‡¾©L¾œª¾eÖL¾c°„¾F™o>Œ;$ø±½HÙ·>é€Ã= Ï=)ÿ¾J°¾äx†¾jh¾›6Ã>¸iƒ¾
+,«=¡M>J¡#>h˜#>[^7>»Uê¼Aû>ÔYP¾Ş„¾~~>>D¤½úb=0…£½&Ói>@8<»­>P‡>âgŒ>¾Íê½¬ñ=H ¾é>Ä¡»=îhˆ=÷Öo½Ÿç'=7‰>v¼">ª‡D¾Õ/½˜EJ¾b1ë=:ñj¾*&¦=<Ëk¼ ›>™C¾Ü+¾Z+½Fd*¾;oğ½ë•¾ßÎ¾88&=Ìb>t^={µ>h¿6½ä&Ó=@¾î9>–U=>É>¸l¾CË^½ßœ¾QdË¾eP>á>€¾N>¾ı=Q)Ó½_(v=Æ+^¾®øg¾V Š½L¾x¯>W÷Œ¾gW>VDZ½×Ÿ=(§>Ø„'¾Z$¾É>\r·½ø_7=‚d> i‹<rpv>¼ÿ½ısÓ=4ZË;Ì£¢¾áF
+¾øì6=I,†¾Ì0…>®H¾"S>_qË=ñ@¾ôí{>®
+8¾5\«½F:)¾€³¾ãU>Ç$¾ÖÿX>æ/,>j3D>°4>Ôé=‰†“¾¨Ñê<~Rr=‹·>ŠşÖ>˜±¾?ª“¾£ê¾ó·‘¾RA›>ßj>Ø*¸¾á¾2–>š#>'Ä6¾ë·<gHÍ>io>|õ˜½õ®Z¾œZ¾¾2¾§Š¾o¾‹'€>ĞPp=à¡í=‚Œƒ¾ >†=“B¡>KF>·Ö¢½H1x¾eB?Ú£ğ<.V{<Æ:¾Ø~1¾r»<¾šñå½ºYt¾€H=(ğ2>“Ø¡¾Ã«Á=F’¤=ôşJ¾ÇK§=ÃÎ†>L…»Í¹½{Ë¾†é<ÿú½£f†¾ó†O»Üö­¾Û˜?Öø=ãö½ã%H¼Ñ«]¾d³[½/rƒ¾¢U´=İÿE½«gÓ½oUI>»Ÿ>kr¾ Ëñ¼`T=”XA¾&Üo>›_>ÀiK¾h}1=¸¹<¯ñ—>‚ñ<¾Àêœ=¿`¾LÂ–½jp>ßE›=ŒÃ™¾b]>~'T¾µ(›=«_¾”œJ¾§H½¨MŞ½Vt=Éæ^¾W$ú=¹ÈZ¾ÖI´½NÃ¾*8%¾=¾c<'=B	s¾­´­<¤¢9=h—¾8ğ¼I
+8;E#¡¾7-¾Omw>§»½FI¾Ò~>–!<ıb¾W½d>nHD¾ØË¡>Á„=$> 5Ò¾0½ë\e¼[ìl¾Òõ="´°¾k:Û¾·…$¿Ğ²¾È ¨º¼>‹‡?Ô‹¼,O	=láE>ãtJ½g²š¾õ¥½¾ÀZ¾ ú+>´µ">­î¼,õ>¥Í†¾‘A€¾=Ä@¾ş¼†¼$S¾Ód=uÄ½à*>ğ]e¾)A¼¾Ã÷‚> a>…`Q=3Á…¾=Ğ¾7z+>Ÿ¦Ñ<“Ô–½c¼÷Ÿ½Ix>Kg`¾uıú¼º>B•¼ĞÅ.>N7=`Gº¾n =”x ½2„U¾ãM)¾)0—>–õT>ª>[
+ª>X{¬=âöå½V->ŸÆ†¾|S†>ËË«>ŸùŸ>ÏBd>…Ù–½¤ ×½¿•´½Qº¾j0B>œ€½( Ó=T¿½ISK>î>¾ÀëÇ=G’‚>}¶½ÿPñ=ÔŸ:>y¹S>"0¾/;¾ê3¾½Â‚¾ïR¾Œíë=wò‹>ğ¾<`Öô<`²½Ô®¾û>ClŞ=ÑÖ…¾¢äú={>#„>¹_³>†´>æƒ>i²5¾F>”o>_‚¾4ƒŒ>€¤O¾U­>,y>nÛ¥>}!‰>Bd§> Wƒ¾ ‚¾Û59¾Kl×>,©ù½UVN½^Dy>e–?Êæ†½…“>}¨·¾Ë¸E¾Ù’¶¾oÆD>ÄÍ“½Ş\=^ÿ†>X>Âî>}t$¾i>²óp>¿‹¾n	ì½
+š½7Å³ºWÅ>Ó'ï¾8@!¾ùšC=G‘¸>D¦‚¾	¼=V"¾·¾ä€¨>Š•„½W >_m7¾ÍM>BœC½¾•= Y>Ø’å=®¼>Óä=ØñN¾ùI‚>Sàt¼Ÿ`u¾œ¡}¾9éj>Ô">Š(¾[¦‚>§1>`å>¬¼<9|*>5İ’½”•¾3¬¢½R]s=İ}B¾âw>P¢Ÿ>Ö‚>~x>¯„³¼–XE»œ<ç½°Ê—>ö©¾¼N>	->:Û¬>ˆß¾½KÆ$¾¾>ºÜ_¾¾è™=$¾²y€>—†{>í)†¾ñ½Ù/q=?Ğƒ¾éCª>$İÔ=Ÿmx=ü)»>aF=ƒ˜¼~÷ş=£v
+¾´ô¼¾ %S>_¡=:é<>³òm¾Œ–;=¿Iy>qò%=xg¾¼–°=¸©>[z¾à¸p½ênT>úëi>L>$…=³†>'p©> :¡¾¡‡r>>>ßï6>!tò=²e>©Êƒ>%™ş<ùû˜>eT½E>J>‰«…>ÑL}º-–>ù”T>ı`í=8¾³Q€¾~v>ñ§7>ø›“¾{ÕŠ½*q <F%]½¦“>&ú¡>NL¾¦>€>Å¼28>gîª>Â=5½vV­¾¢0¢¾ëÕ›>Z2R¾ µ>¸ç²=ĞÓ|¾j²>rhš>V½îªå½ê:¾ùC…¾áR<tø¬<“¾,IX¾„®Ë½ĞÓ<Øl0=wt¹¾|ğY¾-I>Ñä>èÆ<—¾Ôs>CV¾0H’¾’°»>¹t>JÕÄ¼§Lš=8H¼ƒ·>Ä«¾H»½iøå½yÿO>=kz>!N=D¾]·—>Rêf>s×\¾=d=â=±>ùòÖ½Æ³¾uñ„>>÷>æâ=>³B= òa½œ£½"ä%>Ô½+˜¾]j½Uêë=.Ë¾ßâæ<xÌ¯=a00¾=ù‘>FÊ¾mÃ}>Î‘>2…9\ò>ÌP}¾ÕÒŒ>
+G©½ËÁ¼Òº°½}šO¾9dR¾0>Èyß½àjˆ>q™Ò½…B¾9–€½äï¨¼R@`¾	Æø½Nšs=zwâº;Òh’¾Zï]¾õ®<y²¾&˜>„Ä¼ÿ;>=Èî<<ŠÙ!>ÚyÍ½O,z¾	¾é–Š>H6—¾…<*=¼ml>§SH>É0P>.Y½)h±=/!ï<¬É˜>¡¨p>(M=ç§Î<êØ2>Õq>õXA;‚09¾¬S>¿Ç=T‡n>v½>/¾P½+z¬¾ky>Sƒ]<ºß¾_hš>x†h>u7±¼fh%>œé®»à‹n=\á³={G»®ïK¾(`6=ëÃh½6äˆ>ëÀ>Èè½ZF^=DSÿ==À>.gV;ûˆ†=®Eá=¿|\¾pXY=S§¾”.=Ïìˆ>sğŞ½Ë¾OÔ¨=Uı–»]Jœ½—š½íü-¾ğFˆ>ò5R;9êÍ>O`?º-Q>§s>Âk…¾YXæ<åˆ‹=¯»´=€ò~¾0^ï¼6Q¼.p¾<<’M8>s~½¼ŠÂ®¾Ş™>8ÿ¾·U`>Aß‹½Gz¾¿÷ÍŸ>L0H>Ru¾nÑE½-å ¾à"¾Ã¼g½ï¢>H²:½êFÃ>®›¾ãÓÒ½æï<”i±¾»V½Öüï½ñş†>=A<ıW¶½ŞÒ“>ØÀ½IRn>O}r>â]D¾@3=H°¶½Û‹>8½¬–‰½.k>Î`=Îào>¹k¾ç|¢¾ˆY=l® >ŠÁw>ÒÇ	¾Rô¨>ÚúG¾ì-„>	Ìª½cX½v›">Ş§>éx—>¬½Lv5>±Ø¼ÅI¾§|>|”Ö>?@Å<IÑÏ>“×&¾ê <VâT>ÅC½tî£¾|á~¾Ğˆ½¡}T>g±z=§‘`¾6Ãr>"ì\>!6>6¦¾æ¸Y¾ƒ\¾>:†>.ƒ¾•Äó>¼C=@îG¾äB=½¹ü¯¾IV¾Zw¾kˆª>ÄïE>ño÷=¨A¾§Ç@=µêª¾˜ĞÀ<Z³p=El‘>»¤>¸M>wÉ>æ›¼tîõ=f»¾éW>H?>n‰>B¸:>Ä#<>.¼¾åFZ¾­Ù¾øÛT>Àm5¼Ùó ¾:ª>?é]¾À Ö»BA>b^I>Òÿ`>.>p‡=°ï¾Øûù¾3.—½Ô–!¼òÁà=Ñ}€¾ÇÎ=;«><Ñ¾Æ5ƒ<ğ_‡¾N¹¥=†»½†.‡> È_>·ô<°he¾}0¾ùvÖ½c©7>ŸUi½'n•¾ÇöP½æ¦_¾zÔ»=Sƒ¾I[½Vİ’¾ˆÖÓ½®ä½à¿§¾ì5–¾ÿÂ„<¤”<¾Aôç;Ò#j>\L;¾í°¾MØø½î¤½U}ß=zI†¾Â¸s>Šf>ãË=ÜU=ğ7n½î÷>n<|>à„“½r¹>òäR>\ƒ> 4Ü:õì<ô6‚=¤]>d3¾^Eƒ<¬¤—;òAL¾	°=õÜ†¾eV->m:½ğ.ô=•Š˜¾ü4>Ó~>Ş¹ >úJÇ<®Öb¾7<¨>R>]Q¦¾ò‘=Qn’=
+9@>y“¡=¢t>¹I¼îS½ñµ¢¼„@>Òß§¾vL>¦ˆ:¾mÌ)>œ×¾3jº½5~=XÄp=¸,¾oÛŒ¾âù¥¾™>Xòc>Âç‹½SÕo>o*=ù­<ás#¾Œ¾»¸[>ÿ¡>ø2»¾"M¢½uÕğ¼ì’¾êH¾äMš=Pˆ¾ÊŒ>¿“ğ>b|=lè¯>A:Ü¾ìh}¾À>æ¾Š>èÌÃ¼üB¾İµ=å‡Ğ¾LU>ÜÁ¾Íµ‚¾vÀ¾Ãc>¡Æô¼Eú¿=´kß½]‚>t_¾É_œ¾µÇ°¾€£>Ss6>­q¾òDš½LÚ>â¤Å=êùª>\`<=¶|z½Ü^>e‡³¼Î¦¬¾±Uï½t‘>4‚=ÙµË½ôÿ¾¹¢>XtŠ½¦×Û<à•´>¬J~>”úÓ=îë=U e<G=İE4¾	ò>a;>šW>üI¾ÕßI½úl=û¾p¥=¿Ñœ>^¼¨=XÏ¾½–EJ>oÅ¾Bßy>¼€š=Yz~>‰&x=Õ¼˜¾Š‡ê=‰ò»Š¾(k>Vä'=Á ò½nŒZ¼ÏÜ}>¯‚î½ÌÀƒ¾¯K°½,åJ½bÀö=\x½a‹“½á«¾øb½[~E>h°½‚É±>'–+>¨øƒ¾«3Á½iµ>XI<(«Ã>F8°¾‰áN¾Õm>æ@>bö¾B¥p=0¤Á¾ yÂ¾Rû=
+ğA¾Gx=\ÛP¾Ôy»¾ß>¾ŒÅ>g³=GY<ËØ>Áv¾M´=ƒ9¾ç‹ï>Ëö=´g€¾TË¾ Ä¿4òÀ>‰›¾ÑLO¾Ã{’¾ûH½]åb¾‰Òu>Eã½§Í„=Û³>Oê‘¾eU(>€6Ö½“~Ò¾Bù*¾ÃÆ½vÉÙ>-øë=×ÑË½Î4¾d=ø¼1d”¾‘¹ 9é-¾ÜT,¾hFÈ¼M›¾šŸ(½B~o½í¿W>ôÅ~½¨“^;LK¼Ã¡”¼¯—>&K½b¼¼Û|½W³Æ¾~5â=á×½u@™>À°˜>0>	>¿Z½ĞóT¾ªlD>_´¤½ú!>ñT¾_mq½Vl>ûF‘>Œ*½Û£õ=@µI¾æpÆ¾ßË>ÎDÄ¾ã|¾…ÏÄ>•‚>qƒ•½D¾”×¾Hyª>YÌ
+¾ë@¾šé ¾“Ë ¾Ë±E=Åğˆ¾õÿD>÷ Y¾õñí>±ø"¾¹8°>©ÊF>»Ğ®>ÚõÍ<VX¾}\¾G>bç<>”·7=È½q=»=ìp>;§ì½èÂ¦½äRZ>™½øË>4Œr>ÇS;ú[Í¾aÀõ>0í…>™GÒ¾VÂ¾2é/½ä*c¾(˜>\è†>²÷l>I‹>|‰>x#“>¢Á<'>4ˆ)>0>oxE¾;^¬=_65¾Iv½ërQ¾4.½	µ=Ş˜™½B§>&Ï¸¾èn-¾jÌ¢<şÖt¾ö¾U¥a»Ôğ>ÁN’¾Ù® ¿Cİ=|À—¾vğÃ½·ë†½ë²	>šü>­˜¾BÏ¾4¹€=ÇÃ“¾Œ•†=²Ş>WÕƒ>µ;H==„k>ş²t¾C¨>@,¾=İ¾æz¦>|+€<Ìy‰>B ?ÅS%<ÅÑ›>_èë=Ç­¾rÕã½Ğñ!>„²B»2N¸>Ãod>l±½¸f>P‚Ÿ½›RÇ>õLª>€R°>?	0?¡öB>!Dº¼a>a¾Òuá½’»Ç½*+>¾ĞqÜ=ÎÇ”¾YÑŠ=²)¹¾åX¾RŒ’>WYİ<‚>g½=‘ş_¾ 4½Oª¾Ùce¼òu>8ÏÑ½•®“>Ö>B>Z}g>«>°ƒÀ<@a¼lñN=^/¯>«4S>‘ƒ:¾ôJš=‡œÏ½—vˆ>VÆÃ¾öş/¾Ü v¾aÎÌ¾j5Ğ>¹¨1?ÔŸë½øt­¾c½®¾5¾š®>9P‹>Â­è½a>aW…½»²0=|Œ~¾^¡¿½%}C¾j+¼ñ«—¾‰b?xF¾6¤½-°>´E^¾¿ş=›d¡<d‹=Iİg¾»K’¾Êî=a9ä¾;7¾òû‚>*Ø˜»û¬¾*¾+/|>uÈ>Æp;¾ÑÖG¾Îá¡>F¼>äd†¾§w>à³>Ší½õ–€>w¼¦¾l1 >Ÿ¾):ª¾ï¼‰¾°ˆ—¾Cv“>Fô£¾ê™¾äYÛ=j˜N>Á(¾’.>ğÛ½¬}¾l¹=Á_I>HN®¾
+U’¾=ƒ½6-¶¾ıÛ™¾¿O½0ì´½]Ñ‰=™ä½á.`½Ij¿¾Hı}=íb“¾B˜=Í¦^>/üÁ=h§>‘;>%ğ ;º¿s¾ƒ—=j¥¾ H‘¾ÿºû=… š>—]><Œ¾æü3¾§˜«>î˜=<#„¾,ã=VLI>Ò±I>&‰y>¸ğ!¾JñM>2Z€¾"ÆA>¾‡„¾ˆhì»D">]{>ÂG>b¶J<™ÓR>æc?ºş§š>°oO>[µ>;¾ı :>º>PA>ÎGœ¾¹^=ÊX½‹G¾HmÙ>åøT½ãÁÌ>ÍrU<„xû½óğ|¾Q”â½§FÄ=qùQ¾	(¨>(I>#D¢>¯2Ê¾:D¾[(;=DU­¼ëĞ¾­‰	¾©±v¾]ŠÊ>NÚÙ=¡ÊĞ¾ÃJ¾ÆâÛ>ZfØ>
+0>cŒ¤½'=\>/=šÑ-¾„ş>Çú >ûÑ¢>­Â…¾^Õ>›=v<>´>È´.¾ä­	¾šŠ>ZJl>øÛß=«Ü™>x7¾f™>)´¾øü@>3N>Dÿ…>²•f>‹Qƒ>vw>*•ÀBdraw.0.biasJ€$âÄ¾Rê•><p¾¨¸ú=å¬¾PÁÏ¾ªp>ƒ"©¾1yÖ=‹¬“>÷ƒ>&5,¾8M¼Šõ7>Ş×¾‰×Ë½ıâ¾Ëƒì¾ö¹Â½4d¾fôÜ>@Fì»Ù¾ºø/½Å`j=æ`X>vüˆ¼¤^_>p0¼jõ	>Ã÷Ç¾Æ`>2ú½ş¨¾H:o¾HÑ:>Õp•>,Äh>Ò‰>Ä`¾ÃÉ™¾–t°¶Œ]¾ç>>óÒñ=,)ô<¬öˆ¾c‰>>×ò;¾¦m=â2ã½ë<—>Ø¢m>ë÷½CNè=Pi¾K™!¼¼o>Àœº¼İùz¼.p>>íŠ=rä‘=9ó‚¾3Ü{>z¦>ª€¾ğ§¾k±½”‡©¾ŒÜ=Úx>à(w¾ß¥¾	Ï|>bÅw¾İå;}Ü½;8>h·„>6u†>%Å²¾ï(¾MÂä>N±>Ï‚¾Û¾Ákc>Ø²¢½s>¦úQ¾~"Ç>ƒ>Øs³½¡_¾D¦>*_=Ğ]©¾©šJ>ƒæ±¾ R½…¹•¾œ)í¾Õp™><Ø>5<>Á´½ğ	¾”ñ½ÊD%>RÁ„>‚£>YcŠ½zö=À‡c½§”¹=í=§=…©¾3s€>ğ–I¾ùhÄ=W¾°•½Š>Eò‚>Šˆ>#c¾Óê¸>œ‹a¾iİa½Aªt>3Ù’¼Oµ=ÃBt=¶‡™¾(‘ ¾bÇ,¾İ–”½°¶e½…g¾@T>}ƒp¼ÔŒÏ==n>mt¾-Ç.=£Î¡¾²xb=JÕª>;q{="% >Â—=pR€½áO½×Ç¼ı†’>YzG>Ğf¦>€‚¶½*Â¾Èh¾Ğo…>X¾¤S€>¼m&¾¢™¾h08¾íÜ˜=0¶>=Òæ¾EO¾Â'>N4Ì½ÂJ½CÈ5¾Ê$2>L,t>Yü+¾Ì”¡>è„¤¾ŒúD¾{ >™A†¾Á÷=•¢=¾‰æ—¾­ğ5=¸[t>Ù4‹¾·Ñ«½”»§`>b.>CU=a¿r½0¸à¼D8D>q•>c¾›Š>ÿ×a¾ÏÅ>%|«¾íIŞ>Aˆl>«€H>˜,¾¾>öaÈ½87>ú@#>qâà>"¿Ô¼~òª=Œ¾ËÑ>e¼½'ª¼è2z¾åœ>&n¨¾Fƒ¾R—>göÃ>·o>(½U×›>Üç¾~°/¾ÂšU>(½ÇÊ½$^¤=Nöê>R·>ô”h¾YÓe»‰8§½3¬>ğ¢•=µÆa=±¾0“Œ½4¿Â=ò±¾±Ã£=á ¡¾-å½¼Â{¼½Z>ûx¾f
+¾¿­[>M`>‚¸>+!±½²<zH¾¨¥‘>Î­>ÏFf>ã>ù"K¾»3|¾ã…¾Ğ’Œ>4K¼øz¤=ë€Î=õ˜r¼ãÈ¾†2P¾×~£>;ş
+¾VL©>Ø”¾[û¤¾¦î½ÜÓG>Ì+>Åz <Í¾«=@î»‚¾Á ¾ÊdÌ<€Èe¾l.­>WS´½f6Ë½ga¾¿I>²v®><
+”>DŸ¾®˜½ÿçê½¿rì½â¶ˆ¾2¦>3XÀ>[ø&¾ƒ>ü§J½ë^–>eèÄ½TÆ‰>·èŞ¼åŒ¾u³ ¾Ç§¾e>e‚‘>7` >Û}>	±¾Ëcg¾©rh<‚³¾šğ¼å±>—t¾×s§<òòŠ<o;¾%Uò<ûº¡=™s—¾ÓKµ>Äx©>ùª¾~wF¾­"7¼Š{¡=„F6¾£!"=©·3>(eH>ÉŞl>3*Á=ö°ó=V‰>Yô¾y½£=İ‘­>ƒÂ€<~Dy¾·Š=—7¾R%T=×‹>t=¾5”Å½VŠ>Úÿ>lZ‚>`7H¾š
+‘½Ÿ¬5¾ÂåD¾æmÌ=4ìš>ÙË©>O/½(>ã`€¾KF¬¾+„=*ç¢>Wƒ>„xc¾¼X½¾®>$—r>÷o…¼Ôw¾tu6>ë¯‰>b„>RA>t¦…¾©ã¯¾óG²>D—Ğ<rÃ¼ÑöÛ=­=Šİ¾ .>Çš‹½“2¬¾Àˆ½‡¹½ùq˜¾İ`º¾	g¿½6`–¾ıUá= œ±¾#[¾Ù{¾]kÀ½¿•³¾S_±½˜ô¾ƒz>r:—¾“‰§>Ì·¦>Áá”= 3½ŒEz¾P'¾lót¾qä=*ëÓ>U-”½UD¾#K‰=†-¸¾¼ÎÜ½”…¾v”¾ÖÚ½ÔâA>ì^°=SË=²úw>î:<>®›±=QWÙ=«Í<-¿>y/ü=Ù¾õ=™ª¾8LD½›m#>FË¯<Q,N=•:¾¸KK>c!ï½7Y¾×ëª¾Ë¾ã¼sk¼¾ì„l>™Ì	=¨Á¯½Úæ“> •¼=*ô<”Pp>c„=ğ‰×º£Ñ´>:‹¾³ON>Ağî=(½¯Š>.yH=lP¾›3„¾GWW¾Æ¸‘>[…>PØ½¹uQ>3)>
+‰>ô_=Ãšu>n˜Ú½¤a$=güˆ¾ç‘¾“½S[¯¾C=ë=^{>08=sÍÑ¾\à,>‚y¹>\>X‹©¾äı“½ÄÚ¡>¹­Œ¾_Ğ¾W…—>Ş™>+¹=éQÈ>±˜Á¾!>:¿ª¾ø9ñ¼wJ¢> d¾	½~¾ùèj=ŒÏ>N¾ 4Ÿ¾Ï#3>u†>CÎV¾šĞo¾yÙú=†>É0™¾ØN¿¼ß!=“<C=¬t}>—ß&>WŠ}<=@6>ıÛ¾Åö2=Uø™=—bš¾xÇ;¼ã½ébŞ¾náæ¼ú=œ>dÜ¼¾¹#¾»ç½¬es¾¯ğ)>°üµ¾CëŸ>ö•°¾pr >â“¾~%G¾ï»>xb­½Ìı=ù‚;èë—=s„¾€™>ÒÎ¾Hšºæ¢>Êf¾P)b½EZ =m>>¡ü—<³‹¾Ô½‚¾~Ù<¥ß>K­Ÿ¾ã †¾nB{¾6tŸ¾Q7ä=.Ì4>+rœ¾Èáˆ½êD˜=S¯3=Ùb>ÿGí½…•@¾Şø¾t§¾x~¯;*š8Bdraw.4.weightJ€8ë®=äé½‹Ğ’½bx*>uØ×=È,
+¾K€½ûÚ©<0ÔÁ¼ló¼Ñçá<—,>½‚½â9>Ê Ì»5^O½Ú¸¾q›¢º9Ûü¼úz±½9¤}½E5‹;ê=ò>l\°¼)¡7½¯¾=ã…=8xÍ=©PĞ=z=O­<L€¼à?À=¶¤Š½kò½wÄê=æû=”
+(=ók9¾ Ê¾µ*4½‰~=ƒ³µ½ºL<sw½#T¾½ÆÅ>¼ö¨½9§î¼’v©=}pÿ=–&¸½i™ ¾Îª<<d;¸`§½|£½ïúU=>íª¼µ¼Ù=\7½™`½Åk6<ÈzŒ¾	ìÍ½ĞÏ=Íå½fÌZ½›3>æĞ;j¤î»=‹é½P±»½Uİ¼z”½³iˆ=/W5=i™½œ®F=¸w=,†¾èhå½¹j½ÜÀ…½1›»G»ğÒ<F%¾'ï¼¡î=ïÉ÷<•«µ;ÈĞG½ó¾Ê1¤<”^¾	öß=1…=«-¼›¿=GŸo¾¥åÍ=«oŠ>->Ï½Q¼;®˜½BÜP<ünª<4=”½Kıû¼Œ’ü=6kş½l%½:? >">ä˜¾Ïî%½<=Üß½ß?Ò=Š{'>Ò~>5bi½_R½Á&¨=B>¦w†½ªVZ½Œ©=QÑ9W’Œ½¸¾‰½Ş~Ö=ß%&>¥=JÀ½ä{•½HÄg<k´<Ã¡}¼W#•=à¢“;¤Çå½^Şl½K‹¨;Ö©ù½ÍÕ¡;>Iš=2¬I=#Ëı=÷ç‘½ÕÙ<yo²½“¾Œs…=?î½Ôú¬¼6c<Ç½Ñtº½µ3_¼êUª=Û˜½{Ù‚½ı1\=QØÌ=nª\=
+ïƒ=H÷Q½Cù˜½°©æ¼¶.L½qš½±s½OîÀ½¾¥÷½Š,=úo=ÔT7=‚0<½xZË=,;ğ=(¶Ù=Kyî½kü	¼ÅIP¼]¡ø»÷m(=-€È¼´]Š»,)Ë<)õ‰½+¨½½l&¾5«
+=ü†¨;øt='4Ï½ŞNŒ==Î<)F½İÊR½%mZ½ìÿ½ˆå½ª½(ƒ½*Í¬½t‡™»Ù9¨½ŠçT;±ï½*Ô<¾}–ß¼œú<º¯"Ã½ÿ6*=úÈM¾}ÿ:×F´<Şñy½ŞÖ½ó4=5ç>cÓ=]İK=”Ÿ‹=O*•=.ïú:1>¹3=vÉ×;âH=F¡‘=òb:*â%=4•;å›’='mÅ=Hïá= èÇ=¡=@É™=,õ@=ãaó¼aM<¥<¼(ö¼Zá‹=ìvE=IPŞ½&©¾Zq)¼1Í½í½ói…½ş%=q¤‡½Ğ‡¾€¨~¼¦å‡½5;½ä­½¼¢ø;rª=BP»IÊ›=N¨	;P ½RT';§[¬½,< İ½²
+¾Ø™â½ÁË½ò»°´¼ı‚½]š ¼Xæ<Ô‘»½Ÿ|0¼GQŸ½BÁ< ½VÙ=æ‰º=«5i;§úÅ¼SAÿ»(û=®`»#·Ï<w ‰¼wš:=ÚdÍ½e¡v½šßE½?óØ=8¹F½·=eB >˜¹=æQÕ=´fõ¼J4½¦üš<@r{½prA½©8»½ìŸ·=ß¼1ª¼1œ=ºSZ=§?½<#h=k[¶½ß)K:GCÑ=Ä=á6=ˆ=•Ã>Kpd;>_=ÓË==4Hµ½É…½#½Ä°Ã½½½2pÁ= Ş»Ô|3=ì–¼[1c=õø¼¯¾H½›”´½•\¾=½²§&=¸ZP=â¼°=0ÓŠ½ ƒ<Òª=à
+=5rş¼$P¬½Áva¾PqË¼oXº½H=¹”=-z ½-•=œ4¬=#~“¼]ÜÂ½Ñ£ÿ<›‘w<uœ>ıñÌ=ˆE>=ÒzÒ<ZÔ=€ŞT½ºö<å#½£­Ó¼¬”–¼–w'>{Ò÷¼^2¾+'¼>$½°è2¼ì¾tÁ½Ç‰«=V\==š³š¼cÄJ<
+`y=Ûºh=%`Ö½™ùX=\ã >Æ§Z<œ‡Á=¼Úç¼å¾ŞÃº«°=N§½¤¥=»ş‘½Üªû<Â4¬½G›½:
+§½bÁ`½¤Ç< ==B¤<>›w³¼’J¼¡Í=4½ÙU"½¡ù“½‚vó½¬Î<˜½4hş½µÖ¸;4[¼ƒµ˜<:¾—=,‘4=T¢Â¹)Á'>æbå»Ê=é:½Kp¼B@µ=Àï=çæ.½ø’„=(ä\<'ò3½ËH©=­Ü&=C…¯½\SÖ½.¾Ô;®Ã¼c‰8½´‘Ì½r|n=ñ½c¾è½zŠ¢=	ˆØ» b=¬—>&ˆ¼è!®½Ò;½Rî>WÙ½à2~=k‚	< V¾=UQ#=’J%>fµ½Õa <ê¤1½î½½ş½la¾
+•s=áu=O>&œâ¼š¥½à7¾Z#½ŒxÂ¼ÅÖ\<*+¼?ªU½ŞW<SŠ-½ó
+Ò<‡1¼Ó»Ò½"½½>Á½Î:¼’3¦<2Æí¼9–Ï½Ÿ™½Ì‹Ÿ½I7a½-=$ó½în½:ã¯;?ĞL<]î6=ÿiøº©ÖÀ½ÚÁ–;yÅ±=	±¼r"Ú½hiŸ<­:P»›«ù½¦Å÷½á `º“Òµ<T¶Ô½ş.<ì>*i=4<{½Î'>=`Ø=_á‡;¢<|çó;Ş½"Q½>û9¼Œc;½ÃDÆ<§Jd½% ½r/^=‰à¯¼ßq=¶D¼û½+k½âlß¼Th½%²Ö=JX>ù6ª=ûvKº)Ÿ½½Ÿu½qp‡=»×U½Ï½^m¾®şV½s"`;Pş¼˜£q=eê±=ÂqÜ=³[>ºã#¾ç?=·‡õ=N²=º°«=:„";auu<.X½+=F}¹=i¾
+;4Ë<¼~)µ¼•ÔØ¼Ù=ÚÏ¥=ÎÛ	½şz-<ö•
+=Jõ‚=ª«Ô=dJ¾@Ì0<ß¼>
+<®ñÃ½ ­V=›­~;õ²"½ÅS(»çù4¾ô!>õƒ=›½o½m<ò½Á/d<Ú„Œ¼=-0½½““½‡¼F»qKÓ=p£¾®©Õ½eS½àîr½Ÿsv¼©¿
+<Î(Ì<†‹°<¨JŸ=g–‘½aQ¼×3ß<ú<>Èu<p€x½ô»=>*a½8¥ş½ ××½G›–½'+À½m+&=}’¼®$ì½•¾ê½‚2ù½µ)õ½Jtô½Â(—½ğ*=<>Ğ¼)	>šš+½	¾×ß ½\Š½%ÅX½EëÀ½ú‡½±Á½N¸Ê¼ñ
+s<--Ë½'O¼àÓ\=6DJ=Ø—ú=3é8=a?5¼š·=$c=š…Å=ZÁ=½³“=4	=„H½Xºk=şjŸ»Q•z¼Æeû<ší;ÿÔ<=¿»‘³=yåË<ëË=ŠÊÛ=l^Ÿ»;‰½á¤»UÊ6>ÙZ>OCÙ=²Ğ]9çì¦=ut½½±#¾T^=­¸Æ=·\¾şµ²½îÕ½3mJ=[™4½<
+=†•=EX½¤¬ï<Œğ=Bòø=À¤D<¼<0
+´¼R#R=–.@¼q²]½¦´º=[!à=ÃáU½‡Xø¼â÷”<zµ”=ô1=ÕwV=Ÿ¯½=Q:ñ™<#®¢=æ	½ ¶½+!»\[#=Üş€<ß‰í¼)¸¾®¾(v>¶mØ½á'=LÄû¼¹+œ==ºö½‹@½ÌïÄ<;j=ãC>g»;NI{¼O’=6ª=+‡½aÔ¼foš¼¼h<Ğ8;~M›=8Ö'<áôß½xà¾ê½sŸC½èƒ¼ÃİÚ=à*÷½s¦é=†iİ=ó’Ú;ß!½@¼„»ea0½PMU=ÔÌ=H—>©Çš¼¸…†=2}]½©z^½#u¼ 0;æg<*”½‰ËÜ½ú±Â;*CV½éÕ²¼ÜÑ¾·f<ƒ™½É[ ¾/ñ»Ç¶E½™Ğ·¼¿ì½XÓ½š‘ï»+´y¼U(|¾jñ¾C?<qò¯=‰”…<ÅÎ;UÙÓ;	°1=ïÑ¼‡~ã;ˆŸ>Lán½n86½¤Ñ¼B% ¾‘@F½™ŒT½”æÙ½zâã<E¬ ¾ÒqŠ½ôB<P|<=ğ==Ä»[d·½ûMÉ½w}O½_YÎ½ÄÆ½©3½†~Q=BF=Ç‹˜¼âp½½.ì¥½K¥…=v%9%™l;1ˆk½=Q½Lb4=ÚX ½r@½?
+¯½Úéİ½=º½¦õ½õÆG=Då¼Cç¼nø=¦à1<¸¿=½Ï,=Š]¼Lÿ½‹¢2=å³¿½äÃÏ½Âdp½4Ş»c‘–=oµß½ÅØä½²‰½¼1×¼Üê£=£ ½r"M=\J”<W¹7=~©–½v¿J<”} <¶~;pEŸ½2ÊI½²ØC=c‹`½üÊ©½y?™½rö¼5µÖ<±ïB½9“=›ÖX<‹p½_<ğ9gå…=åŸ=K§”½—iİ½“÷K¼¿a3<ô°P½ÔdÊ½VÕ§=#Z	=ãÊ¹½ÙôY<8€d¼Â²q=7=2Ïº#lƒ½¥½Zp¼·D'»¯eŸ»S×“=²0=.[°½Äí<¼J{½Äá*½¡Û ¼İ6ß»e˜K=M5†=aSvº±r½h½\ÚE<R€<•c½(ô÷½wĞÊ½Á’½=zç">Îµ·=Eæ=Åh)>Ún=h«€¾­i¨½ ÷é=ŞÎ½qwH=PàÍ¼°òÃ=@èH½ÇQ¾0Éb¼¶µÂ=Zì£¼ó²'¾.z½Æ›½¼Äå=7o=¤+¼WaC>³Á<u²¾1™<5!š=ºp½C|=UÌô¼ÚÅM= Õ=fµ@<)Ü3='f5¾$.1¾#‰£½‰ ½v™â<%g½áÃW¼å¯¾áâB¾»¼¥cÈ½—e=F”Y=åØà=˜>ÃóÖ=´=Nş ºjËt½·0º»~i;=DS˜=Ï´»½—B=å\*>,Ğ0>@5O»aë·¾ª¾-y‹½
+c¯½?ãá½0X·<g¹¡=Ùwˆ½½ö<3¬X=	Êà=‡’Ò½© '¾OKœ¾)Å½|Š¬½Æ“<|ªS¾Œš¾›á¾¼Š¾=û'±=´ôÄ½ï/Î¼n¤<ì‡=òçM»7:~¼'™½xÊi=g±¾…H>¼o£¸ºè%å½&O¬½Ëy•;¼Š½°ü=¾2Ry¾ÀÃ;½PİO=Ó[†=RÄ‹¾Ù÷¾Öyu½"Äa=vyÆ=.¾1¾Úİ‹½Ã2½€bt½=üÛ¼ù¦°=°p»=Öv<“ã¼ÿ±½‘uğ=“š<<’=š&¶=Øw;½1±<·H½¡éf=Š£ñ=e¿¶¼½¨=öOË¼W>õV>Û$
+=pH™»’Ä§¼§—¶=ÄÊ=ú…½b¹ş½­7=¥Ÿ=‘«ÿºÌöW<ˆ£½7Æ½-dë½Ê±Ô½è1Ê½_s¼»^½‡½ıİ<]éŸ<î’<XŠ1¾÷6¼^º}¼——M»ŸE…½sŠ<q€¼µ€¾šÚ½·ˆh»Bm½³ÂE;Ñ ½B¥½!™€=@Ùã=’®¼	hŞ½V˜=÷=	NÓ=Ò-Ã½¿·Ë=ßÏ<hÍ=d¸ı<J¿=%V=
+°m=HÖ¼‘	½i`_»xi¸½_–$½±•h=4†Ğ½*€=åØ¤½-S{¼K…½%ƒØ½¤¢½µ9³½™;½~<ù°~=¡™½q½V=¯u¼öú×½{Ç½ÿä½8¼Á
+¾DÜ½w<İa‹;©<vô¼)Ò=Oú<e¸E=çÃ"½#î³½ò`A¼7¢K=åí½T|½eÍê=­WÌ¼è»×œ¼_ğ=Y\å=wç¼¤‰=8>d¼G	 =Gqh½¹ğ&=¸ëJ=EJ£=:Ï;UË“= ½íŒ=ä™;=Ó˜½\_$»V3=Şã½,f};/3>èÊÿ=2)½ãmç;”v„½UşH=îÀ<=µäo<Kü2¾ıR“¼—…Œ½/…¬½bx=²Ó¯½YQ³½÷æ<3m[½{1Ì=GŠ¼™¿ß½ñç»ˆ	€¼uRˆ='â=t_½W,½‚/k<ê}k<u­=ÙÂĞ=º'‡½Xš_=zJ;x©‹½?Hd=c†=-Í‹½:DÓ=¶â=¿Ë#=¿J<b*=à±r=7aë=rs~½Ç'¢<¾=‚Éâ½¤®Ş¼&¸½JX¾ÜøÈ=ÛÁ³½‹u½„Œ–=/¼9ó¼RE=Çœ¼µ3Œ½u¸¶½è½€)½Kİ½X©x½›=jWĞ=-ã½áŒÚ½Á¥¾‘½ŸKP½pƒ¼Ç½zš*=H¯4½!NÃ½§¼¼„šÂ»;{é%½_q;³«Î»¾ìá½ ºø<
+;¼×
+½Dq­»Ô¨=2°<Xp=¾ÓÍ½Z€”½ÂV€»Ó½0Fo½úíÊ<‚„¼½S©½å]Å¼¹‹½{„½ØËË½rû=›Ö¯½ûğG½–*-=ÒØë½9˜µ¼[™ˆ½áGÎ½º‘½²8Ú8½iì<VY=¬Y£¼Á}½ò·á½—½4'¾ÎÚü½±Bç½d4³<]³§;h®S=~r<á¬<ZU™¼ÓwŠ<pyU¼Ÿ’°½œ‡½‘[=>¢¹<#&h½úÖ¼½«Ö½ßÍÀ½{²R½Õ®¼—¼²$º}½6•¼a@Ø<é€ò¼k$½,<\I§;Pˆ=•<¶¼Fã¾½RC½B=a
+Ä½Nrs½ ¸½×13<X"=p¾ä²½’Û<ì‡¼â”=ê¤½Y•¬<~¬£½¥£½²f…½g…ƒ½i\¼}ÖŒ<÷½ñ÷¼K‹ã½PE¼<ÛÎ½LƒZ¼XÃÈ½©v÷;šŒ;oo|½Ë‚€½®|=ª/­<¹½;¦<òˆO½O‘÷½IÛô¼wÏ½<·¼Ó¥‚½é'Ê½iÌ=ìy<i
+¦½öí^½MùZ<|·Ò½W%Ü½¡9}=š½ı·Ñ½P"3=ÚèI¼q>ßƒ”<.¨<DIÈ½Y“à<òÖú½Tb=O=«Ôï=-œ	=B»;<@g&=u’¾=Öœİ=QßÍ<wlü<HÉ
+¼é;·æ;¥‰=Q×‡=ºG½Qs>È>;ç<áKû½˜Æ«<)Ù¼ß\™½?dn=Ê‘S<Š½!=n¼£ğö½ø¾‘ï5¾r	s½–«%¼å	½6¿I<å\Ä½»5œ=‰‰²=ºÿ¾¢–¤½sî§¼ı¹–=”Ù½™f¾½Ã;¼ƒ˜X=3#¿<‚©!¾à ¾şaƒ¼Ê†>`s%>¦î=;s=ö ½¶ä’½ûŞ½®n¢½,gÓ½ç=Ñ(´ºm[ñ½'¤½N´µ½ß¦½H1‹="ö ».)„½(½½
+»å¼À«Ä½<î<=2â[¼‰µÄ½Îß¼¡¸ª»éoö¼…‰È¼Üp=fÁÖ¼¼Ğ½=wu%¼Cbu½¶Ô½&Õl:H]<2~Ö½‡½i…1¾¤$2½R24½°†›;ßS½?=ôÍÎ<\JÇ¼=â—½Áî†=ßà;Ñ: =h6½MÚ‹½ˆ6¼ü@ <~J¼G]·=¶Væ¼–>‘¹¼İ;ã½ ê¹çxÓ;Y¼‡½¹îœ=ö?Í=Ğp»aÚä=ï­=âøz<d{Ò¼şˆ½¤ñZ½ôg<ÌQ=S¼L—­:¨ó<|2==ã9½…ÙÛ<ìR(¼rlE=“T=n.½&{ƒºS²I=Éı<ôû¦=^‹6=j¿ÿ<ÁØ½;±u»K9=Š»‚œ»’¸½±Öp½_4¬=Æ]<=óÁ×=İ¬= ¾S[q¼b)™=óËn½L6:¼ÛjF=*O½Z/¼şù¤=Åz®=†½Ş‰3=vÖ«¼vå•==ş¼0Ñ»Æo¡½4aI½KÂg½Fe½ƒ?m½¥‘Ñ¼&ßf=½Ú ¼«ë½±à½ûP=æ¡ã¼T~½=yê;nÎ«=}€¼ûua<o—» =CQ¥<)å½wxÃ¼Q&ø<Ğô=Ó}c=w¾¾<ÆÒ=_<…=ën¼JrT½ùÒj¼ª¸=“å<.«¼¬›>»sz;ß)«¼GV_>ãğºt£½¡Í=æbh½¼˜¾†Z•=@™½Óî#½Éô<Õ§¾lá½&0½@« ¼“Ç1¼Š¾¾”„	¾˜^½NÈ½Hğ =…š>Lp®=N0¾ĞN_=+ôM½í2o=Ê¸r=Ê@]½şkÈ½>!È¼ıÀè¼VV…¾/õL=F >_Œ=¯Tr½4) º©LC»*ª¼êwy½X ½áœQ=Ê¸÷½|¥>A =²û¸½èÄ½ÀQ>pÓ;i,¾Š½Œ½’ƒâ¼Â² ½VSú¼y°Ò½9Ç¹¼o2¬½Éic<ßÉ=.a3>ÌkÎ;d…¢½Ğ¡=Ş½=>… ¼¤€R½24=° ½7L–¼Ò‰¼¼då½Û6 ¼‚Ó=äts½ì¤h=Ì³¬½'c>G‹ø½Ÿº¶»TD>.Få<3¿=mÎ=N‚å=‹ò“½Iê?¾¼úr<Æ¢½ô&¾è]¼¥©X>/Ú…½ı¨½Ÿ=Ií¾A¾ª¤;¾êùR½èoA:(=‘½ë2 ½ğlN¾îU=ô>m•½¬]Ä=Š&½¼c¾Ï² ¾;›ì¼Éœ=ĞXÍ»p¾Ë¼'q„½?“h=Âı?½CbH=Êb±½0~±;Ï˜2¾w@]=Æjî=)N½³´ı¼G…›=KDÅ=–Ø×=²9í<íñ“<,w•=¨g½Ñ¤Æ=\£=E>döÒ=+A¼½9±=ápÇ½Û›±=²Cz=±vİ<(–=İW~=©¨ç<
+Œ”=Z<Yº‘½bƒ¶=®œr=OÊ >‚d°<ëli=F§N:™6µ½QZ,¾z°½»­¼åd¼½Øba½|Ì¬½³]­½Â0‰¼äîe½áù>½PH¬=¨Ø=ÄŒˆ=®ÕŞ=¬v_=E¯<Ê1X½'
+q=ìO^<ı²;ud½õ…"=p¢Š< ­²=Åì*¼?=%IÃ»nš„=Ğ%=yïƒ½G=‡¬Q½¥]¡½š§·=d# ½…Ş=½‡¦k½[=@„¹=²Š½I6š½4÷ºÁRl½²½6í–»Îa8<æš½v=Ï½i½©¼[7=kÆ¼À?|»¥ZÔ½+Tº½è¢½½ î ¼EÈ¾9Î½Â=M]=õ5Â¼ûSá½¯˜î½I}='Ø\½)@&½jdc¼pOŞ½Ãt=*SBdraw.4.biasJ@»D„½ğÍ^=yAE=e§’½{:¹=\gÁ½²‡=a©¨½º¿1¼oÕ¶<kö´¼ëêÓ½U8J=¹9,=n	c=‰{=*šBdraw.7.weightJ€¿«d½şÎe=«
+ ½˜ë¾§.;>ü„¡<ğ„O=Ji=uî½]ı,¾‹àÜ½Ï¡½îõd<ı¼¼s=*>•i§=Õl=„.°<¾“}< CÃ=şş·½¿Ö½Vwğ=õ²=–œ¢½@¼Å³=8Y=Á"Œ¼0,=¶Ø>+F>•ô­»±¼=²=3£¼dÀ<ùÄ~=´Œ=Îó¨<Ëò=¡M•»Ş¬4<@Æ½‘/¼+¶¾K°=
+Y^½9ïá»Ò!=ÅFh=¤ú«½ó¹ú<Ç…;æ¦K½¿A#¾v0X=ÙãÚ½n@½	Y=¾·§¾ô,¾›A=ĞŞà='€=ªåß==©,½äù£=ÖŞ»<(<á{½lÊ½&
+=¬´¼rÓ!¼O,º©±½—b<·‡=…OA½¯M =I™¡½¦™¦½Ğ/>+=›T<ò|/¼¶}‰;êí=e==Ç‚½‹Æf<zÿ†=ªG$=ç4n½Şµ4=©1R½Ø^y=µ>>$£=‚ÛĞ=~
+Å=¿¬£¼; ½ä=ªÙ¼eô<?¬½ÛZ =ëCºŞQŒ=Jôõ½õÆ’>íK=¾¾Y#>Íø8³è`¾^=<¿`¼½“O3¾WM¾Ù¬¯¼rÍ½ü¬¾A¾¯	İ=b¢<«æá»ò<ã(<Hû¼6q> ¼|–&½c²½8Ì¾¶–</Øi>š|®==ƒi½2e½Míª=¥{Ç½?¨=ƒâ<Ëù=ÇI»½Á¢½’Ğb½‚Cm¾¿MF=?×¾<‡•=df ½:İĞ½şå=zº=½”Æ½	
+=ëI¦½)âŸ½Û ½—t=şØC=™©½«Í¼c|<Ã¯¼‹æª=‹ÕŠ=‡İ¼¸t>ö=8¼Q=¿ïê¼¼+®½3¥½x°u¾¶ÖM=´ŠŸ;å¦Õ½Tju½î™B>ã?¼$/=Y·>˜]Ü=[+¼ïg‹=_SØ¼JÈ‰¼ãF[= ¥•=ûß
+¾áH¾æ½¿½…Š¾‚w7<\Ù¡>J¾œJ¾Q€%¾‰Ø^=cÌl½¬nÒ½>{/>6ñ7¾WÌÈ¾Ñ
+¾ôS¼Ì¼Åö»Ÿ½{LQ<ˆyº½gR¾;¬=õâ¨½¨V×½šø%>é%<Ó}½¥Ğ¬½ËsI½3‘=ÌóÅ<ŞY¦»áRü¼×Ÿ4¼uâ½ô\°=ƒ{×½v..½Ã¹¼µà¼<%‰¼éZ»½—æˆ½ñ¦ ½›Âf=è }½Çˆ£½ivd½şÕT½c Š¼ß>½½f¸½‚†½3Ë=:´Å½â¼x›o=ØÊé<¾)¼ÉÊÏ;‰?+½º+î½}”Ò½a¼½D°è<oºÅ»õÅ³½ÀŸ°½I#ñ¼¢Á<(¾¼ı	‘»©ÅÈ¼ÛÌ×º+D3=Åõ<ØËÙ»"
+½=~Ş8=£2›º0ê;BòY=Šõ¾¼¼|$<½ø!½œı'½Ï4¼aoš½9ª=¶t½	k›½0½â=w¯½ÅA½a=Q=`Á½®Ë†=°e<|¼5WE½nv²;@ 3¼ğªœ<4‘°=ÉÙ½‘Ï;¹ù‰=Ğn	<ìˆÃ¼¯(=f„¼ø¿µ½†	ä»ä#¼fp0=á’G¼x³½ëÏ€=x¢¦<° ½gIé<|:ö<ôÇ`=ü»A=½BÄE=vë›<õÔ½u'œ;1É–½Ò<|»½ıª<kd—½‘‘C¼E+k½Îx:>Ä=h¦ÿ=-÷ë=qo	>û‡
+=mƒ<ÅND¼Ê<á½ŸñŠ½%–{=DòÖ=±Rö=€£‡=ÿv½ <i{R=Ÿ7T=3c6<7ãz<ÖJ…<à~”½Nï0½×ˆ6½7)+½M6¾5™=…”¾… `=¸ª;Ã¬ç¼îúk¼ûBÅ¼ÚÁ½¼±=ÄÌ#</ù/<gsg¼8'¸½°½Îà<¸{lºÖk¿={ğt=N¼ë+¾„æ5¾
+âÔ¼t2½È è=j<¶¼™”=ì…«¼J_½ßg”<ØÎ¯¼è5Ü<´˜á¼ÜÏ=Pò½µÌ=÷92„¼­ñ}½;@‚=¨½YÁÄ½½ŠÁ½!X;EÀ=ŒÅ¥½Y{3= –½­>¼=·®½,$µ¼}­É½İÄl<Ã½CÏ±½8=‘ñ=æu½{Ä¾=>=º+y<¾µ½ÄÔ1¾%ÖÔ½¹'Ó½–"´=g½>=UKË¼ö¿Ç½ıùˆ=^˜</vú<à-ä¼äá{>Ú÷‘=¦äÑ=)å<¾ÿ|º½ É¾:½Nc÷<fš=.Á=à¨=8—½bI1½2ù¼¡*g¼M+Ï;6ıO;6î-½ş“'=»@¸­½n.£¼ÿ^µ½×½î–»2¿í½¾)=o£½–a½N$v½àÕ+=«è¹½ÌØ½<‹Ë½¦#=]	9½’Ü#;ìK=*ô%¼.¥…=¾RX;@Ÿ¾È¹Ì½@â½¸)µ½kD½BM½^+Õ½‹ßÈ<ÊZ<}dœ¼¾±È<“E½¡!D¼/j½	ï'<ş%	=y°¼0ÓR=›#<xM½$5=û¨¨¼•í;w®»Ô„=Û¦“½Ä0½(m½¬¬~½=]½pÿ¡¼X{8=bÕ=<L$ñ¼–ãŒ=î!H½Æ*x=?³„=!bæ½W9»´Pº`_:#ç$=vÎ:=ÒX½5¾Ğ¼ü†Z½6Ì½>ˆ»xùå<È½îQ/=ö…ª½5}½ÿ½À€ºÀ¡'=N¾ù<ØÈX=yŠ†=ØÅÊ½<=­½/ÿÌ½iím=6ƒË½Ô»Ô½WşÈ½ªº=ß^Ñ½5.Õ<¼u±½Ùô’;ñç<ÉæÃ½Çi½
+‡½XB=Ğñv½ Ğ½¨}]½çG<pÊ¾½R)=rçå¼:Gb=/-N>œª9<&,â½§*İ½N¥Ö½¿y`½dÑá=øF>
+ùì<gÛ²½m³ê=È¥š¼±I½=xş<ÉYP=Ù¹«¼Ì›B½>ù¼Ğ>= ¸;­5º½Êk¾‚¨½#D¨<Û›½v³=‚õ‹½ˆ«¦½0ñ)½Îm:s½œ=„Ú¾(“<®¬¿½öûº<ŠÉÒ½<Ğ`½ìvØ½¾©&¾1>×º}g+¾±³¾…#û;Nê>+œ=<Êk=uü¾~N9¼¦NÓ<é$m½èâ½ÃÿÙ½¾/™½~7A<~!¾îe„¾	…½ºà=ß¯ ¼Ñ
+$¾ª»Ö=‹'¥;§à½ôB»=ÃV>œè_=î¢¢;=š¿<¨Æ=VB=á•[½Ædì;•Å<¥Bl=….A½¥˜;ãğË<oÕE=6*=µ·œ=ö™½;ö'=Ğ>Ë=¯=ÃWj½¸ñ2=#Ò½ën¾õ«j=ÒÃ=HÛª½q¹~½p¾T)¼½gÙ|½…&¾0²Á½¹: ½,„=ê–s=ø ?;‹k›½ó3½“ù<òÔ½‡A<m¼å=_½&D½¼9¾‰E¾¸£¼r
+S¾¯È.>ª1‹>©ñ<¾bü»¾Ï§={8¾Äc¾hÕ:¾9Y\¾¹S½™I	½_ç>Î›[»I2Ù<ˆË÷½:ß,¾åÄ6ºT«<I½3=‚Õ{=÷n¼TÕ¾¥âÛ½¾Î=©h½^õ>­Ğ”¾ZBV<*ï²=ÒÚÕ<öš¼½†>~Ë>Åu;“qú=¸ì|¾´Ó½¿Æ†¾|v@=Êx½EÂt½éòÇ½vàb=Ruö<¾q<ür<¡ê1<x
+L=w7ô<-·¶¼:¼Ú©½“K‚½•šÇ=¨š}>mâ½¢–½¶)9¾—‘à=Z[l=¦ß½Şõ2=Ó½x—¾ˆ<2¾‚V¾ä`Ù½—}¾v‰=Ğæ½U†˜¾/¹l¾?qC>ÕD ½½-Ù¼ e´½Îºˆ=wl=½™uë¼g¤Ê½wí¥<…1v½8ÅE½Z¾§<š½4·<:e¾Ñ ½°İP<Õ#ş<EÖC¾®¥¼ÔÚµºBŠ>ŠX?1“¾–¦¿5+[½	ü =}¯=eğ'=-L9¾ª‡=¦Q®<üõÀ½¬o¾Ğw=¦u¢=!Ÿ ¾ƒjf<º¿Í=Ô„=Ú	¡=¨7û;X¸¼—Û½|¸«=È¶0>¹ó
+>›¹ç;ÿY;=Vx½yn~<Âpª¼i„<fğ4½T¹<ğC•¼’æ¼@)½‘Ò¼)ÿ•=ÛE°<iş;–Æu=Ÿ}r=“u®½!’ì<q=ÕŒw=5öÈ=¬>ã=ºDı<¹¶½7½8=˜œ½…¼W¡6½€¾]ñ>=‚Ñ½õ±ì¼iª=ü"=†ú=^F´<æ;¼¦Ã;’xR=ºGÇ½‡=%s·=Ù-e½ïlz>Í8°¼ëÛ½r+1=¨.=û
+S=Ş¬1½ãë$½SX?<«ŠÈ½&Š½’2÷=`À‰=ÖØ¸=˜­Q=<<©L?=¾vO=¾=±,›=ı¼õ1â<]]£=İ[©»,L¼=v;¼Ğ¡Ú¼3§˜<~—=ßÀ=D½:™=º&Œ;Á¨“½òå=¿Î=tÉ<a‹2»À’Œ=¿‹½´ï|;Rv¹²‘P=>æ€¾€~½ÇeÃ=Uú¼ïP½-)=û´½5ì¶=‹Ó=½ê=Ò]ô=c«È=*3Bdraw.7.biasJ û%<ßˆ=¿by½}º‹»sÍ²½	¾Í¼W !<Ö<*ûBdraw.10.weightJàgÊ0½İjt¼ÀA2½8ê½Åô×½C½„¿<X`–=Z$½¹N½Le¦=^‹Æ=½ñ>¾ı^=\ˆ£=³½ôAg½òà¼½(ç½§½ğ9½Hş=£á¯=²[=LÏ'<Ë¾Ä½P8#¾iéı½Ì	¾˜)ˆ<À½y=ÜN<õæ¼+=@Hv½$-º£šw½÷ô`=Bø’=)À]>^Hæ=!ƒ=uŠõ½ÛF®½m™Ï½Ä½D5˜½r‹;‡}$½o©¼[Ú=PÍ>5+(>à5Ñ=´:=!E5=*Bdraw.10.biasJÑé”½*&Bval_22Jÿÿÿÿÿÿÿÿ              *Bval_23Jÿÿÿÿÿÿÿÿ@      *&Bval_24Jÿÿÿÿÿÿÿÿ       $       *Bval_15J  €?  €?   @*Bval_25Jÿÿÿÿÿÿÿÿ       Z¿
+x
+
+batch
+ "=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexbF
+y
+
+batch
+ "+
+!pkg.torch.onnx.original_node_nameview_3jÜ
+squeeze.1.weight
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"7
+!pkg.torch.onnx.original_node_namep_squeeze_1_weightjĞ
+squeeze.1.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_squeeze_1_biasjÜ
+squeeze.3.weight
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"7
+!pkg.torch.onnx.original_node_namep_squeeze_3_weightjĞ
+squeeze.3.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_squeeze_3_biasjÜ
+squeeze.5.weight
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"7
+!pkg.torch.onnx.original_node_namep_squeeze_5_weightjĞ
+squeeze.5.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_squeeze_5_biasjÙ
+squeeze.8.weight
+	
+
+À"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"7
+!pkg.torch.onnx.original_node_namep_squeeze_8_weightjĞ
+squeeze.8.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_squeeze_8_biasjÓ
+draw.0.weight
+	
+À
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_draw_0_weightjË
+draw.0.bias
+	
+À"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_draw_0_biasjÖ
+draw.4.weight
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_draw_4_weightjÊ
+draw.4.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_draw_4_biasjÖ
+draw.7.weight
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_draw_7_weightjÊ
+draw.7.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_draw_7_biasjØ
+draw.10.weight
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_draw_10_weightjÌ
+draw.10.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_draw_10_biasj
+val_22
+
+
+j
+val_23
+
+
+j
+val_24
+
+
+j
+val_15
+
+
+j
+val_25
+
+
+j 
+view
+
+batch
+
+ j"
+conv1d
+
+batch
+
+j 
+relu
+
+batch
+
+j#
+conv1d_1
+
+batch
+
+Hj!
+relu_1
+
+batch
+
+Hj#
+conv1d_2
+
+batch
+
+$j!
+relu_2
+
+batch
+
+$j
+view_1
+
+batch
+Àj
+linear
+
+batch
+j 
+linear_1
+
+batch
+Àj
+relu_3
+
+batch
+Àj!
+view_2
+
+batch
+
+$j-
+upsample_nearest1d
+
+batch
+
+Hj#
+conv1d_3
+
+batch
+
+Hj!
+relu_4
+
+batch
+
+Hj0
+upsample_nearest1d_1
+
+batch
+
+j$
+conv1d_4
+
+batch
+
+j"
+relu_5
+
+batch
+
+j0
+upsample_nearest1d_2
+
+batch
+
+ j$
+conv1d_5
+
+batch
+
+ ‚ 
+0pkg.torch.export.ExportedProgram.graph_signatureë
+# inputs
+p_squeeze_1_weight: PARAMETER target='squeeze.1.weight'
+p_squeeze_1_bias: PARAMETER target='squeeze.1.bias'
+p_squeeze_3_weight: PARAMETER target='squeeze.3.weight'
+p_squeeze_3_bias: PARAMETER target='squeeze.3.bias'
+p_squeeze_5_weight: PARAMETER target='squeeze.5.weight'
+p_squeeze_5_bias: PARAMETER target='squeeze.5.bias'
+p_squeeze_8_weight: PARAMETER target='squeeze.8.weight'
+p_squeeze_8_bias: PARAMETER target='squeeze.8.bias'
+p_draw_0_weight: PARAMETER target='draw.0.weight'
+p_draw_0_bias: PARAMETER target='draw.0.bias'
+p_draw_4_weight: PARAMETER target='draw.4.weight'
+p_draw_4_bias: PARAMETER target='draw.4.bias'
+p_draw_7_weight: PARAMETER target='draw.7.weight'
+p_draw_7_bias: PARAMETER target='draw.7.bias'
+p_draw_10_weight: PARAMETER target='draw.10.weight'
+p_draw_10_bias: PARAMETER target='draw.10.bias'
+x: USER_INPUT
+
+# outputs
+view_3: USER_OUTPUT
+‚H
+2pkg.torch.export.ExportedProgram.range_constraints{s77: VR[1, 4096]}B
+ 

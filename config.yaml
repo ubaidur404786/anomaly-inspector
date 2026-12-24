@@ -1,0 +1,20 @@
+# Settings of the two training scripts. The values are the ones used in the notebooks.
+seeds: [0, 1, 2]              # every network is trained once per seed
+
+point:                        # python -m src.train_point
+  series: [easy, daily, noisy]
+  models: models/point
+  results: results/point_test_results.csv
+
+subsequence:                  # python -m src.train_subsequence
+  records: [easy, medium, hard]
+  models: models/subsequence
+  results: results/subsequence_test_results.csv
+
+seanet:                       # also part of train_subsequence
+  versions:                   # name: share of the moments that decide
+    top: 0.1
+    average: 1.0
+  models: models/seanet
+  results: results/seanet_test_results.csv
+  patients: results/seanet_patients.csv

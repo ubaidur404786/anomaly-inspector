@@ -1,0 +1,15 @@
+data,method,blamed,alarm stops (blamed / random),score removed (blamed / random),is the reason true?
+Points,L1,the minute,100% / 0%,97% / 0%,yes
+Points,L2,the minute,100% / 0%,97% / 0%,yes
+Points,L3,the minute,100% / 0%,96% / 0%,yes
+Points,L3,the named fact,99% / 86%,10% / 6%,weak
+Points,L4,the minute,100% / 0%,97% / 0%,yes
+Points,L5,the minute,100% / 0%,98% / 0%,yes
+Heartbeats,L1,the named fact,76% / 0%,69% / 0%,yes
+Heartbeats,L2,the red stretch,36% / 12%,28% / 7%,partly
+Heartbeats,L3,the red stretch,38% / 28%,21% / 5%,weak
+Heartbeats,L4,the red stretch,58% / 12%,66% / 24%,partly
+Heartbeats,L5,the red stretch,64% / 11%,67% / 22%,partly
+New patients,SEA-Net,"the beat, one abnormal beat",93% / 5%,95% / 5%,yes
+New patients,SEA-Net,"the beat, several abnormal beats",29% / 6%,25% / 4%,partly
+New patients,SEA-Net,"the beat, false alarm",59% / 28%,35% / 11%,partly

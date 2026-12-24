@@ -1,0 +1,64 @@
+record,method,seed,abnormal,caught,normal,false alarms,precision,recall,F1,PR-AUC
+easy,Layer 1 without timing,0,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L1 Three simple facts,0,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L2 Closest normal shape,0,213,213,585,1,0.9953,1.0,0.9977,1.0
+easy,L3 PCA + Isolation Forest,0,213,213,585,46,0.8224,1.0,0.9025,0.9064
+easy,L4 Dense autoencoder,0,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L5 1D-CNN autoencoder,0,213,213,585,0,1.0,1.0,1.0,1.0
+easy,Cascade,0,213,213,585,153,0.582,1.0,0.7358,
+easy,Layer 1 without timing,1,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L1 Three simple facts,1,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L2 Closest normal shape,1,213,213,585,1,0.9953,1.0,0.9977,1.0
+easy,L3 PCA + Isolation Forest,1,213,213,585,46,0.8224,1.0,0.9025,0.8987
+easy,L4 Dense autoencoder,1,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L5 1D-CNN autoencoder,1,213,213,585,0,1.0,1.0,1.0,1.0
+easy,Cascade,1,213,213,585,155,0.5788,1.0,0.7332,
+easy,Layer 1 without timing,2,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L1 Three simple facts,2,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L2 Closest normal shape,2,213,213,585,1,0.9953,1.0,0.9977,1.0
+easy,L3 PCA + Isolation Forest,2,213,213,585,54,0.7978,1.0,0.8875,0.9064
+easy,L4 Dense autoencoder,2,213,213,585,0,1.0,1.0,1.0,1.0
+easy,L5 1D-CNN autoencoder,2,213,213,585,0,1.0,1.0,1.0,1.0
+easy,Cascade,2,213,213,585,164,0.565,1.0,0.722,
+medium,Layer 1 without timing,0,288,84,501,0,1.0,0.2917,0.4516,0.7056
+medium,L1 Three simple facts,0,288,288,501,0,1.0,1.0,1.0,1.0
+medium,L2 Closest normal shape,0,288,288,501,0,1.0,1.0,1.0,1.0
+medium,L3 PCA + Isolation Forest,0,288,283,501,1,0.9965,0.9826,0.9895,0.9964
+medium,L4 Dense autoencoder,0,288,288,501,1,0.9965,1.0,0.9983,1.0
+medium,L5 1D-CNN autoencoder,0,288,288,501,1,0.9965,1.0,0.9983,1.0
+medium,Cascade,0,288,288,501,0,1.0,1.0,1.0,
+medium,Layer 1 without timing,1,288,84,501,0,1.0,0.2917,0.4516,0.7056
+medium,L1 Three simple facts,1,288,288,501,0,1.0,1.0,1.0,1.0
+medium,L2 Closest normal shape,1,288,288,501,0,1.0,1.0,1.0,1.0
+medium,L3 PCA + Isolation Forest,1,288,285,501,1,0.9965,0.9896,0.993,0.9964
+medium,L4 Dense autoencoder,1,288,288,501,1,0.9965,1.0,0.9983,1.0
+medium,L5 1D-CNN autoencoder,1,288,288,501,0,1.0,1.0,1.0,1.0
+medium,Cascade,1,288,288,501,0,1.0,1.0,1.0,
+medium,Layer 1 without timing,2,288,84,501,0,1.0,0.2917,0.4516,0.7056
+medium,L1 Three simple facts,2,288,288,501,0,1.0,1.0,1.0,1.0
+medium,L2 Closest normal shape,2,288,288,501,0,1.0,1.0,1.0,1.0
+medium,L3 PCA + Isolation Forest,2,288,283,501,1,0.9965,0.9826,0.9895,0.9963
+medium,L4 Dense autoencoder,2,288,288,501,1,0.9965,1.0,0.9983,1.0
+medium,L5 1D-CNN autoencoder,2,288,288,501,0,1.0,1.0,1.0,1.0
+medium,Cascade,2,288,288,501,0,1.0,1.0,1.0,
+hard,Layer 1 without timing,0,82,0,1072,0,0.0,0.0,0.0,0.4753
+hard,L1 Three simple facts,0,82,65,1072,0,1.0,0.7927,0.8844,0.9728
+hard,L2 Closest normal shape,0,82,25,1072,0,1.0,0.3049,0.4673,0.7812
+hard,L3 PCA + Isolation Forest,0,82,17,1072,0,1.0,0.2073,0.3434,0.7266
+hard,L4 Dense autoencoder,0,82,29,1072,0,1.0,0.3537,0.5225,0.7482
+hard,L5 1D-CNN autoencoder,0,82,26,1072,0,1.0,0.3171,0.4815,0.7352
+hard,Cascade,0,82,65,1072,0,1.0,0.7927,0.8844,
+hard,Layer 1 without timing,1,82,0,1072,0,0.0,0.0,0.0,0.4753
+hard,L1 Three simple facts,1,82,65,1072,0,1.0,0.7927,0.8844,0.9728
+hard,L2 Closest normal shape,1,82,25,1072,0,1.0,0.3049,0.4673,0.7812
+hard,L3 PCA + Isolation Forest,1,82,12,1072,0,1.0,0.1463,0.2553,0.7072
+hard,L4 Dense autoencoder,1,82,28,1072,0,1.0,0.3415,0.5091,0.7737
+hard,L5 1D-CNN autoencoder,1,82,28,1072,0,1.0,0.3415,0.5091,0.7157
+hard,Cascade,1,82,65,1072,0,1.0,0.7927,0.8844,
+hard,Layer 1 without timing,2,82,0,1072,0,0.0,0.0,0.0,0.4753
+hard,L1 Three simple facts,2,82,65,1072,0,1.0,0.7927,0.8844,0.9728
+hard,L2 Closest normal shape,2,82,25,1072,0,1.0,0.3049,0.4673,0.7812
+hard,L3 PCA + Isolation Forest,2,82,13,1072,0,1.0,0.1585,0.2737,0.7249
+hard,L4 Dense autoencoder,2,82,28,1072,0,1.0,0.3415,0.5091,0.7341
+hard,L5 1D-CNN autoencoder,2,82,22,1072,0,1.0,0.2683,0.4231,0.7183
+hard,Cascade,2,82,65,1072,0,1.0,0.7927,0.8844,
