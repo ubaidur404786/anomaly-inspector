@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { day, hour } from "../lib/alerts";
 import { loadJson, loadPack } from "../lib/data";
-import { run } from "../lib/run";
+import { isDownloaded, prepare, run } from "../lib/run";
 import { partName, scoreParts, suspicion, times, type Kind, type Problem, type Real, type Recording, type Sample, type StorageInfo } from "../lib/storage";
 import type { CaseWords } from "../lib/words";
 import { Choice, useLoad, Waiting } from "../parts/Bits";
@@ -50,7 +50,7 @@ function Case({ sample, scores, onScores, onNext }: { sample: Sample; scores?: F
   const [signal, setSignal] = useState<Signal>("traffic");
   const [chosen, setChosen] = useState(0);
   const [near, setNear] = useState(false);
-  const [state, setState] = useState<{ busy?: boolean; error?: string }>({});
+  const [state, setState] = useState<{ busy?: "download" | "check"; error?: string }>({});
   const answer = useRef<HTMLElement>(null), alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const time = useMemo(() => pack && times(pack), [pack]);
@@ -58,8 +58,9 @@ function Case({ sample, scores, onScores, onNext }: { sample: Sample; scores?: F
   const { problems } = pack.info, problem = scores ? problems[chosen] : undefined;
   const show = (i: number) => { setChosen(i); setSignal(BEST[problems[i].kind]); setNear(true); };
   const check = async () => {
-    setState({ busy: true });
     try {
+      if (!isDownloaded()) { setState({ busy: "download" }); await prepare("storage-servers"); }
+      if (alive.current) setState({ busy: "check" });
       await new Promise((r) => setTimeout(r, 30)); // first draw the message
       const result = await scoreParts(pack, run);
       onScores(result);
@@ -78,7 +79,8 @@ function Case({ sample, scores, onScores, onNext }: { sample: Sample; scores?: F
       <section className="panel" data-tour="readings" aria-label="Readings">
         <div className="panel-head"><h2>2. Look at the real readings</h2>
           {scores ? <span className="state real" data-tour="check"><Icon name="tick" size={18} />Checked. The answer is below.</span>
-            : <button type="button" className="button go" data-tour="check" disabled={state.busy} onClick={check}><Icon name="target" />{state.busy ? "Reading 171 sensors…" : "Check for anomalies"}</button>}</div>
+            : <button type="button" className="button go" data-tour="check" disabled={!!state.busy} onClick={check}><Icon name="target" />{state.busy === "download" ? "Getting ready…" : state.busy ? "Reading 171 sensors…" : "Check for anomalies"}</button>}</div>
+        <p className="first-time" role="status">{state.busy === "download" && "The first check downloads the inspector to your browser. This can take 10 to 20 seconds. The next checks are much faster."}</p>
         {state.error && <p className="warn" role="alert">The check did not run. Reload the page and try again. ({state.error})</p>}
         <div className="panel-foot" data-tour="signals">
           <Choice label="Signal" options={(Object.keys(SIGNALS) as Signal[]).map((s) => ({ value: s, text: SIGNALS[s].name }))} value={signal} onChange={setSignal} />

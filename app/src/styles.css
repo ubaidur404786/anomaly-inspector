@@ -454,3 +454,5 @@ th, td { padding: 0.4rem 1.1rem 0.4rem 0; border-bottom: 1px solid var(--rule); 
   .button.go { width: 100%; }
   .report div { grid-template-columns: 1fr; gap: 0; }
 }
+.first-time { font-weight: 620; }
+.first-time:empty { display: none; }
