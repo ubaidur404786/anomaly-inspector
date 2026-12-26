@@ -1,0 +1,7 @@
+goal,needed,result,reached
+When: at least as good as the best known method,0.71,0.96,yes
+Where: right part first,over 85%,97%,yes
+What: F1 type,over 0.90,0.91,yes
+What: F1 pattern,over 0.90,0.82,NO
+What: F1 severity,over 0.90,0.85,NO
+Report: mistakes against the card,0,0,yes

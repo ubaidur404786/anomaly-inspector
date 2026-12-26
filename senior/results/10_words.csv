@@ -1,0 +1,8 @@
+who,sure,mean,size
+rules,probably,0.5,18
+rules,sure,1.0,24
+tickets,probably,0.846,13
+tickets,sure,1.0,83
+exact,please check,0.6,5
+exact,probably,1.0,5
+exact,sure,0.972,107

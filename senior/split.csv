@@ -1,0 +1,216 @@
+id,scenario,kind,pattern,severity,start,rows,minutes_late,broken_telemetry,text,experiment,part
+1773251393,Nominal,normal,None,None,2026-03-11 18:00:00,1015,0,False,Nominal Workload,0,1
+1773251399,Nominal,normal,None,None,2026-03-11 18:00:00,1009,0,False,Nominal Workload,0,1
+1773343560,Nominal,normal,None,None,2026-03-12 19:38:00,1031,0,False,Nominal Workload,1,locked
+1773343565,Nominal,normal,None,None,2026-03-12 19:38:00,1034,0,False,Nominal Workload,1,locked
+1773343568,Nominal,normal,None,None,2026-03-12 19:37:00,1035,0,False,Nominal Workload,1,locked
+1773343796,Single Disk,disk,Single,Low,2026-03-12 19:40:00,1039,11,False,"ran on quarry4 starting at 2026-03-12 19:29, with a failure on store 1 g2disk01 at time 3h30m for 1h30m",2,1
+1773343802,Single Disk,disk,Single,Low,2026-03-12 19:42:00,1033,12,False,"ran on quarry5 starting at 2026-03-12 19:30, with a failure on store 3 g2disk02 at time 6h for 35m",3,4
+1773343804,Single Disk,disk,Single,Low,2026-03-12 19:42:00,1036,12,False,"ran on quarry7 starting at 2026-03-12 19:30, with a failure on store 1 g2disk01 at time 10h for 10m",4,5
+1773343833,Single Disk,disk,Single,Low,2026-03-12 19:41:00,1036,11,False,"ran on quarry6 starting at 2026-03-12 19:30, with a failure on store 3 g1disk02 at time 7h15m for 2h30m",5,locked
+1773343837,Single Disk,disk,Single,Low,2026-03-12 19:41:00,1040,11,False,"ran on quarry8 starting at 2026-03-12 19:30, with a failure on store 1 g2disk02 at time 8h45m for 3h15m",6,4
+1773429303,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-13 19:27:00,1026,12,False,"ran on quarry starting at2026-03-13 19:15, with 2 simultaneous disk failures on store 1 g1disk01 and store 2 g2disk01 at time 5h for 45m.",7,locked
+1773429328,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-13 19:26:00,1028,11,False,"ran on quarry2 starting at 2026-03-13 19:15, with 2 simultaneous disk failures on store 3 g1disk01 and store 3 g2disk02 at time 12h for 3h30m; Both disks failed on the same storage server. g2disk02 was successfully fixed after 3h30m, but g1disk01 wasn't and stayed offline for the rest of the experiment.",8,1
+1773429369,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-13 19:27:00,1027,11,False,"ran on quarry3 starting at 2026-03-13 19:16, with 3 simultaneous disk failures on store 1 g2disk02, store 2 g1disk01 and store 3 g2disk01 at time 10h for 1h30m.",9,locked
+1773429404,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-13 19:27:00,1026,11,False,"ran on quarry4 starting at 2026-03-13 19:16, with 4 simultaneous disk failures on store 1 g1disk01, store 1 g1disk02, store 2 g2disk01 and store 3 g1disk02 at time 7h30m for 30m; g1disk01 on store 1 was not successfully fixed and stayed out of service for the rest of the experiment.",10,4
+1773429559,Asynchronous Disk,disk,Asynchronous,High,2026-03-13 19:30:00,1024,11,False,"ran on quarry5 at 2026-03-13 19:19, with 2 cascading disk failures: g1disk01 on store 1 at time 6h for 1h and g2disk01 on store 2 at time 6h15m for 50m.",11,2
+1773429588,Asynchronous Disk,disk,Asynchronous,High,2026-03-13 19:31:00,1026,12,False,"ran on quarry6 at 2026-03-13 19:19, with 3 cascading disk failures: g1disk01 on store 1 at time 4h for 40m, g1disk02 on store 2 at time 4h8m for 30m, and g2disk01 on store 3 at 4h20m for 55m. g1disk01 on store 1 wasn't fixed and stayed offline for the rest of the experiment.",12,4
+1773429647,Asynchronous Disk,disk,Asynchronous,High,2026-03-13 19:31:00,1029,11,False,"ran on quarry7 at 2026-03-13 19:20, with 2 independent disk failures: g2disk02 on store 1 at time 9h for 1h30m and g1disk01 on store 3 at time 12h for 2h.",13,2
+1773429670,Asynchronous Disk,disk,Asynchronous,High,2026-03-13 19:32:00,1027,11,False,"ran on quarry8 at 2026-03-13 19:21, with 4 rolling disk failures: g2disk01 on store 1 at time 8h for 3h, g1disk01 on store 2 at time 10h for 2h, g2disk02 on store 2 at time 11h30m for 1h15m and g1disk02 on store 3 at time 12h15m for 1h.",14,5
+1773521107,Nominal,normal,None,None,2026-03-14 20:56:00,1009,0,False,Nominal Workload,15,2
+1773521116,Nominal,normal,None,None,2026-03-14 20:56:00,1009,0,False,Nominal Workload,15,2
+1773521128,Nominal,normal,None,None,2026-03-14 20:56:00,1008,0,False,Nominal Workload,15,2
+1773521135,Nominal,normal,None,None,2026-03-14 20:56:00,1009,0,False,Nominal Workload,15,2
+1773521150,Nominal,normal,None,None,2026-03-14 20:56:00,1003,0,False,Nominal Workload,15,2
+1773521156,Nominal,normal,None,None,2026-03-14 20:56:00,1008,0,False,Nominal Workload,15,2
+1773603342,Single Disk,disk,Single,Low,2026-03-15 19:46:00,1042,11,False,"ran on quarry starting at 2026-03-15 19:35, with a failure on store 2 g2disk01 at time 9h30m for 20m",16,2
+1773603348,Single Disk,disk,Single,Low,2026-03-15 19:46:00,1044,11,False,"ran on quarry2 starting at 2026-03-15 19:35, with a failure on store 1 g1disk01 at time 10h15m for 4h",17,3
+1773603351,Single Disk,disk,Single,Low,2026-03-15 19:46:00,1045,11,False,"ran on quarry3 starting at 2026-03-15 19:35, with a failure on store 1 g2disk01 at time 11h for 50m",18,1
+1773603363,Single Disk,disk,Single,Low,2026-03-15 19:48:00,1041,12,False,"ran on quarry4 starting at 2026-03-15 19:36, with a failure on store 2 g2disk01 at time 12h30m for 1h10m",19,locked
+1773603383,Single Disk,disk,Single,Low,2026-03-15 19:47:00,1043,11,False,"ran on quarry5 starting at 2026-03-15 19:36, with a failure on store 3 g1disk02 at time 14h30m for 2h",20,2
+1773680793,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-16 17:17:00,1027,11,False,ran on quarry starting at 2026-03-16 17:06 with 2 simultaneous disk failures on store 2 g1disk02 and store 3 g2disk01 at time 8h for 2h.,21,4
+1773680834,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-16 17:18:00,1028,11,False,ran on quarry2 starting at 2026-03-16 17:07 with 2 simultaneous disk failures on store 1 g2disk01 and store 1 g2disk02 at time 14h for 1h. g2disk02 was not successfully fixed and stayed out of service for the rest of the experiment.,22,2
+1773680847,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-16 17:18:00,1028,11,False,"ran on quarry3 starting at 2026-03-16 17:07 with 3 simultaneous disk failures on store 1 g1disk01, store 1 g2disk01 and store 2 g2disk02 at time 3h for 2h. g2disk01 on store 1 was not successfully fixed and stayed out of service for the rest of the experiment.",23,locked
+1773680864,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-16 17:18:00,1030,11,False,"ran on quarry4 starting at 2026-03-16 17:07 with 3 simultaneous disk failures on store 2 g1disk02, store 3 g1disk01 and store 3 g2disk02 at time 15h for 45m. g1disk01 on store 3 was not successfully fixed and stayed out of service for the rest of the experiment.",24,2
+1773680884,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-16 17:20:00,1023,12,False,"ran on quarry5 starting at 2026-03-16 17:08 with 4 simultaneous disk failures on store 1 g1disk02, store 1 g2disk01, store 3 g1disk01 and store 3 g2disk02 at time 6h for 1h15m. g2disk01 on store 1 and g2disk02 on store 3 were not successfully fixed and stayed out of service for the rest of the experiment.",25,5
+1773680896,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-16 17:19:00,1024,11,False,"ran on quarry7 starting at 2026-03-16 17:08 with 4 simultaneous disk failures on store 1 g2disk02, store 2 g1disk01, store 2 g2disk01 and store 3 g1disk02 at time 11h for 3h. g2disk01 on store 2 was not successfully fixed and stayed out of service for the rest of the experiment.",26,2
+1773680909,Nominal,normal,None,None,2026-03-16 17:19:00,1026,0,False,Nominal Workload,27,3
+1773767292,Asynchronous Disk,disk,Asynchronous,High,2026-03-17 17:20:00,1026,12,False,"ran on quarry starting at 2026-03-17 17:08, with 3 cascading disk failures: g2disk01 on store 2 at time 13h for 1h30m, g1disk02 on store 2 at time 13h10m for 1h, and g2disk02 on store 3 at time 13h25m for 1h.",28,3
+1773767367,Asynchronous Disk,disk,Asynchronous,High,2026-03-17 17:20:00,1030,11,False,"ran on quarry2 starting at 2026-03-17 17:09, with 2 rolling disk failures: g1disk02 on store 1 at time 5h for 2h and g2disk01 on store 3 at time 6h30m for 1h30m.",29,locked
+1773767388,Asynchronous Disk,disk,Asynchronous,High,2026-03-17 17:20:00,1029,11,False,"ran on quarry3 starting at 2026-03-17 17:09, with 4 rolling disk failures: g2disk01 on store 1 at time 2h for 1h30m, g1disk01 on store 3 at time 3h for 1h, g2disk02 on store 2 at time 3h30m for 2h, and g1disk01 on store 1 at time 4h15m for 1h30m.",30,4
+1773767435,Asynchronous Disk,disk,Asynchronous,High,2026-03-17 17:21:00,1027,11,False,"ran on quarry4 starting at 2026-03-17 17:10, with 2 independent disk failures: g2disk02 on store 3 at time 3h for 45m and g1disk01 on store 2 at time 15h for 1h.",31,locked
+1773767461,Asynchronous Disk,disk,Asynchronous,High,2026-03-17 17:23:00,1024,12,False,"ran on quarry5 starting at 2026-03-17 17:11, with 3 independent disk failures: g2disk01 on store 1 at time 2h for 1h, g2disk02 on store 2 at time 7h for 2h, and g1disk02 on store 3 at time 14h for 1h30m.",32,1
+1773767785,Asynchronous Disk,disk,Asynchronous,High,2026-03-17 17:27:00,1027,11,False,"ran on quarry7 starting at 2026-03-17 17:16, with 4 independent disk failures: g1disk02 on store 2 at time 1h30m for 30m, g2disk01 on store 1 at time 5h for 1h15m, g1disk01 on store 3 at time 10h for 45m and g2disk02 on store 3 at time 15h for 2h.",33,locked
+1773767900,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-17 17:30:00,1022,12,False,ran on quarry6 starting at 2026-03-17 17:18 with 2 simultaneous disk failures on store 3 g1disk01 for 3h30m and store 3 g2disk02 for 3h40m at time time 12h. Rerun of experiment 1773429328 with 10 min staggered disk fixes and no permanent disk issue.,8,1
+1773768006,Simultaneous Disk,disk,Simultaneous,Medium,2026-03-17 17:32:00,1026,12,False,"ran on quarry8 starting at 2026-03-17 17:20 with 4 simultaneous disk failures on store 1 g1disk02 for 1h15m, store 1 g2disk01 for 1h25m, store 3 g1disk01 for 1h15m and store 3 g2disk02 for 1h25m at time 6h. Rerun of experiment 1773680884 with 10 min staggered disk fixes and no permanent disk issue.",25,5
+1773946658,Single Server,server,Single,Low,2026-03-19 19:08:00,1038,11,False,"ran on quarry starting at 2026-03-19 18:57, with an instant node failure on store 1 at time 6h. Duration was supposed to be 1h30m, but the node unpredictably, litterally failed, and was manually reset at 10:25 the next day. So the total duration is 9h45m.",34,4
+1773946737,Asynchronous Server,server,Asynchronous,Medium,2026-03-19 19:09:00,1035,11,False,"ran on quarry3 starting at 2026-03-19 18:58, with 2 node failures: store 1 at time 4h for 30m and store 2 at time 10h for what was supposed to be 1h, but the node unpredictably failed, and was manually reset at 10:25 the next day, with a total duration of 5h27m.",35,locked
+1774026192,Single Server,server,Single,Low,2026-03-20 17:14:00,1026,11,False,"ran on quarry starting at 2026-03-20 17:03, with an instant node failure on store 1 at time 6h for 20m. Rerun of 1773946658 with shorter duration to avoid long failures.",34,4
+1774026217,Single Server,server,Single,Low,2026-03-20 17:14:00,1030,11,False,"ran on quarry2 starting at 2026-03-20 17:03, with an instant node failure on store 2 at time 10h for 15m.",36,2
+1774026232,Asynchronous Server,server,Asynchronous,Medium,2026-03-20 17:14:00,1022,11,False,"ran on quarry3 starting at 2026-03-20 17:03, with 2 node failures: store 1 at time 4h for 30m and store 2 at time 10h for 25m. Rerun of 1773946737 with shorter duration.",35,locked
+1774026246,Asynchronous Server,server,Asynchronous,Medium,2026-03-20 17:16:00,1023,12,False,"ran on quarry4 starting at 2026-03-20 17:04, with 3 node failures: store 1 at time 3h for 20m, store 2 at time 8h for 15m, and store 3 at time 14h for 5m.",37,2
+1774026259,Server Degradation,server,Degradation,High,2026-03-20 17:15:00,1000,11,False,"ran on quarry5 starting at 2026-03-20 17:04, with a gradual node failure on store 1 at time 6h for 2h, where delay and loss jump to 100ms and 5% at 25% of the anomaly duration, 300ms and 10% at 50%, and 800ms and 20% at 75%.",38,2
+1774026268,Server Degradation,server,Degradation,High,2026-03-20 17:15:00,996,11,False,"ran on quarry6 starting at 2026-03-20 17:04, with a gradual node failure on store 2 at time 8h for 3h, where delay and loss jump to 50ms and 2% loss at 20% of the anomaly duration, 150ms and 12% at 40%, 400ms and 12% at 60%, and 1s and 25% at 80%.",39,2
+1774026280,Server Degradation,server,Degradation,High,2026-03-20 17:15:00,978,11,False,"ran on quarry7 starting at 2026-03-20 17:04, with a linear node failure on store 1 at time 6h for 2h, with a max delay of 500ms and max loss of 15%.",40,2
+1774132105,Single Server,server,Single,Low,2026-03-21 22:39:00,1022,11,False,"ran on quarry starting at 2026-03-21 22:28, with an instant node failure on store 3 at time 3h for 5m.",41,3
+1774132113,Single Server,server,Single,Low,2026-03-21 22:39:00,1019,11,False,"ran on quarry2 starting at 2026-03-21 22:28, with an instant node failure on store 2 at time 14h for 1m.",42,1
+1774132120,Asynchronous Server,server,Asynchronous,Medium,2026-03-21 22:39:00,1022,11,False,"ran on quarry3 starting at 2026-03-21 22:28, with 2 node failures: store 1 at time 2h for 10m and store 3 at time 7h for 15m.",43,2
+1774132127,Asynchronous Server,server,Asynchronous,Medium,2026-03-21 22:39:00,1024,11,False,"ran on quarry4 starting at 2026-03-21 22:28, with 2 node failures: store 2 at time 6h for 5m, and store 3 at time 13h for 3m.",44,5
+1774132137,Server Degradation,server,Degradation,High,2026-03-21 22:39:00,986,11,False,"ran on quarry5 starting at 2026-03-21 22:28, with a linear node failure on store 2 at time 4h for 1h30m, with a max delay of 200ms and max loss of 8%.",45,2
+1774132147,Server Degradation,server,Degradation,High,2026-03-21 22:40:00,957,11,False,"ran on quarry6 starting at 2026-03-21 22:29, with a linear node failure on store 1 at time 10h for 4h, with a max delay of 750ms and max loss of 20%.",46,3
+1774132154,Server Degradation,server,Degradation,High,2026-03-21 22:40:00,1022,11,False,"ran on quarry7 starting at 2026-03-21 22:29, with a gradual node failure on store 3 at time 4h for 1h30m, where delay and loss jump to 150ms and 5% at 33% of the anomaly duration, and 500ms and 15% loss at 66%.",47,4
+1774132163,Server Degradation,server,Degradation,High,2026-03-21 22:40:00,971,11,False,"ran on quarry8 starting at 2026-03-21 22:29, with a gradual node failure on store 2 at time 10h for 4h, where delay and loss jump to 20ms and 1% loss at 10% of the anomaly duration, 80ms and 3% loss at 30%, 200ms and 8% at 50%, 500ms and 15% at 70%, 1s and 30% at 90%.",48,5
+1774291956,Server Degradation,server,Degradation,High,2026-03-23 19:03:00,1021,11,False,"ran on quarry5 starting at 2026-03-23 18:52, with a linear node failure on store 3 at time 5h for 2h, with a max delay of 15ms and a max loss of 4%.",49,4
+1774291974,Server Degradation,server,Degradation,High,2026-03-23 19:03:00,1023,11,False,"ran on quarry6 starting at 2026-03-23 18:52, with a linear node failure on store 2 at time 7h for 3h, with a max delay of 40ms and a max loss of 10%.",50,5
+1774291987,Server Degradation,server,Degradation,High,2026-03-23 19:04:00,1023,11,False,"ran on quarry7 starting at 2026-03-23 18:53, with a gradual node failure on store 1 at time 3h for 2h30m, where delay and loss jump to 3ms and 0.5% at 2% of the anomaly duration, 5ms and 1.5% at 25%, 7ms and 3% at 55% and 10ms and 5% at 85%.",51,3
+1774292005,Server Degradation,server,Degradation,High,2026-03-23 19:04:00,1023,11,False,"ran on quarry8 starting at 2026-03-23 18:53, with a gradual node failure on store 3 at time 9h for 3h, where delay and loss jump to 5ms and 1% at 3% of the anomaly duration, 20ms and 4% at 35% and 35ms and 7% at 70%.",52,locked
+1774478710,Server Degradation,server,Degradation,High,2026-03-25 22:56:00,985,11,False,"ran on quarry5 starting at 2026-03-25 22:45, with a gradual node failure on store 2 at time 3h for 2h, where delay and loss jump to 1ms and 0.5% at 3% of the anomaly duration, and 4ms and 3% at 50%.",53,1
+1774478725,Server Degradation,server,Degradation,High,2026-03-25 22:57:00,984,12,False,"ran on quarry6 starting at 2026-03-25 22:45, with a gradual node failure on store 3 at time 6h for 1h, where delay and loss jump to 1ms and 0.3% at 2% of the anomaly duration, 3ms and 1.5% at 35%, and 5ms and 4% at 70%.",54,locked
+1774478736,Server Degradation,server,Degradation,High,2026-03-25 22:56:00,986,11,False,"ran on quarry7 starting at 2026-03-25 22:45, with a gradual node failure on store 1 at time 12h for 2h30m, where delay and loss jump to 1ms and 0.5% at 3% of the anomaly duration, 2ms and 1% at 25%, 3ms and 2.5% at 55%, and 5ms and 5% at 80%.",55,locked
+1774478743,Server Degradation,server,Degradation,High,2026-03-25 22:56:00,989,11,False,"ran on quarry8 starting at 2026-03-25 22:45, with a gradual node failure on store 2 at time 5h for 3h, where delay and loss jump to 0.2ms and 0.2% at 2% of the anomaly duration, 0.8ms and 0.8% at 20%, 1.2ms and 1.5% at 40%, 1.4ms and 3% at 65%, and 1.6ms and 4.5% at 90%.",56,3
+1774479145,Server Degradation,server,Degradation,High,2026-03-25 23:03:00,986,11,False,"ran on quarry starting at 2026-03-25 22:52, with a linear node failure on store 1 at time 2h for 1h, with a max delay of 2ms and max loss of 1%.",57,locked
+1774479151,Server Degradation,server,Degradation,High,2026-03-25 23:03:00,989,11,False,"ran on quarry2 starting at 2026-03-25 22:52, with a linear node failure on store 2 at time 5h for 2h30m, with a max delay of 4ms and max loss of 3%.",58,1
+1774479157,Server Degradation,server,Degradation,High,2026-03-25 23:03:00,988,11,False,"ran on quarry3 starting at 2026-03-25 22:52, with a linear node failure on store 3 at time 11h for 1h30m, with a max delay of 5ms and max loss of 5%.",59,4
+1774479161,Server Degradation,server,Degradation,High,2026-03-25 23:03:00,989,11,False,"ran on quarry4 starting at 2026-03-25 22:52, with a linear node failure on store 1 at time 8h for 3h30m, with a max delay of 3ms and max loss of 2%.",60,1
+1774586933,Server Degradation,server,Degradation,High,2026-03-27 04:59:00,1022,11,False,"ran on quarry starting at 2026-03-27 04:48, with a gradual node failure on store 2 at time 10h for 4h, where delay and loss jump to 0.3ms and 0.1% at 3% of the anomaly duration, 0.5ms and 0.25% at 35%, and 0.7ms and 0.4% at 70%.",61,3
+1774586939,Server Degradation,server,Degradation,High,2026-03-27 05:01:00,1023,13,False,"ran on quarry2 starting at 2026-03-27 04:48, with a gradual node failure on store 3 at time 7h for 6h, where delay and loss jump to 0.1ms and 0.05% at 2% of the anomaly duration, 0.7ms and 0.1% at 25%, 0.5ms and 0.15% at 55%, and 0.8ms and 0.2% at 85%.",62,1
+1774586951,Server Degradation,server,Degradation,High,2026-03-27 05:00:00,1023,11,False,"ran on quarry3 starting at 2026-03-27 04:49, with a linear node failure on store 3 at time 2h for 5h, with a max delay of 1.5ms and max loss of 0.8%.",63,4
+1774586961,Server Degradation,server,Degradation,High,2026-03-27 05:00:00,1025,11,False,"ran on quarry4 starting at 2026-03-27 04:49, with a linear node failure on store 1 at time 6h for 4h30m, with a max delay of 0.8ms and max loss of 1%.",64,5
+1774587691,Single Server,server,Single,Low,2026-03-27 05:12:00,1023,11,False,"ran on quarry5 starting at 2026-03-27 05:01, with an instant node failure on store 2 at time 7h for 25m.",65,locked
+1774587733,Single Server,server,Single,Low,2026-03-27 05:13:00,1023,11,False,"ran on quarry6 starting at 2026-03-27 05:02, with an instant node failure on store 1 at time 30m for 8m.",66,5
+1774587774,Asynchronous Server,server,Asynchronous,Medium,2026-03-27 05:13:00,1022,11,False,"ran on quarry8 starting at 2026-03-27 05:02, with 2 node failures on the same node: store 2 at time 4h for 12m and store 2 at time 11h for 20m.",67,5
+1774656169,Single SNode,program,Single,Low,2026-03-28 00:13:00,1022,11,True,"ran on quarry starting at 2026-03-28 00:02, with 1 snode killed on store 1 at time 6h for 1h. (broken telemetry)",68,5
+1774656174,Single SNode,program,Single,Low,2026-03-28 00:13:00,1023,11,True,"ran on quarry2 starting at 2026-03-28 00:02, with 1 snode killed on store 2 at time 9h for 1h30m. (broken telemetry)",69,1
+1774656180,Single SNode,program,Single,Low,2026-03-28 00:15:00,1020,12,True,"ran on quarry3 starting at 2026-03-28 00:03, with 2 snodes killed on store 1 at time 5h for 45m. (broken telemetry)",70,4
+1774656183,Single SNode,program,Single,Low,2026-03-28 00:15:00,1018,12,True,"ran on quarry4 starting at 2026-03-28 00:03, with 2 snodes killed on store 3 at time 8h for 1h. (broken telemetry)",71,3
+1774656573,Simultaneous SNode,program,Simultaneous,Medium,2026-03-28 00:20:00,1020,11,True,"ran on quarry5 starting at 2026-03-28 00:09, with simultaneous snode failures: 1 snode killed on store 1 and 1 snode killed on store 2, at time 13h for 1h. (broken telemetry)",72,locked
+1774656577,Simultaneous SNode,program,Simultaneous,Medium,2026-03-28 00:20:00,1024,11,True,"ran on quarry6 starting at 2026-03-28 00:09, with simultaneous snode failures: 1 snode killed on store 1 and 2 snodes killed on store 2, at time 7h for 45m. (broken telemetry)",73,5
+1774656595,Asynchronous SNode,program,Asynchronous,High,2026-03-28 00:20:00,1019,11,True,"ran on quarry8 starting at 2026-03-28 00:09, with independent snode failures: 1 snode killed on store 1 at time 5h for 1h, and 2 snodes killed on store 3 at time 11h for 1h30m. (broken telemetry)",74,locked
+1774656607,Asynchronous SNode,program,Asynchronous,High,2026-03-28 00:21:00,1020,11,True,"ran on quarry7 starting at 2026-03-28 00:10, with cascading snode failures: 2 snodes killed on store 1 at time 3h30m for 1h, and 1 snode killed on store 2 at time 4h for 1h. (broken telemetry)",75,2
+1774764255,Asynchronous SNode,program,Asynchronous,High,2026-03-29 06:15:00,1020,11,True,"ran on quarry starting at 2026-03-29 06:04, with cascading snode failures: 1 snode killed on store 1 at time 3h for 1h30m, 2 snodes killed on store 2 at time 3h45m for 1h, and 1 snode killed on store 3 at time 4h15m for 35m. (broken telemetry)",76,5
+1774764269,Asynchronous SNode,program,Asynchronous,High,2026-03-29 06:15:00,1023,11,True,"ran on quarry2 starting at 2026-03-29 06:04, with independent snode failures: 3 snodes killed on store 2 at time 4h for 45m, and 2 snodes killed on store 3 at time 13h for 1h10m. (broken telemetry)",77,1
+1774764282,Asynchronous SNode,program,Asynchronous,High,2026-03-29 06:15:00,1025,11,True,"ran on quarry3 starting at 2026-03-29 06:04, with rolling snode failures: 1 snode killed on store 1 at time 9h for 1h30m, 1 snode killed on store 2 at time 11h for 1h20m, and 2 snodes killed on store 3 at time 14h for 1h. (broken telemetry)",78,4
+1774764299,Asynchronous SNode,program,Asynchronous,High,2026-03-29 06:15:00,1023,11,True,"ran on quarry4 starting at 2026-03-29 06:04, with rolling snode failures: 2 snodes killed on store 1 at time 2h for 1h30m, 3 snodes killed on store 2 at time 3h30m for 1h, 1 snode killed on store 3 at time 5h for 2h, and 1 snode killed on store 1 at time 12h for 1h. (broken telemetry)",79,3
+1774764331,Simultaneous SNode,program,Simultaneous,Medium,2026-03-29 06:16:00,1022,11,True,"ran on quarry5 starting at 2026-03-29 06:05, with simultaneous snode failures: 1 snode killed on store 1 at time 10h for 20m, 1 snode killed on store 2 at time 10h for 25m, and 1 snode killed on store 3 at time 10h for 30m. (broken telemetry)",80,1
+1774764358,Simultaneous SNode,program,Simultaneous,Medium,2026-03-29 06:16:00,1020,11,True,"ran on quarry6 starting at 2026-03-29 06:05, with simultaneous snode failures: 2 snodes killed on store 1 and 2 snodes killed on store 3, at time 15h for 15m. (broken telemetry)",81,2
+1774764369,Single SNode,program,Single,Low,2026-03-29 06:18:00,1020,12,True,"ran on quarry7 starting at 2026-03-29 06:06, with 3 snodes killed on store 2 at time 2h for 30m. (broken telemetry)",82,locked
+1774764432,Single SNode,program,Single,Low,2026-03-29 06:18:00,1022,11,True,"ran on quarry8 starting at 2026-03-29 06:07, with 3 snodes killed on store 3 at time 14h for 45m. (broken telemetry)",83,2
+1774844948,Single SNode,program,Single,Low,2026-03-30 04:40:00,1022,11,False,"ran on quarry starting at 2026-03-30 04:29, with 1 snode killed on store 1 at time 6h for 1h.",68,5
+1774844958,Single SNode,program,Single,Low,2026-03-30 04:40:00,1022,11,False,"ran on quarry2 starting at 2026-03-30 04:29, with 1 snode killed on store 2 at time 9h for 1h30m.",69,1
+1774844963,Single SNode,program,Single,Low,2026-03-30 04:40:00,1022,11,False,"ran on quarry3 starting at 2026-03-30 04:29, with 2 snodes killed on store 1 at time 5h for 45m.",70,4
+1774844969,Single SNode,program,Single,Low,2026-03-30 04:40:00,1020,11,False,"ran on quarry4 starting at 2026-03-30 04:29, with 2 snodes killed on store 3 at time 8h for 1h.",71,3
+1774844979,Simultaneous SNode,program,Simultaneous,Medium,2026-03-30 04:40:00,1024,11,False,"ran on quarry5 starting at 2026-03-30 04:29, with simultaneous snode failures: 1 snode killed on store 1 and 1 snode killed on store 2, at time 13h for 1h.",72,locked
+1774844985,Simultaneous SNode,program,Simultaneous,Medium,2026-03-30 04:40:00,1021,11,False,"ran on quarry6 starting at 2026-03-30 04:29, with simultaneous snode failures: 1 snode killed on store 1 and 2 snodes killed on store 2, at time 7h for 45m.",73,5
+1774844991,Asynchronous SNode,program,Asynchronous,High,2026-03-30 04:40:00,1023,11,False,"ran on quarry7 starting at 2026-03-30 04:29, with cascading snode failures: 2 snodes killed on store 1 at time 3h30m for 1h, and 1 snode killed on store 2 at time 4h for 1h.",75,2
+1774844998,Asynchronous SNode,program,Asynchronous,High,2026-03-30 04:40:00,1017,11,False,"ran on quarry8 starting at 2026-03-30 04:29, with independent snode failures: 1 snode killed on store 1 at time 5h for 1h, and 2 snodes killed on store 3 at time 11h for 1h30m.",74,locked
+1774936535,Asynchronous SNode,program,Asynchronous,High,2026-03-31 06:06:00,1030,11,False,"ran on quarry starting at 2026-03-31 05:55, with cascading snode failures: 1 snode killed on store 1 at time 3h for 1h30m, 2 snodes killed on store 2 at time 3h45m for 1h, and 1 snode killed on store 3 at time 4h15m for 35m.",76,5
+1774936551,Asynchronous SNode,program,Asynchronous,High,2026-03-31 06:06:00,1029,11,False,"ran on quarry2 starting at 2026-03-31 05:55, with independent snode failures: 3 snodes killed on store 2 at time 4h for 45m, and 2 snodes killed on store 3 at time 13h for 1h10m.",77,1
+1774936559,Asynchronous SNode,program,Asynchronous,High,2026-03-31 06:08:00,1025,13,False,"ran on quarry3 starting at 2026-03-31 05:55, with rolling snode failures: 1 snode killed on store 1 at time 9h for 1h30m, 1 snode killed on store 2 at time 11h for 1h20m, and 2 snodes killed on store 3 at time 14h for 1h.",78,4
+1774936567,Asynchronous SNode,program,Asynchronous,High,2026-03-31 06:07:00,1028,11,False,"ran on quarry4 starting at 2026-03-31 05:56, with rolling snode failures: 2 snodes killed on store 1 at time 2h for 1h30m, 3 snodes killed on store 2 at time 3h30m for 1h, 1 snode killed on store 3 at time 5h for 2h, and 1 snode killed on store 1 at time 12h for 1h.",79,3
+1774936575,Simultaneous SNode,program,Simultaneous,Medium,2026-03-31 06:07:00,1024,11,False,"ran on quarry5 starting at 2026-03-31 05:56, with simultaneous snode failures: 1 snode killed on store 1 at time 10h for 20m, 1 snode killed on store 2 at time 10h for 25m, and 1 snode killed on store 3 at time 10h for 30m.",80,1
+1774936581,Simultaneous SNode,program,Simultaneous,Medium,2026-03-31 06:07:00,1026,11,False,"ran on quarry6 starting at 2026-03-31 05:56, with simultaneous snode failures: 2 snodes killed on store 1 and 2 snodes killed on store 3, at time 15h for 15m.",81,2
+1774936591,Single SNode,program,Single,Low,2026-03-31 06:07:00,1028,11,False,"ran on quarry7 starting at 2026-03-31 05:56, with 3 snodes killed on store 2 at time 2h for 30m.",82,locked
+1774936599,Single SNode,program,Single,Low,2026-03-31 06:07:00,1024,11,False,"ran on quarry8 starting at 2026-03-31 05:56, with 3 snodes killed on store 3 at time 14h for 45m.",83,2
+1775021320,Asynchronous SNode,program,Asynchronous,High,2026-04-01 05:39:00,1025,11,False,"ran on quarry starting at 2026-04-01 05:28, with cascading snode failures: 1 snode killed on store 3 at time 12h for 1h, and 2 snodes killed on store 1 at time 12h45m for 45m.",84,locked
+1775021329,Asynchronous SNode,program,Asynchronous,High,2026-04-01 05:39:00,1026,11,False,"ran on quarry2 starting at 2026-04-01 05:28, with rolling snode failures: 1 snode killed on store 2 at time 5h for 20m, 1 snode killed on store 3 at time 6h for 15m, and 1 snode killed on store 1 at time 7h for 25m.",85,1
+1775021334,Simultaneous SNode,program,Simultaneous,Medium,2026-04-01 05:39:00,1029,11,False,"ran on quarry3 starting at 2026-04-01 05:28, with simultaneous snode failures: 1 snode killed on store 2 and 1 snode killed on store 3, at time 3h30m for 20m.",86,1
+1775021343,Simultaneous SNode,program,Simultaneous,Medium,2026-04-01 05:40:00,1025,11,False,"ran on quarry4 starting at 2026-04-01 05:29, with simultaneous snode failures: 1 snode killed on store 1 and 1 snode killed on store 3, at time 11h30m for 15m.",87,4
+1775021351,Simultaneous SNode,program,Simultaneous,Medium,2026-04-01 05:41:00,1022,12,False,"ran on quarry5 starting at 2026-04-01 05:29, with simultaneous snode failures: 2 snodes killed on store 1, 1 snode killed on store 2, and 2 snodes killed on store 3, at time 6h for 20m.",88,3
+1775021360,Simultaneous SNode,program,Simultaneous,Medium,2026-04-01 05:40:00,1027,11,False,"ran on quarry6 starting at 2026-04-01 05:29, with simultaneous snode failures: 2 snodes killed on store 2 at time 16h30m for 25m and 1 snode killed on store 3 at time 16h30m for 30m.",89,locked
+1775021366,Single SNode,program,Single,Low,2026-04-01 05:40:00,1027,11,False,"ran on quarry7 starting at 2026-04-01 05:29, with 1 snode killed on store 3 at time 16h for 20m.",90,3
+1775021375,Single SNode,program,Single,Low,2026-04-01 05:40:00,1025,11,False,"ran on quarry8 starting at 2026-04-01 05:29, with 1 snode killed on store 1 at time 3h for 15m.",91,locked
+1775087951,Single Server,server,Single,Low,2026-04-02 00:13:00,1022,14,False,"ran on quarry starting at 2026-04-01 23:59, with an instant node failure on store 2 at time 5h for 22m.",92,1
+1775087960,Single Server,server,Single,Low,2026-04-02 00:13:00,1024,14,False,"ran on quarry2 starting at 2026-04-01 23:59, with an instant node failure on store 3 at time 11h for 18m.",93,2
+1775087966,Single Server,server,Single,Low,2026-04-02 00:13:00,1026,14,False,"ran on quarry3 starting at 2026-04-01 23:59, with an instant node failure on store 3 at time 16h for 3m.",94,5
+1775087972,Single Server,server,Single,Low,2026-04-02 00:13:00,1021,14,False,"ran on quarry4 starting at 2026-04-01 23:59, with an instant node failure on store 1 at time 1h30m for 12m.",95,locked
+1775087979,Asynchronous Server,server,Asynchronous,Medium,2026-04-02 00:13:00,1021,14,False,"ran on quarry5 starting at 2026-04-01 23:59, with 2 node failures on the same node: store 1 at time 5h for 10m and store 1 at time 14h30m for 15m.",96,3
+1775087985,Asynchronous Server,server,Asynchronous,Medium,2026-04-02 00:13:00,1023,14,False,"ran on quarry6 starting at 2026-04-01 23:59, with 2 node failures: store 3 at time 2h30m for 15m and store 1 at time 12h for 10m.",97,1
+1775087991,Asynchronous Server,server,Asynchronous,Medium,2026-04-02 00:13:00,1024,14,False,"ran on quarry7 starting at 2026-04-01 23:59, with 2 node failures: store 1 at time 8h for 7m and store 3 at time 15h for 18m.",98,1
+1775087997,Asynchronous Server,server,Asynchronous,Medium,2026-04-02 00:13:00,1023,14,False,"ran on quarry8 starting at 2026-04-01 23:59, with 3 node failures: store 2 at time 1h for 5m, store 3 at time 6h30m for 20m, and store 1 at time 13h for 12m.",99,3
+1775167457,Asynchronous Disk,disk,Asynchronous,High,2026-04-02 22:15:00,1033,11,False,"ran on quarry starting at 2026-04-02 22:04, with 2 cascading disk failures: g2disk01 on store 3 at time 10h for 1h15m and g1disk02 on store 1 at time 10h12m for 45m.",100,5
+1775167464,Asynchronous SNode,program,Asynchronous,High,2026-04-02 22:15:00,1031,11,False,"ran on quarry2 starting at 2026-04-02 22:04, with independent snode failures: 2 snodes killed on store 1 at time 2h30m for 40m, and 1 snode killed on store 2 at time 15h for 1h.",101,3
+1775167468,Asynchronous Server,server,Asynchronous,Medium,2026-04-02 22:15:00,1033,11,False,"ran on quarry3 starting at 2026-04-02 22:04, with 2 node failures: store 3 at time 9h30m for 6m and store 2 at time 16h for 14m.",102,4
+1775167472,Asynchronous SNode,program,Asynchronous,High,2026-04-02 22:16:00,1032,12,False,"ran on quarry4 starting at 2026-04-02 22:04, with rolling snode failures: 1 snode killed on store 3 at time 8h for 1h, and 2 snodes killed on store 1 at time 8h30m for 45m.",103,5
+1775167475,Simultaneous SNode,program,Simultaneous,Medium,2026-04-02 22:15:00,1031,11,False,"ran on quarry5 starting at 2026-04-02 22:04, with simultaneous snode failures: 3 snodes killed on store 2 at time 14h for 25m and 1 snode killed on store 3 at time 14h for 30m.",104,4
+1775167478,Simultaneous SNode,program,Simultaneous,Medium,2026-04-02 22:15:00,1028,11,False,"ran on quarry6 starting at 2026-04-02 22:04, with simultaneous snode failures: 1 snode killed on store 1 and 2 snodes killed on store 3, at time 4h for 40m.",105,3
+1775167481,Single SNode,program,Single,Low,2026-04-02 22:15:00,1029,11,False,"ran on quarry7 starting at 2026-04-02 22:04, with 3 snodes killed on store 1 at time 7h30m for 35m.",106,5
+1775167484,Single SNode,program,Single,Low,2026-04-02 22:15:00,1031,11,False,"ran on quarry8 starting at 2026-04-02 22:04, with 2 snodes killed on store 2 at time 12h for 50m.",107,4
+1775270759,Server Degradation,server,Degradation,High,2026-04-04 02:56:00,1019,11,False,"ran on quarry starting at 2026-04-04 02:45, with a gradual node failure on store 1 at time 4h for 2h, where delay and loss jump to 0.1ms and 0.1% at 3% of the anomaly duration, 0.3ms and 0.3% at 40%, and 0.5ms and 0.5% at 75%.",108,5
+1775270761,Server Degradation,server,Degradation,High,2026-04-04 02:58:00,1022,12,False,"ran on quarry2 starting at 2026-04-04 02:46, with a gradual node failure on store 3 at time 9h for 4h, where delay and loss jump to 0.3ms and 0.2% at 3% of the anomaly duration, 0.7ms and 0.5% at 30%, 0.2ms and 0.1% at 55%, and 0.5ms and 0.4% at 80%.",109,5
+1775270764,Server Degradation,server,Degradation,High,2026-04-04 02:58:00,1021,12,False,"ran on quarry3 starting at 2026-04-04 02:46, with a linear node failure on store 2 at time 5h for 3h, with a max delay of 0.8ms and max loss of 0%.",110,locked
+1775270767,Simultaneous Disk,disk,Simultaneous,Medium,2026-04-04 02:57:00,1021,11,False,"ran on quarry4 starting at 2026-04-04 02:46, with 2 simultaneous disk failures on store 1 g1disk01 for 1h and store 1 g1disk02 for 1h10m at time 13h30m. Staggered fix.",111,3
+1775270771,Simultaneous Disk,disk,Simultaneous,Medium,2026-04-04 02:57:00,1021,11,False,"ran on quarry5 starting at 2026-04-04 02:46, with 3 simultaneous disk failures on store 1 g1disk02 for 1h50m, store 1 g2disk02 for 2h and store 2 g1disk01 for 1h50m at time 3h30m. Staggered fix.",112,5
+1775270774,Simultaneous Disk,disk,Simultaneous,Medium,2026-04-04 02:57:00,1023,11,False,"ran on quarry6 starting at 2026-04-04 02:46, with 3 simultaneous disk failures on store 2 g2disk01 for 45m, store 3 g1disk02 for 55m and store 3 g2disk01 for 50m at time 15h30m. Staggered fix.",113,4
+1775270776,Simultaneous Disk,disk,Simultaneous,Medium,2026-04-04 02:57:00,1023,11,False,"ran on quarry7 starting at 2026-04-04 02:46, with 4 simultaneous disk failures on store 1 g2disk01 for 35m, store 1 g2disk02 for 45m, store 2 g1disk02 for 35m and store 3 g2disk01 for 40m at time 7h. Staggered fix.",114,3
+1775270779,Simultaneous Disk,disk,Simultaneous,Medium,2026-04-04 02:57:00,1024,11,False,"ran on quarry8 starting at 2026-04-04 02:46, with 4 simultaneous disk failures on store 1 g1disk02 for 2h50m, store 2 g2disk02 for 3h, store 2 g1disk02 for 2h50m and store 3 g1disk01 for 3h10m at time 11h30m. Staggered fix.",115,3
+1780480777,Nominal,normal,None,None,2026-06-03 10:10:00,1063,0,False,Nominal Workload,116,1
+1780480782,Nominal,normal,None,None,2026-06-03 10:10:00,1064,0,False,Nominal Workload,116,1
+1780480787,Nominal,normal,None,None,2026-06-03 10:10:00,1066,0,False,Nominal Workload,116,1
+1780650581,Nominal,normal,None,None,2026-06-05 09:20:00,1060,0,False,Nominal Workload,117,3
+1780650584,Nominal,normal,None,None,2026-06-05 09:20:00,1067,0,False,Nominal Workload,117,3
+1780650586,Nominal,normal,None,None,2026-06-05 09:20:00,1061,0,False,Nominal Workload,117,3
+1780908507,Nominal,normal,None,None,2026-06-08 09:00:00,1061,0,False,Nominal Workload,118,3
+1780908509,Nominal,normal,None,None,2026-06-08 08:59:00,1062,0,False,Nominal Workload,118,3
+1780908511,Nominal,normal,None,None,2026-06-08 08:59:00,1066,0,False,Nominal Workload,118,3
+1781007723,Nominal,normal,None,None,2026-06-09 12:34:00,1064,0,False,Nominal Workload,119,3
+1781007725,Nominal,normal,None,None,2026-06-09 12:33:00,1058,0,False,Nominal Workload,119,3
+1781007727,Nominal,normal,None,None,2026-06-09 12:33:00,1063,0,False,Nominal Workload,119,3
+1781079773,Nominal,normal,None,None,2026-06-10 08:33:00,1058,0,False,Nominal Workload,120,1
+1781079775,Nominal,normal,None,None,2026-06-10 08:33:00,1066,0,False,Nominal Workload,120,1
+1781079777,Nominal,normal,None,None,2026-06-10 08:33:00,1067,0,False,Nominal Workload,120,1
+1781185330,Nominal,normal,None,None,2026-06-11 13:54:00,1057,0,False,Nominal Workload,121,2
+1781185333,Nominal,normal,None,None,2026-06-11 13:55:00,1058,0,False,Nominal Workload,121,2
+1781185335,Nominal,normal,None,None,2026-06-11 13:53:00,1065,0,False,Nominal Workload,121,2
+1781256852,Nominal,normal,None,None,2026-06-12 09:45:00,1061,0,False,Nominal Workload,122,locked
+1781256854,Nominal,normal,None,None,2026-06-12 09:45:00,1060,0,False,Nominal Workload,122,locked
+1781256856,Nominal,normal,None,None,2026-06-12 09:46:00,1061,0,False,Nominal Workload,122,locked
+1781514760,Nominal,normal,None,None,2026-06-15 09:23:00,1061,0,False,Nominal Workload,123,4
+1781514764,Nominal,normal,None,None,2026-06-15 09:23:00,1063,0,False,Nominal Workload,123,4
+1781514767,Nominal,normal,None,None,2026-06-15 09:23:00,1068,0,False,Nominal Workload,123,4
+1781621786,Nominal,normal,None,None,2026-06-16 15:07:00,1066,0,False,Nominal Workload,124,locked
+1781621789,Nominal,normal,None,None,2026-06-16 15:07:00,1064,0,False,Nominal Workload,124,locked
+1781621793,Nominal,normal,None,None,2026-06-16 15:07:00,1066,0,False,Nominal Workload,124,locked
+1781697075,Nominal,normal,None,None,2026-06-17 12:02:00,1065,0,False,Nominal Workload,125,4
+1781697078,Nominal,normal,None,None,2026-06-17 12:02:00,1063,0,False,Nominal Workload,125,4
+1781697081,Nominal,normal,None,None,2026-06-17 12:03:00,1066,0,False,Nominal Workload,125,4
+1781790629,Nominal,normal,None,None,2026-06-18 14:01:00,1058,0,False,Nominal Workload,126,2
+1781790631,Nominal,normal,None,None,2026-06-18 14:01:00,1060,0,False,Nominal Workload,126,2
+1781790633,Nominal,normal,None,None,2026-06-18 14:01:00,1057,0,False,Nominal Workload,126,2
+1781871082,Nominal,normal,None,None,2026-06-19 12:22:00,1060,0,False,Nominal Workload,127,1
+1781871084,Nominal,normal,None,None,2026-06-19 12:22:00,1054,0,False,Nominal Workload,127,1
+1781871086,Nominal,normal,None,None,2026-06-19 12:22:00,1056,0,False,Nominal Workload,127,1
+1782129149,Nominal,normal,None,None,2026-06-22 12:04:00,972,0,False,Nominal Workload,128,4
+1782129152,Nominal,normal,None,None,2026-06-22 12:03:00,974,0,False,Nominal Workload,128,4
+1782129154,Nominal,normal,None,None,2026-06-22 12:03:00,971,0,False,Nominal Workload,128,4
+1782209424,Nominal,normal,None,None,2026-06-23 10:21:00,1024,0,False,Nominal Workload,129,locked
+1782209429,Nominal,normal,None,None,2026-06-23 10:21:00,1021,0,False,Nominal Workload,129,locked
+1782209437,Nominal,normal,None,None,2026-06-23 10:21:00,1024,0,False,Nominal Workload,129,locked
+1782290038,Nominal,normal,None,None,2026-06-24 08:44:00,1037,0,False,Nominal Workload,130,5
+1782290044,Nominal,normal,None,None,2026-06-24 08:46:00,1037,0,False,Nominal Workload,130,5
+1782290047,Nominal,normal,None,None,2026-06-24 08:45:00,1038,0,False,Nominal Workload,130,5
+1782391919,Nominal,normal,None,None,2026-06-25 13:02:00,1047,0,False,Nominal Workload,131,3
+1782391921,Nominal,normal,None,None,2026-06-25 13:04:00,1043,0,False,Nominal Workload,131,3
+1782391924,Nominal,normal,None,None,2026-06-25 13:04:00,1047,0,False,Nominal Workload,131,3
+1782463369,Nominal,normal,None,None,2026-06-26 08:57:00,1048,0,False,Nominal Workload,132,2
+1782463371,Nominal,normal,None,None,2026-06-26 08:57:00,1045,0,False,Nominal Workload,132,2
+1782463373,Nominal,normal,None,None,2026-06-26 08:57:00,1046,0,False,Nominal Workload,132,2
+1782725684,Nominal,normal,None,None,2026-06-29 09:45:00,1021,0,False,Nominal Workload,133,2
+1782725686,Nominal,normal,None,None,2026-06-29 09:45:00,1021,0,False,Nominal Workload,133,2
+1782725688,Nominal,normal,None,None,2026-06-29 09:45:00,1021,0,False,Nominal Workload,133,2
+1782814250,Nominal,normal,None,None,2026-06-30 10:21:00,1059,0,False,Nominal Workload,134,4
+1782822554,Nominal,normal,None,None,2026-06-30 12:40:00,1062,0,False,Nominal Workload,134,4
+1782900715,Nominal,normal,None,None,2026-07-01 10:22:00,1040,0,False,Nominal Workload,135,5
+1782900741,Nominal,normal,None,None,2026-07-01 10:23:00,1040,0,False,Nominal Workload,135,5
+1782900776,Nominal,normal,None,None,2026-07-01 10:23:00,1041,0,False,Nominal Workload,135,5
+1782993286,Nominal,normal,None,None,2026-07-02 12:05:00,1019,0,False,Nominal Workload,136,5
+1782993287,Nominal,normal,None,None,2026-07-02 12:05:00,1019,0,False,Nominal Workload,136,5
+1782993289,Nominal,normal,None,None,2026-07-02 12:05:00,1022,0,False,Nominal Workload,136,5
+1783068960,Nominal,normal,None,None,2026-07-03 09:08:00,1025,0,False,Nominal Workload,137,1
+1783068962,Nominal,normal,None,None,2026-07-03 09:08:00,1024,0,False,Nominal Workload,137,1
+1783068964,Nominal,normal,None,None,2026-07-03 09:08:00,1028,0,False,Nominal Workload,137,1
+1783326897,Nominal,normal,None,None,2026-07-06 08:45:00,1050,0,False,Nominal Workload,138,locked
+1783326899,Nominal,normal,None,None,2026-07-06 08:45:00,1051,0,False,Nominal Workload,138,locked
+1783326902,Nominal,normal,None,None,2026-07-06 08:47:00,1052,0,False,Nominal Workload,138,locked
+1783513609,Nominal,normal,None,None,2026-07-08 12:42:00,1041,0,False,Nominal Workload,139,locked
+1783513611,Nominal,normal,None,None,2026-07-08 12:43:00,1044,0,False,Nominal Workload,139,locked
+1783513612,Nominal,normal,None,None,2026-07-08 12:43:00,1040,0,False,Nominal Workload,139,locked

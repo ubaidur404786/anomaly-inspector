@@ -45,6 +45,10 @@ export function Picture({ id }: { id: string }) {
       {id === "server" && <>
         <path className="p-line" d="M10 74h100" />
         {[12, 32, 52].map((y, i) => <g key={y}><rect className={i === 1 ? "p-ink" : "p-soft"} x="28" y={y} width="64" height="17" rx="2.500" /><path className={i === 1 ? "p-pale" : "p-line"} d={`M52 ${y + 6}h32M52 ${y + 11}h22`} /><circle className={i === 1 ? "p-red blink" : "p-green"} cx="38" cy={y + 8.500} r="3.200" /></g>)}</>}
+      {id === "storage" && <>
+        {[6, 44, 82].map((x, i) => <g key={x}><rect className={i === 1 ? "p-ink" : "p-soft"} x={x} y="24" width="32" height="50" rx="3" />
+          {[31, 41, 51, 61].map((y, k) => <g key={y}><rect className="p-white" x={x + 5} y={y} width="22" height="7" rx="1.500" /><circle className={i === 1 && k === 2 ? "p-red blink" : "p-green"} cx={x + 23} cy={y + 3.500} r="2" /></g>)}</g>)}
+        <path className="p-line" d="M22 24V12h76v12M60 24V12" /></>}
       {id === "heart" && <>
         <path className="p-red beat" style={{ transformOrigin: "60px 44px" }} d="M60 74C26 52 24 34 32 24c8-9 22-7 28 5 6-12 20-14 28-5 8 10 6 28-28 50z" />
         <path className="p-trace" d="M8 46h30l5-7 5 7h5l5-22 7 38 5-16h42" /></>}

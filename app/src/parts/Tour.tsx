@@ -1,10 +1,11 @@
 /** The guide: a light on one part of the page, a hand that shows where to click, and a few words. */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { CaseWords } from "../lib/words";
 import { Hand } from "./Icons";
 
 interface Stop { /** the part that gets the light */ at: string; /** where the hand points */ click: string; title: string; text: string }
 const ALL: Stop[] = [
-  { at: "case", click: "case", title: "Change the problem", text: "Click here to switch between taxis, a machine, a server and heartbeats." },
+  { at: "case", click: "case", title: "Change the problem", text: "Click here to switch between taxis, machines, servers and heartbeats." },
   { at: "numbers", click: "numbers", title: "The answer in four numbers", text: "How much was checked, how many alerts you got, how many real problems were caught, and how many alerts were wrong." },
   { at: "nets", click: "nets-toggle", title: "Watch how a problem is caught", text: "Data falls like rain. Red balls are real problems. When there are five nets, click a box to take one away and see what falls through." },
   { at: "votes", click: "votes", title: "Make it strict or sensitive", text: "Click a number to choose how many checks must agree. A low number finds more, but also gives more false alarms." },
@@ -13,11 +14,18 @@ const ALL: Stop[] = [
   { at: "why", click: "why", title: "Read the reason", text: "Every alert is explained in plain words, with a picture of what was expected. Choose another check to hear its reason." },
   { at: "business", click: "business", title: "Use it for your own work", text: "Click here to check your own file, find a problem like yours, and estimate what it is worth." },
 ];
+const STORAGE: Stop[] = [
+  ALL[0],
+  { at: "samples", click: "samples", title: "Choose a recording", text: "Each one is about 18 hours from a real storage system. Most of them hide a failure, but not all. Pick any of them." },
+  { at: "readings", click: "signals", title: "Look at the real readings", text: "One row for each server. The three servers do the same work, so their lines should look alike. Switch the signal and look for a row that is different." },
+  { at: "check", click: "check", title: "Let the inspector check", text: "The yellow button “Check for anomalies” starts it. A trained network reads all 171 sensors in your browser. This takes a few seconds." },
+  { at: "answer", click: "answer", title: "Read the answer", text: "It always comes in the same order: when it happened, which part broke, and what it means. At the end you see the real answer, also when the inspector was wrong." },
+];
 /** The first visible part with this name. */
 const find = (name: string) => [...document.querySelectorAll<HTMLElement>(`[data-tour~="${name}"]`)].find((e) => e.getClientRects().length);
 
-export function Tour({ skip, onEnd }: { /** a part this page does not have */ skip?: string; onEnd: () => void }) {
-  const [STOPS] = useState(() => ALL.filter((s) => s.at !== skip));
+export function Tour({ kind, onEnd }: { kind: CaseWords["kind"]; onEnd: () => void }) {
+  const [STOPS] = useState(() => kind === "storage" ? STORAGE : ALL.filter((s) => kind !== "patient" || s.at !== "votes"));
   const [step, setStep] = useState(0);
   const [place, setPlace] = useState<{ box: DOMRect; hand: DOMRect } | null>(null);
   const card = useRef<HTMLDivElement>(null), next = useRef<HTMLButtonElement>(null);

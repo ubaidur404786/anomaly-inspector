@@ -1,0 +1,4 @@
+who,disk disconnected,program stopped,server cut off,slow network
+Only rules,1.0,0.5,1.0,0.4
+"Tickets: network says when, rules say where",1.0,0.476,1.0,0.067
+Exact labels: network says both,1.0,0.738,1.0,0.6

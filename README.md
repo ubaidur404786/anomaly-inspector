@@ -13,17 +13,21 @@
 | **Point anomaly:** a few values are wrong | Taxi demand, a factory machine, a cloud server | Sales, website visits, pumps, payment systems |
 | **Subsequence anomaly:** each value is possible, but the pattern is wrong | Heartbeats | Engine cycles, repeated production steps |
 | **Only "something was wrong" is known** | A new patient | Bad production batches, customer complaints |
+| **Many sensors, one cause:** one broken part changes many signals | A storage system with 171 sensors | Production lines, wind farms, groups of equal machines |
 
 ## What you can do in the app
 
-- **Dashboard:** choose one of five real cases, go through the alerts and read why each one was raised. A short guide explains every part.
+- **Dashboard:** choose one of six real cases, go through the alerts and read why each one was raised. A short guide explains every part.
 - **Five nets:** real problems fall as red balls through one net for each check. Take a net away and see what is missed.
+- **Storage system:** pick one of eight recordings, look at the real readings and press "Check for anomalies". You see when it happened, which part broke, what it means, and if the answer was right.
 - **For your business:** find a problem like yours, check your own CSV file and estimate the value. The file never leaves your browser.
 - **Challenge:** find the anomaly before the inspector does.
 - **Try to fool it:** draw on a real signal. The trained models answer in your browser.
 - **Can I trust it?** Repair the blamed part and see if the alarm stops. See the mistakes too.
 
 ![Choose a problem](docs/app/welcome.jpg)
+
+![The answer for a storage system with four broken disks](docs/app/storage.jpg)
 
 ![Checking a file](docs/app/own-file.jpg)
 
@@ -67,6 +71,15 @@ Average F1 of three training runs. F1 is 1 when every anomaly is found without a
 
 **SEA-Net, 21 people it has never seen:** F1 0.65 to 0.84 over three runs. In 85 to 87% of all abnormal windows, its highest moment was on an abnormal beat. By luck this would be 33%.
 
+**Storage system** (SHAD, 44 recordings used once, at the end)
+
+| Question | Our network | Best method we tested from the SHAD paper |
+|---|---|---|
+| When? VUS-PR, 1 is best | **0.96** | 0.71 |
+| Where? A broken part comes first | **97%** | 67% |
+
+The race is not equal: our network learned from known failures, the other method did not. A full report overlooks about 1 in 8 failures. Details are in [senior/README.md](senior/README.md).
+
 ### What we learned
 
 - **Simple methods are hard to beat.** For the hard heartbeats, the time since the last beat matters more than a neural network.
@@ -103,6 +116,7 @@ New to the topic? Start with [notebooks/00_start_here.ipynb](notebooks/00_start_
 
 ```text
 app/          website (React, TypeScript, ONNX Runtime Web)
+senior/       the storage system: data, network, tests, lessons
 src/          data, models, training, explanations, trust checks
 notebooks/    step-by-step lessons
 results/      test results

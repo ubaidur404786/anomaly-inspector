@@ -14,6 +14,8 @@ The script uses fixed versions and checks each file's SHA-256 checksum.
 | `kpi/` | AIOps 2018 KPI, 29 series, 5.9 million points, 2.26% anomalies | [NetManAIOps](https://github.com/NetManAIOps/KPI-Anomaly-Detection) | MIT repository; it does not say if this covers the data |
 | `mitbih/` | MIT-BIH Arrhythmia Database, 48 half-hour ECG records, 360 Hz | [PhysioNet](https://physionet.org/content/mitdb/1.0.0/) | ODC-BY 1.0 |
 
+The storage system in the app uses eight recordings of [SHAD](https://github.com/scality/shad) by Inria and Scality, licence AGPL-3.0. They are in `app/public/data/storage/`, with the licence. [senior/README.md](../senior/README.md) explains how to get all 215 recordings.
+
 ## Things to know
 
 - **NAB:** 12 timestamps appear twice, because the clock jumps back once.

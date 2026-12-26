@@ -10,7 +10,7 @@ export const CHECK_WORDS: Record<Check, { name: string; asks: string; point: str
 };
 
 export interface CaseWords {
-  id: string; pack: string; kind: "point" | "heart" | "patient"; short: string; question: string; story: string;
+  id: string; pack: string; kind: "point" | "heart" | "patient" | "storage"; short: string; question: string; story: string;
   value: string; also: string; source: string; windows?: string[]; group?: { pack: string; label: string }[]; first?: number;
 }
 
@@ -52,5 +52,11 @@ export const CASES: CaseWords[] = [
     value: "Heart signal (mV)", also: "Bad production batches, customer complaints, night shifts with a problem",
     source: HEART_SOURCE,
     group: [{ pack: "patient_good", label: "A person it works for" }, { pack: "patient_bad", label: "A person it fails on" }],
+  },
+  {
+    id: "storage", pack: "storage/index", kind: "storage", short: "Storage system", question: "Which part of the system broke?",
+    story: "Three equal servers with twelve disks keep the files of many customers. 171 sensors report every minute. When one part breaks, many signals change at once, so it is hard to see which part is the cause.",
+    value: "Readings", also: "Production lines, wind farms, power grids, groups of equal machines",
+    source: "SHAD, a real storage system by Inria and Scality (AGPL-3.0). The failures were caused on purpose, so the real answer is known.",
   },
 ];

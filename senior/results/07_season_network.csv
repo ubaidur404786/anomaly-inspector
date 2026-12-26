@@ -1,0 +1,5 @@
+,spring scores higher (0.5 = no difference),false alarms in spring (of 87),false alarms in summer (of 56)
+Level A: only normal recordings,0.479,0.333,1.0
+Level B: tickets,0.455,1.333,0.333
+"Level B+: practice, then tickets",0.432,0.667,1.0
+Level C: exact labels,0.61,1.0,1.0

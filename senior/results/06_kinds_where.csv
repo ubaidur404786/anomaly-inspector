@@ -1,0 +1,6 @@
+,disk disconnected,server cut off,program stopped,slow network
+Our rules (notebook 03),0.97,1.0,0.981,0.667
+Level A: only normal recordings,0.97,1.0,0.788,0.429
+Level B: tickets,0.303,0.126,0.288,0.238
+"Level B+: practice, then tickets",0.939,1.0,0.744,0.413
+Level C: exact labels,0.96,1.0,0.968,0.746

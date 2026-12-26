@@ -1,0 +1,5 @@
+failure,events,enough readings,change of downloads (middle),clear fall,failed requests
+server cut off,29,28.0,-0.811,0.929,0.143
+slow network,21,19.0,-0.354,0.789,0.053
+disk disconnected,33,32.0,-0.083,0.219,0.438
+program stopped,52,52.0,-0.039,0.058,0.038

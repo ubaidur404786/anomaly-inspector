@@ -1,0 +1,6 @@
+failure,events,right part first,with original labels,with gaps filled
+disk disconnected,33,32,32,0
+server cut off,29,29,20,2
+program stopped,52,51,50,51
+slow network,21,14,14,13
+all,135,126,116,66

@@ -37,7 +37,7 @@ describe("a visitor's file", () => {
 });
 
 describe("the nets", () => {
-  it.each(CASES.map((c) => [c.id, c] as const))("%s: every real problem is one red ball", (_, words) => {
+  it.each(CASES.filter((c) => c.kind !== "storage").map((c) => [c.id, c] as const))("%s: every real problem is one red ball", (_, words) => {
     const pack = load(words.pack), rain = rainOf(words, pack, allChecks), sum = (l: number[]) => l.reduce((a, b) => a + b, 0);
     expect(sum(rain.real) + sum(rain.wrong) + rain.missed).toBe(rain.drops.length);
     if (words.kind === "point") {

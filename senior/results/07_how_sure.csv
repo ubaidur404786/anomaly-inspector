@@ -1,0 +1,6 @@
+,network right,network right,network right,rules right,rules right,rules right,events of 135,events of 135,events of 135
+signs,both signs,one sign,no sign,both signs,one sign,no sign,both signs,one sign,no sign
+level,,,,,,,,,
+Level A: only normal recordings,0.995,0.798,0.481,0.995,0.929,0.808,72.0,28.0,35.0
+"Level B+: practice, then tickets",0.989,0.825,0.458,0.989,0.887,0.881,63.0,32.0,39.0
+Level C: exact labels,0.974,0.797,0.881,0.974,0.763,0.881,101.0,20.0,14.0

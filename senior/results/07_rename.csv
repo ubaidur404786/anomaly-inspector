@@ -1,0 +1,6 @@
+level,answer moved with the name,events tested,biggest change of a score
+Our rules,0.9852,135,0.0
+Level A: only normal recordings,1.0,405,0.0
+Level B: tickets,1.0,405,0.0
+"Level B+: practice, then tickets",1.0,405,0.0
+Level C: exact labels,1.0,405,0.0

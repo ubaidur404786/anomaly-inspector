@@ -1,0 +1,12 @@
+,,"VUS-PR, corrected","VUS-PR, original","right part, corrected","right part, original"
+Guessing,,0.14,0.139,0.097,0.097
+BARO,,,,0.193,0.222
+KMeansAD,,0.568,0.61,0.225,0.291
+Autoencoder,,0.546,0.509,0.185,0.282
+CNN,,0.532,0.501,0.2,0.286
+OmniAnomaly,,0.539,0.504,0.198,0.294
+KMeansAD,shown,0.636,0.656,0.669,0.672
+Autoencoder,shown,0.758,0.635,0.746,0.731
+CNN,shown,0.673,0.565,0.743,0.706
+OmniAnomaly,shown,0.715,0.602,0.756,0.701
+Our rules,,0.756,0.736,0.933,0.859

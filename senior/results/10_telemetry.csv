@@ -1,0 +1,7 @@
+,,failure recordings,when,where
+Our rules,telemetry fine,116.0,0.768,0.932
+Our rules,broken telemetry,16.0,0.699,1.0
+"Level B+: practice, then tickets",telemetry fine,116.0,0.903,0.767
+"Level B+: practice, then tickets",broken telemetry,16.0,0.963,0.957
+Level C: exact labels,telemetry fine,116.0,0.928,0.936
+Level C: exact labels,broken telemetry,16.0,0.947,1.0

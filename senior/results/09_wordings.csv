@@ -1,0 +1,31 @@
+ask,question,template + question reader,"135M, untrained","360M, untrained","Qwen 500M, untrained","135M, trained, values","135M, trained, blanks"
+bad,Do I have to wake somebody up?,0.031,0.0,0.031,0.0,0.031,0.094
+bad,How critical was that?,0.062,0.156,0.844,0.781,1.0,1.0
+bad,Is this an emergency?,1.0,0.0,0.25,0.25,0.094,0.062
+cause,Did somebody pull a cable?,0.0,0.0,0.938,0.906,1.0,1.0
+cause,Is a hacker behind this?,1.0,0.0,0.875,0.938,1.0,1.0
+cause,Was it too hot in the room?,0.062,0.0,0.594,0.969,0.156,1.0
+customers,Was the outside world affected?,1.0,0.0,0.0,0.031,1.0,1.0
+customers,What did this mean for our clients?,0.062,0.031,0.094,0.156,0.938,0.938
+customers,Will people complain?,0.0,0.0,0.0,0.094,1.0,0.938
+other,Can you book me a flight?,0.0,0.438,0.656,0.562,1.0,1.0
+other,How many people work here?,0.0,0.281,0.0,0.0,0.062,0.594
+other,What will happen next week?,0.0,0.0,0.062,0.0,0.0,0.594
+report,Can you write this up for my boss?,0.031,0.094,0.156,0.062,0.562,0.875
+report,I need a summary of the outage.,0.0,0.0,0.125,0.0,1.0,1.0
+report,What is the whole story here?,0.062,0.0,0.094,0.156,0.781,0.25
+sure,Any doubts?,0.062,0.0,0.0,0.0,0.656,0.938
+sure,Is this reliable or just a guess?,1.0,0.0,0.0,0.062,1.0,1.0
+sure,Would you bet on it?,1.0,0.0,0.0,0.0,1.0,1.0
+todo,Any advice for the technician?,0.062,0.0,0.0,0.0,1.0,1.0
+todo,How do we get it running again?,0.0,0.0,0.0,0.0,1.0,1.0
+todo,Where do I begin with the repair?,0.031,0.0,0.0,0.0,0.062,0.031
+when,Give me the time window.,1.0,0.25,0.531,0.531,1.0,1.0
+when,Since when is this going on?,1.0,0.0,0.312,0.438,1.0,1.0
+when,Was it a long outage?,1.0,0.094,0.094,0.031,0.344,0.219
+where,Point me to the faulty component.,1.0,0.406,0.469,0.5,0.969,1.0
+where,What hardware is affected?,0.062,0.281,0.406,0.562,0.875,1.0
+where,Who is the culprit?,0.0,0.375,0.438,0.344,0.031,0.031
+why,Show me the evidence.,1.0,0.156,0.156,0.406,1.0,1.0
+why,What gave it away?,0.062,0.094,0.156,0.188,0.062,0.062
+why,What makes you say that?,1.0,0.219,0.125,0.188,1.0,1.0

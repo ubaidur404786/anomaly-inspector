@@ -1,0 +1,4 @@
+,F1 type,F1 pattern,F1 severity,failures with a report (of 26),normal with a report (of 18),"type right, if there is a report","pattern right, if there is a report","severity right, if there is a report"
+Only rules,0.881,0.577,0.626,22.0,0.0,0.955,0.591,0.591
+"Tickets: network says when, rules say where",0.805,0.652,0.742,18.0,0.0,1.0,0.87,0.87
+Exact labels: network says both,0.907,0.825,0.846,22.667,0.0,0.971,0.882,0.882

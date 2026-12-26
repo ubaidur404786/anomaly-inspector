@@ -1,0 +1,5 @@
+failure,events with alarm,blamed part repaired: alarm stops,healthy part replaced: alarm stays,true part repaired: alarm stops
+disk disconnected,12.0,1.0,1.0,1.0
+program stopped,30.333,0.549,0.989,0.549
+server cut off,29.0,0.494,0.989,0.494
+slow network,13.667,0.537,0.927,0.512

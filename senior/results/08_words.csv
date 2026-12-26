@@ -1,0 +1,6 @@
+,part is right,part is right,part is right,how often (per run),how often (per run),how often (per run)
+sure,sure,probably,please check,sure,probably,please check
+who,,,,,,
+Only rules,0.961,0.554,,102.0,112.0,
+"Tickets: network says when, rules say where",0.945,0.909,,134.0,18.333,
+Exact labels: network says both,0.955,0.8,0.64,162.667,8.333,8.333

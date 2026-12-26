@@ -2,7 +2,7 @@
 
 export const CHECKS = ["L1", "L2", "L3", "L4", "L5"] as const;
 export type Check = (typeof CHECKS)[number];
-export type Numbers = Float32Array | Float64Array | Int32Array | Int16Array | Int8Array | Uint8Array;
+export type Numbers = Float32Array | Float64Array | Int32Array | Int16Array | Int8Array | Uint8Array | Uint16Array;
 type Place = { type: string; at: number; length: number };
 
 export interface Pack<Info> {
@@ -11,7 +11,7 @@ export interface Pack<Info> {
 }
 
 const TYPES = {
-  float32: Float32Array, float64: Float64Array, int32: Int32Array, int16: Int16Array, int8: Int8Array, uint8: Uint8Array,
+  float32: Float32Array, float64: Float64Array, int32: Int32Array, int16: Int16Array, int8: Int8Array, uint8: Uint8Array, uint16: Uint16Array,
 } as const;
 
 export function unpack<Info>(info: Info & { arrays: Record<string, Place> }, buffer: ArrayBuffer): Pack<Info> {

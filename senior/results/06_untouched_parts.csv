@@ -1,0 +1,7 @@
+,parts 1 and 2 (looked at),parts 1 and 2 (looked at),"parts 3, 4, 5 (untouched)","parts 3, 4, 5 (untouched)"
+,VUS-PR,right part first,VUS-PR,right part first
+Our rules (notebook 03),0.733,0.963,0.771,0.914
+Level A: only normal recordings,0.835,0.821,0.842,0.823
+Level B: tickets,0.753,0.228,0.81,0.263
+"Level B+: practice, then tickets",0.904,0.778,0.914,0.807
+Level C: exact labels,0.915,0.975,0.929,0.914

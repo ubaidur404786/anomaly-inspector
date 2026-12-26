@@ -1,0 +1,18 @@
+method,gaps,scaling,failures with an alarm (of 135),false alarms in normal (of 65),alarm before the failure (of 106),alarm outside the failure (of 106)
+KMeansAD,filled,own,51.0,4.0,9.3,18.0
+KMeansAD,filled,normal,112.7,3.7,74.7,85.0
+KMeansAD,shown,own-gaps,58.0,4.0,13.7,19.0
+KMeansAD,shown,normal-gaps,112.3,4.7,74.0,82.7
+Autoencoder,filled,own,89.7,3.7,3.0,5.3
+Autoencoder,filled,normal,111.0,4.0,11.3,60.0
+Autoencoder,shown,own-gaps,84.3,4.0,1.0,1.0
+Autoencoder,shown,normal-gaps,113.3,4.0,11.7,60.7
+CNN,filled,own,24.3,4.0,1.0,2.0
+CNN,filled,normal,108.3,3.0,8.0,60.0
+CNN,shown,own-gaps,38.7,4.0,1.0,2.0
+CNN,shown,normal-gaps,110.0,3.0,8.0,60.0
+OmniAnomaly,filled,own,73.3,3.7,2.7,6.0
+OmniAnomaly,filled,normal,109.7,3.3,9.3,60.0
+OmniAnomaly,shown,own-gaps,84.7,4.0,3.0,4.0
+OmniAnomaly,shown,normal-gaps,110.3,4.0,8.7,60.0
+Our rules,,,105.0,4.0,3.0,16.0

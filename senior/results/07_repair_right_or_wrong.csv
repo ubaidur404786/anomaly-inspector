@@ -1,0 +1,5 @@
+level,"alarm stops, answer wrong","alarm stops, answer right",wrong answers (3 runs),right answers (3 runs)
+Level A: only normal recordings,0.778,0.75,9,208
+Level B: tickets,0.141,0.381,184,63
+"Level B+: practice, then tickets",0.5,0.833,14,209
+Level C: exact labels,0.25,0.598,4,251

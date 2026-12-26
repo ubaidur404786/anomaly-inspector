@@ -41,6 +41,12 @@ export function How() {
         <p>The method is from the paper <a href="https://arxiv.org/abs/2610.17939">SEA-Net</a>. We use it here for a new task: finding abnormal heartbeats in people it has never seen.</p>
       </section>
       <section>
+        <h2>Many sensors: which part is the cause?</h2>
+        <p>The storage system has three servers that do the same work. So the best question is not “is this value high?” but “is this server different from the other two?”. A small network (TCN) reads every part in three ways: against the other servers, against its own past, and by its missing readings. It gives each of the 15 parts a score for every minute.</p>
+        <details className="maths"><summary>Show the maths</summary><div><p className="formula">difference = log(value of this server) − average of log(value of the other two)</p><p>Two servers write 100 MB and one writes 50 MB. The difference is log(50) − log(100) = −0.69. On a busy day all three write twice as much, and the difference stays the same.</p></div></details>
+        <p>It learned from 171 recordings with known failures and was tested once on 44 others. There it put a broken part first in 33 of 34 failures. The best method from the SHAD paper that we tested did this in 67%, but it learned without knowing the failures, so the race is not equal. When the whole report is counted, about 1 in 8 failures is overlooked, mostly slightly slow networks and single stopped programs. There was no false alarm in 18 normal recordings.</p>
+      </section>
+      <section>
         <h2>Results on data the inspector never learned from</h2>
         {!data ? <Waiting error={error} /> : <>
           <h3>Strange moments, in website data of a large internet company</h3>
@@ -60,6 +66,7 @@ export function How() {
         <ul>
           <li><a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a> (ODC-BY 1.0). Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng in Med and Biol, 2001. Goldberger et al. PhysioNet, 2000.</li>
           <li><a href="https://github.com/numenta/NAB">Numenta Anomaly Benchmark</a> (MIT licence): machine temperature, New York taxis and an Amazon cloud server.</li>
+          <li><a href="https://github.com/scality/shad">SHAD</a> by Inria and Scality (<a href="data/storage/LICENSE.txt">AGPL-3.0</a>): eight recordings of a storage system. Stanzione et al. <a href="https://arxiv.org/abs/2610.01168">Detect, Explain, Interpret</a>, 2026. We moved the failure times about 11 minutes earlier, because the original labels start too late.</li>
           <li>AIOps KPI competition data: only our results are shown here, not the data itself.</li>
         </ul>
       </section>

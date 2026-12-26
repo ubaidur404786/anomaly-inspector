@@ -1,0 +1,6 @@
+level,events with alarm,blamed part repaired: alarm stops,healthy part replaced: alarm stays,true part repaired: alarm stops
+Our rules,76.0,0.803,0.947,0.803
+Level A: only normal recordings,72.333,0.751,0.982,0.733
+Level B: tickets,82.333,0.202,0.972,0.36
+"Level B+: practice, then tickets",74.333,0.812,0.982,0.807
+Level C: exact labels,85.0,0.592,0.98,0.588

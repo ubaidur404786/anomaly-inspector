@@ -1,0 +1,9 @@
+id,what happened,true pattern,our type,our pattern,missed parts,healthy parts blamed
+1774478725,slow network,Degradation,normal,None,server 3,0
+1774479145,slow network,Degradation,normal,None,server 1,0
+1774656573,program stopped,Simultaneous,normal,None,"server 1, server 2",0
+1774844979,program stopped,Simultaneous,program,Single,server 1,1
+1774844998,program stopped,Asynchronous,program,Single,server 1,0
+1775021360,program stopped,Simultaneous,program,Single,server 3,0
+1775021375,program stopped,Single,normal,None,server 1,0
+1775270764,slow network,Degradation,normal,None,server 2,0

@@ -1,0 +1,5 @@
+,we say 5 of 100,10 of 100,20 of 100,50 of 100
+Level A: only normal recordings,0.031,0.082,0.195,0.492
+Level B: tickets,0.062,0.108,0.241,0.503
+"Level B+: practice, then tickets",0.031,0.103,0.21,0.513
+Level C: exact labels,0.031,0.092,0.195,0.508

@@ -4,6 +4,7 @@ import { Business } from "./pages/Business";
 import { Challenge } from "./pages/Challenge";
 import { Dashboard } from "./pages/Dashboard";
 import { How } from "./pages/How";
+import { Storage } from "./pages/Storage";
 import { Trust } from "./pages/Trust";
 import { Icon, type IconName } from "./parts/Icons";
 import { Tour } from "./parts/Tour";
@@ -59,12 +60,12 @@ export function App() {
         </header>
         <main ref={main} id="main" tabIndex={-1}>
           <Suspense fallback={<p className="page">Loading the page…</p>}>
-            {page === "business" ? <Business /> : page === "challenge" ? <Challenge /> : page === "try" ? <Create /> : page === "trust" ? <Trust /> : page === "how" ? <How /> : <Dashboard id={last} />}
+            {page === "business" ? <Business /> : page === "challenge" ? <Challenge /> : page === "try" ? <Create /> : page === "trust" ? <Trust /> : page === "how" ? <How /> : words.kind === "storage" ? <Storage words={words} /> : <Dashboard id={last} />}
           </Suspense>
         </main>
       </div>
       {pop && <Welcome greet={pop === "greet"} onPick={(id) => { location.hash = `#/inspect/${id}`; setLast(id); }} onGuide={guide} onClose={close} />}
-      {tour && <Tour skip={words.kind === "patient" ? "votes" : undefined} onEnd={() => { setTour(false); window.scrollTo(0, 0); }} />}
+      {tour && <Tour kind={words.kind} onEnd={() => { setTour(false); window.scrollTo(0, 0); }} />}
     </div>
   );
 }

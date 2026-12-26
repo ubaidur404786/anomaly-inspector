@@ -15,3 +15,4 @@ pytest
 onnx          # these three packages export and check the models for the app
 onnxscript
 onnxruntime
+transformers

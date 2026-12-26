@@ -65,6 +65,7 @@ const FORMULA: Record<"point" | "heart", Record<Check, string>> = {
 
 function Formula({ kind, check, pack, alert }: { kind: CaseWords["kind"]; check: Check; pack: Pack<any>; alert: Alert }) {
   if (kind === "patient") return <Maths><p className="formula">window score = average of the highest 10% of the 900 moment scores</p><p>Here: {pack.get("windowScore")[alert.row].toFixed(2)}. The alarm limit is {pack.info.limit.toFixed(2)}. It was set on 6 other people.</p></Maths>;
+  if (kind === "storage") return null; // has its own page
   const score = pack.get(`score_${check}`), info = pack.info as PointInfo;
   let top = score[alert.row];
   if (kind === "point") for (let i = Math.round((alert.start - info.start) / 60000 / info.minutes); i <= (alert.end - info.start) / 60000 / info.minutes; i++) if (score[i] > top || Number.isNaN(top)) top = score[i];

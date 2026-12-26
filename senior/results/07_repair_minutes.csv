@@ -1,0 +1,5 @@
+level,minutes of alarm before,after the repair,left
+Level A: only normal recordings,10975,749.0,0.068
+Level B: tickets,3923,1446.0,0.369
+"Level B+: practice, then tickets",9811,398.0,0.041
+Level C: exact labels,12820,764.0,0.06

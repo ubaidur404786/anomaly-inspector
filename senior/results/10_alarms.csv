@@ -1,0 +1,6 @@
+,failures with an alarm (of 34),false alarms in normal (of 18),alarm before the failure (of 26),alarm outside the failure (of 26)
+Our rules,26.0,0.0,0.0,2.0
+Level A: only normal recordings,22.0,0.0,0.0,2.7
+Level B: tickets,28.7,2.0,0.0,4.3
+"Level B+: practice, then tickets",25.3,0.0,0.0,0.0
+Level C: exact labels,30.0,0.0,0.0,0.3

@@ -1,0 +1,11 @@
+ask,template + question reader,"135M, trained, values","135M, trained, blanks"
+report,0.031,0.781,0.708
+when,1.0,0.781,0.74
+where,0.354,0.625,0.677
+why,0.688,0.688,0.688
+sure,0.688,0.885,0.979
+customers,0.354,0.979,0.958
+bad,0.365,0.375,0.385
+todo,0.031,0.688,0.677
+cause,0.354,0.719,1.0
+other,0.0,0.354,0.729

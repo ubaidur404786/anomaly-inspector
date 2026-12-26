@@ -1,0 +1,7 @@
+,,better by,from,to
+Our rules,when,0.063,-0.025,0.149
+Our rules,where,0.304,0.147,0.485
+"Level B+: practice, then tickets",when,0.199,0.134,0.27
+"Level B+: practice, then tickets",where,0.118,0.018,0.227
+Level C: exact labels,when,0.248,0.164,0.337
+Level C: exact labels,where,0.304,0.147,0.485

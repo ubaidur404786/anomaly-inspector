@@ -1,0 +1,256 @@
+method,input,seed,failure,events,vus_pr,right part,right server,ndcg5,ndcg10,caught,false_alarms,before,outside
+guessing,-,-,disk disconnected,33,0.2116,0.1495,0.5657,0.0538,0.0611,,,,
+guessing,-,-,program stopped,52,0.0921,0.0936,0.4679,0.3859,0.3859,,,,
+guessing,-,-,server cut off,29,0.071,0.0667,0.3333,0.2749,0.2749,,,,
+guessing,-,-,slow network,21,0.1788,0.0667,0.3333,0.2749,0.2749,,,,
+guessing,-,-,all,135,0.1395,0.0973,0.442,0.2636,0.2653,2.0,4.0,0.0,3.0
+baro,-,-,disk disconnected,33,,0.1818,0.6364,0.0768,0.0783,,,,
+baro,-,-,program stopped,52,,0.2885,0.4615,0.4187,0.417,,,,
+baro,-,-,server cut off,29,,0.0345,0.069,0.0504,0.0524,,,,
+baro,-,-,slow network,21,,0.1905,0.2857,0.3001,0.291,,,,
+baro,-,-,all,135,,0.1926,0.3926,0.2376,0.2363,,,,
+ours,-,-,disk disconnected,33,0.9468,0.9697,1.0,0.9498,0.9022,,,,
+ours,-,-,program stopped,52,0.7381,0.9808,0.9808,0.9808,0.9808,,,,
+ours,-,-,server cut off,29,0.6586,1.0,1.0,1.0,1.0,,,,
+ours,-,-,slow network,21,0.5986,0.6667,0.6667,0.6667,0.6667,,,,
+ours,-,-,all,135,0.756,0.9333,0.9407,0.9285,0.9168,105.0,4.0,3.0,16.0
+autoencoder,normal,1,disk disconnected,33,0.77,0.0,0.8182,0.004,0.0186,,,,
+autoencoder,normal,1,program stopped,52,0.4577,0.3077,0.3269,0.3083,0.3413,,,,
+autoencoder,normal,1,server cut off,29,0.3419,0.0345,0.0345,0.0668,0.0994,,,,
+autoencoder,normal,1,slow network,21,0.5596,0.4762,0.5714,0.3456,0.2883,,,,
+autoencoder,normal,1,all,135,0.5466,0.2,0.4222,0.1878,0.2022,111.0,4.0,11.0,60.0
+autoencoder,normal,2,disk disconnected,33,0.7693,0.0,0.8182,0.004,0.0188,,,,
+autoencoder,normal,2,program stopped,52,0.4539,0.2692,0.3077,0.3077,0.3293,,,,
+autoencoder,normal,2,server cut off,29,0.3412,0.0345,0.0345,0.0743,0.0947,,,,
+autoencoder,normal,2,slow network,21,0.5511,0.381,0.4286,0.3608,0.3009,,,,
+autoencoder,normal,2,all,135,0.5433,0.1704,0.3926,0.1916,0.1986,111.0,4.0,12.0,60.0
+autoencoder,normal,3,disk disconnected,33,0.7776,0.0,0.8182,0.004,0.014,,,,
+autoencoder,normal,3,program stopped,52,0.458,0.3077,0.3269,0.3144,0.329,,,,
+autoencoder,normal,3,server cut off,29,0.3417,0.0345,0.0345,0.0767,0.1127,,,,
+autoencoder,normal,3,slow network,21,0.5578,0.381,0.4286,0.3612,0.3212,,,,
+autoencoder,normal,3,all,135,0.5485,0.1852,0.4,0.1947,0.2043,111.0,4.0,11.0,60.0
+autoencoder,normal-gaps,1,disk disconnected,33,0.7758,0.8788,0.9394,0.0861,0.2582,,,,
+autoencoder,normal-gaps,1,program stopped,52,0.5024,0.4038,0.4038,0.4512,0.5599,,,,
+autoencoder,normal-gaps,1,server cut off,29,0.4091,0.3448,0.3793,0.2987,0.4367,,,,
+autoencoder,normal-gaps,1,slow network,21,0.5461,0.5238,0.5714,0.3085,0.2835,,,,
+autoencoder,normal-gaps,1,all,135,0.5726,0.5259,0.5556,0.307,0.4167,114.0,4.0,11.0,62.0
+autoencoder,normal-gaps,2,disk disconnected,33,0.7764,0.9091,0.9697,0.0861,0.2547,,,,
+autoencoder,normal-gaps,2,program stopped,52,0.5018,0.4038,0.4038,0.4497,0.5597,,,,
+autoencoder,normal-gaps,2,server cut off,29,0.409,0.3448,0.3448,0.284,0.4047,,,,
+autoencoder,normal-gaps,2,slow network,21,0.5471,0.5238,0.619,0.3075,0.2878,,,,
+autoencoder,normal-gaps,2,all,135,0.5727,0.5333,0.563,0.3031,0.4095,113.0,4.0,12.0,60.0
+autoencoder,normal-gaps,3,disk disconnected,33,0.7781,0.8788,0.9697,0.0822,0.2518,,,,
+autoencoder,normal-gaps,3,program stopped,52,0.5015,0.4038,0.4038,0.453,0.5603,,,,
+autoencoder,normal-gaps,3,server cut off,29,0.4095,0.3448,0.3793,0.2987,0.4567,,,,
+autoencoder,normal-gaps,3,slow network,21,0.5532,0.5238,0.5714,0.3163,0.29,,,,
+autoencoder,normal-gaps,3,all,135,0.5744,0.5259,0.563,0.3079,0.4206,113.0,4.0,12.0,60.0
+autoencoder,own,1,disk disconnected,33,0.5356,0.5152,0.7576,0.0244,0.0451,,,,
+autoencoder,own,1,program stopped,52,0.4779,0.1923,0.3077,0.3074,0.3477,,,,
+autoencoder,own,1,server cut off,29,0.7642,0.0,0.0345,0.0096,0.0484,,,,
+autoencoder,own,1,slow network,21,0.39,0.0476,0.1905,0.1638,0.1957,,,,
+autoencoder,own,1,all,135,0.5254,0.2074,0.3407,0.1519,0.1858,89.0,4.0,3.0,6.0
+autoencoder,own,2,disk disconnected,33,0.534,0.5152,0.7576,0.0147,0.0501,,,,
+autoencoder,own,2,program stopped,52,0.4801,0.2115,0.3077,0.3069,0.348,,,,
+autoencoder,own,2,server cut off,29,0.7629,0.0,0.0345,0.0096,0.037,,,,
+autoencoder,own,2,slow network,21,0.4022,0.1429,0.2857,0.1964,0.2111,,,,
+autoencoder,own,2,all,135,0.528,0.2296,0.3556,0.1544,0.1871,91.0,4.0,3.0,6.0
+autoencoder,own,3,disk disconnected,33,0.5351,0.5152,0.7576,0.0294,0.0433,,,,
+autoencoder,own,3,program stopped,52,0.4764,0.1731,0.2692,0.3005,0.3459,,,,
+autoencoder,own,3,server cut off,29,0.7595,0.0,0.0,0.0096,0.0349,,,,
+autoencoder,own,3,slow network,21,0.3991,0.0952,0.2381,0.2138,0.2359,,,,
+autoencoder,own,3,all,135,0.5258,0.2074,0.3259,0.1582,0.188,89.0,3.0,3.0,4.0
+autoencoder,own-gaps,1,disk disconnected,33,0.8887,0.9697,0.9697,0.9617,0.961,,,,
+autoencoder,own-gaps,1,program stopped,52,0.7487,0.7308,0.7692,0.783,0.7925,,,,
+autoencoder,own-gaps,1,server cut off,29,0.9235,0.7586,0.8966,0.5573,0.6073,,,,
+autoencoder,own-gaps,1,slow network,21,0.4408,0.3333,0.4762,0.3755,0.3968,,,,
+autoencoder,own-gaps,1,all,135,0.757,0.7333,0.8,0.7148,0.7323,84.0,4.0,1.0,1.0
+autoencoder,own-gaps,2,disk disconnected,33,0.8892,0.9697,0.9697,0.9617,0.9577,,,,
+autoencoder,own-gaps,2,program stopped,52,0.7478,0.75,0.7692,0.7797,0.7905,,,,
+autoencoder,own-gaps,2,server cut off,29,0.9224,0.7586,0.8621,0.5267,0.5622,,,,
+autoencoder,own-gaps,2,slow network,21,0.4385,0.381,0.5238,0.3732,0.402,,,,
+autoencoder,own-gaps,2,all,135,0.7562,0.7481,0.8,0.7066,0.7219,83.0,4.0,1.0,1.0
+autoencoder,own-gaps,3,disk disconnected,33,0.8917,0.9697,0.9697,0.9617,0.961,,,,
+autoencoder,own-gaps,3,program stopped,52,0.7532,0.7308,0.7692,0.7833,0.7955,,,,
+autoencoder,own-gaps,3,server cut off,29,0.9315,0.7931,0.931,0.5985,0.6587,,,,
+autoencoder,own-gaps,3,slow network,21,0.44,0.4286,0.5238,0.3981,0.4233,,,,
+autoencoder,own-gaps,3,all,135,0.7606,0.7556,0.8148,0.7273,0.7487,86.0,4.0,1.0,1.0
+cnn,normal,1,disk disconnected,33,0.7643,0.0303,0.8182,0.008,0.0152,,,,
+cnn,normal,1,program stopped,52,0.4262,0.2885,0.3077,0.3034,0.3337,,,,
+cnn,normal,1,server cut off,29,0.3337,0.069,0.069,0.0509,0.0674,,,,
+cnn,normal,1,slow network,21,0.5597,0.381,0.4286,0.2967,0.2739,,,,
+cnn,normal,1,all,135,0.5326,0.1926,0.4,0.1759,0.1893,109.0,3.0,8.0,60.0
+cnn,normal,2,disk disconnected,33,0.7649,0.0303,0.8182,0.008,0.0175,,,,
+cnn,normal,2,program stopped,52,0.4257,0.2885,0.3077,0.3081,0.3345,,,,
+cnn,normal,2,server cut off,29,0.337,0.1034,0.1034,0.0573,0.0711,,,,
+cnn,normal,2,slow network,21,0.5529,0.4286,0.4762,0.3221,0.2977,,,,
+cnn,normal,2,all,135,0.5318,0.2074,0.4148,0.183,0.1947,108.0,3.0,8.0,60.0
+cnn,normal,3,disk disconnected,33,0.7662,0.0303,0.8182,0.004,0.0149,,,,
+cnn,normal,3,program stopped,52,0.4268,0.2692,0.3077,0.3109,0.337,,,,
+cnn,normal,3,server cut off,29,0.3376,0.1034,0.1034,0.0464,0.0571,,,,
+cnn,normal,3,slow network,21,0.5527,0.4286,0.4762,0.3138,0.2798,,,,
+cnn,normal,3,all,135,0.5327,0.2,0.4148,0.1795,0.1893,108.0,3.0,8.0,60.0
+cnn,normal-gaps,1,disk disconnected,33,0.7695,0.9091,0.9697,0.0861,0.255,,,,
+cnn,normal-gaps,1,program stopped,52,0.4549,0.3846,0.3846,0.444,0.5488,,,,
+cnn,normal-gaps,1,server cut off,29,0.4017,0.3103,0.4138,0.3393,0.5512,,,,
+cnn,normal-gaps,1,slow network,21,0.5593,0.5238,0.5714,0.2453,0.211,,,,
+cnn,normal-gaps,1,all,135,0.5556,0.5185,0.563,0.3031,0.425,110.0,3.0,8.0,60.0
+cnn,normal-gaps,2,disk disconnected,33,0.7671,0.9091,0.9697,0.0861,0.255,,,,
+cnn,normal-gaps,2,program stopped,52,0.4554,0.3846,0.3846,0.4473,0.5563,,,,
+cnn,normal-gaps,2,server cut off,29,0.4042,0.3793,0.4138,0.3348,0.5535,,,,
+cnn,normal-gaps,2,slow network,21,0.5558,0.5238,0.5714,0.2439,0.2004,,,,
+cnn,normal-gaps,2,all,135,0.5548,0.5333,0.563,0.3032,0.4267,110.0,3.0,8.0,60.0
+cnn,normal-gaps,3,disk disconnected,33,0.7782,0.9091,0.9697,0.0822,0.2499,,,,
+cnn,normal-gaps,3,program stopped,52,0.4552,0.3846,0.3846,0.4462,0.5522,,,,
+cnn,normal-gaps,3,server cut off,29,0.4013,0.3103,0.4138,0.3393,0.5539,,,,
+cnn,normal-gaps,3,slow network,21,0.5587,0.5714,0.619,0.2642,0.2102,,,,
+cnn,normal-gaps,3,all,135,0.558,0.5259,0.5704,0.306,0.4255,110.0,3.0,8.0,60.0
+cnn,own,1,disk disconnected,33,0.4469,0.4545,0.7576,0.0862,0.0812,,,,
+cnn,own,1,program stopped,52,0.3194,0.1154,0.3077,0.3205,0.3463,,,,
+cnn,own,1,server cut off,29,0.564,0.0345,0.0345,0.0117,0.0143,,,,
+cnn,own,1,slow network,21,0.3873,0.0476,0.2381,0.1417,0.2191,,,,
+cnn,own,1,all,135,0.4105,0.1704,0.3481,0.1691,0.1904,24.0,4.0,1.0,2.0
+cnn,own,2,disk disconnected,33,0.4446,0.3939,0.697,0.0709,0.0715,,,,
+cnn,own,2,program stopped,52,0.321,0.1346,0.3269,0.3251,0.3523,,,,
+cnn,own,2,server cut off,29,0.5651,0.0345,0.0345,0.0117,0.012,,,,
+cnn,own,2,slow network,21,0.3755,0.0476,0.2381,0.1798,0.2408,,,,
+cnn,own,2,all,135,0.4082,0.163,0.3407,0.173,0.1932,25.0,4.0,1.0,2.0
+cnn,own,3,disk disconnected,33,0.4482,0.4545,0.7273,0.0865,0.0729,,,,
+cnn,own,3,program stopped,52,0.3176,0.1154,0.3077,0.3173,0.3487,,,,
+cnn,own,3,server cut off,29,0.5658,0.0345,0.069,0.0117,0.0143,,,,
+cnn,own,3,slow network,21,0.3836,0.0952,0.2857,0.208,0.2428,,,,
+cnn,own,3,all,135,0.4098,0.1778,0.3556,0.1782,0.193,24.0,4.0,1.0,2.0
+cnn,own-gaps,1,disk disconnected,33,0.7707,0.9697,0.9697,0.9617,0.9472,,,,
+cnn,own-gaps,1,program stopped,52,0.6303,0.6731,0.75,0.7772,0.7814,,,,
+cnn,own-gaps,1,server cut off,29,0.8638,0.8621,1.0,0.6334,0.6884,,,,
+cnn,own-gaps,1,slow network,21,0.4416,0.381,0.5714,0.2332,0.2559,,,,
+cnn,own-gaps,1,all,135,0.6723,0.7407,0.8296,0.7068,0.7202,39.0,4.0,1.0,2.0
+cnn,own-gaps,2,disk disconnected,33,0.7706,0.9697,0.9697,0.9617,0.9538,,,,
+cnn,own-gaps,2,program stopped,52,0.6301,0.6923,0.7692,0.768,0.7782,,,,
+cnn,own-gaps,2,server cut off,29,0.8641,0.7931,1.0,0.578,0.6624,,,,
+cnn,own-gaps,2,slow network,21,0.4441,0.381,0.5714,0.27,0.2811,,,,
+cnn,own-gaps,2,all,135,0.6728,0.7333,0.837,0.6971,0.7189,39.0,4.0,1.0,2.0
+cnn,own-gaps,3,disk disconnected,33,0.7682,0.9697,0.9697,0.9617,0.9492,,,,
+cnn,own-gaps,3,program stopped,52,0.63,0.7115,0.7885,0.7744,0.7837,,,,
+cnn,own-gaps,3,server cut off,29,0.8651,0.8276,1.0,0.6108,0.6806,,,,
+cnn,own-gaps,3,slow network,21,0.4457,0.4286,0.619,0.2734,0.289,,,,
+cnn,own-gaps,3,all,135,0.6725,0.7556,0.8519,0.7071,0.725,38.0,4.0,1.0,2.0
+kmeans,normal,1,disk disconnected,33,0.6835,0.3636,0.9091,0.0171,0.0628,,,,
+kmeans,normal,1,program stopped,52,0.4557,0.2115,0.25,0.3599,0.4011,,,,
+kmeans,normal,1,server cut off,29,0.3579,0.1034,0.1379,0.1867,0.1791,,,,
+kmeans,normal,1,slow network,21,0.4629,0.2857,0.4286,0.2825,0.2612,,,,
+kmeans,normal,1,all,135,0.505,0.237,0.4148,0.2269,0.2489,113.0,4.0,75.0,85.0
+kmeans,normal,2,disk disconnected,33,0.6619,0.3636,0.9091,0.023,0.0652,,,,
+kmeans,normal,2,program stopped,52,0.4339,0.2115,0.25,0.3568,0.4008,,,,
+kmeans,normal,2,server cut off,29,0.3747,0.1034,0.1379,0.179,0.1789,,,,
+kmeans,normal,2,slow network,21,0.4513,0.3333,0.5238,0.2913,0.2628,,,,
+kmeans,normal,2,all,135,0.4918,0.2444,0.4296,0.2268,0.2496,112.0,4.0,74.0,85.0
+kmeans,normal,3,disk disconnected,33,0.6788,0.3636,0.9091,0.023,0.0649,,,,
+kmeans,normal,3,program stopped,52,0.4617,0.2308,0.2692,0.3633,0.4062,,,,
+kmeans,normal,3,server cut off,29,0.3674,0.1034,0.1379,0.1811,0.1779,,,,
+kmeans,normal,3,slow network,21,0.4689,0.2381,0.381,0.2805,0.2529,,,,
+kmeans,normal,3,all,135,0.5086,0.237,0.4148,0.2281,0.2499,113.0,3.0,75.0,85.0
+kmeans,normal-gaps,1,disk disconnected,33,0.6715,0.5152,0.9091,0.023,0.1002,,,,
+kmeans,normal-gaps,1,program stopped,52,0.4688,0.2885,0.3077,0.3898,0.4551,,,,
+kmeans,normal-gaps,1,server cut off,29,0.4709,0.4138,0.4828,0.2016,0.3107,,,,
+kmeans,normal-gaps,1,slow network,21,0.5137,0.2857,0.4286,0.2013,0.1666,,,,
+kmeans,normal-gaps,1,all,135,0.5355,0.3704,0.5111,0.2304,0.2925,113.0,4.0,74.0,83.0
+kmeans,normal-gaps,2,disk disconnected,33,0.6676,0.4848,0.9091,0.023,0.0968,,,,
+kmeans,normal-gaps,2,program stopped,52,0.4539,0.3077,0.3269,0.3947,0.4596,,,,
+kmeans,normal-gaps,2,server cut off,29,0.4766,0.3793,0.4483,0.2053,0.3222,,,,
+kmeans,normal-gaps,2,slow network,21,0.5112,0.2857,0.4286,0.1984,0.161,,,,
+kmeans,normal-gaps,2,all,135,0.5296,0.363,0.5111,0.2326,0.295,110.0,5.0,74.0,82.0
+kmeans,normal-gaps,3,disk disconnected,33,0.6721,0.5152,0.9091,0.023,0.1002,,,,
+kmeans,normal-gaps,3,program stopped,52,0.4945,0.2885,0.3077,0.3949,0.4626,,,,
+kmeans,normal-gaps,3,server cut off,29,0.5353,0.4138,0.4828,0.2138,0.3326,,,,
+kmeans,normal-gaps,3,slow network,21,0.5164,0.3333,0.4762,0.1955,0.1622,,,,
+kmeans,normal-gaps,3,all,135,0.556,0.3778,0.5185,0.2341,0.2993,114.0,5.0,74.0,83.0
+kmeans,own,1,disk disconnected,33,0.5901,0.5455,0.8182,0.0972,0.1227,,,,
+kmeans,own,1,program stopped,52,0.5691,0.1538,0.5192,0.3606,0.3898,,,,
+kmeans,own,1,server cut off,29,0.764,0.0345,0.1379,0.121,0.1402,,,,
+kmeans,own,1,slow network,21,0.3764,0.0952,0.2857,0.2167,0.2267,,,,
+kmeans,own,1,all,135,0.5699,0.2148,0.4741,0.2223,0.2455,53.0,4.0,9.0,21.0
+kmeans,own,2,disk disconnected,33,0.575,0.6061,0.8485,0.0983,0.1334,,,,
+kmeans,own,2,program stopped,52,0.555,0.1538,0.5192,0.3796,0.3962,,,,
+kmeans,own,2,server cut off,29,0.76,0.0345,0.1379,0.1329,0.1386,,,,
+kmeans,own,2,slow network,21,0.3728,0.0952,0.2857,0.225,0.2396,,,,
+kmeans,own,2,all,135,0.5594,0.2296,0.4815,0.2338,0.2522,41.0,4.0,9.0,13.0
+kmeans,own,3,disk disconnected,33,0.5943,0.5455,0.7879,0.0977,0.1298,,,,
+kmeans,own,3,program stopped,52,0.5784,0.1731,0.5385,0.3617,0.3864,,,,
+kmeans,own,3,server cut off,29,0.7699,0.0345,0.1379,0.1264,0.1371,,,,
+kmeans,own,3,slow network,21,0.3727,0.1429,0.3333,0.2125,0.2281,,,,
+kmeans,own,3,all,135,0.5747,0.2296,0.4815,0.2234,0.2455,59.0,4.0,10.0,20.0
+kmeans,own-gaps,1,disk disconnected,33,0.5997,0.9394,0.9697,0.6277,0.6252,,,,
+kmeans,own-gaps,1,program stopped,52,0.6679,0.6346,0.7692,0.575,0.5888,,,,
+kmeans,own-gaps,1,server cut off,29,0.7698,0.6207,1.0,0.4741,0.4028,,,,
+kmeans,own-gaps,1,slow network,21,0.5077,0.3333,0.5238,0.1195,0.1349,,,,
+kmeans,own-gaps,1,all,135,0.6342,0.6593,0.8296,0.4953,0.4871,62.0,4.0,14.0,19.0
+kmeans,own-gaps,2,disk disconnected,33,0.5909,0.9394,0.9697,0.6019,0.5919,,,,
+kmeans,own-gaps,2,program stopped,52,0.6509,0.6346,0.7692,0.5421,0.5534,,,,
+kmeans,own-gaps,2,server cut off,29,0.8041,0.6552,1.0,0.4506,0.397,,,,
+kmeans,own-gaps,2,slow network,21,0.5084,0.3333,0.5238,0.1132,0.1377,,,,
+kmeans,own-gaps,2,all,135,0.6317,0.6667,0.8296,0.4704,0.4645,49.0,4.0,12.0,17.0
+kmeans,own-gaps,3,disk disconnected,33,0.611,0.9394,0.9697,0.5945,0.5995,,,,
+kmeans,own-gaps,3,program stopped,52,0.6622,0.6731,0.8077,0.5631,0.5768,,,,
+kmeans,own-gaps,3,server cut off,29,0.8057,0.6552,1.0,0.461,0.406,,,,
+kmeans,own-gaps,3,slow network,21,0.5058,0.3333,0.5238,0.1121,0.1433,,,,
+kmeans,own-gaps,3,all,135,0.6411,0.6815,0.8444,0.4787,0.4782,63.0,4.0,15.0,21.0
+omni,normal,1,disk disconnected,33,0.7702,0.0303,0.8182,0.004,0.0147,,,,
+omni,normal,1,program stopped,52,0.4414,0.2885,0.3077,0.3094,0.322,,,,
+omni,normal,1,server cut off,29,0.3339,0.069,0.069,0.0449,0.0668,,,,
+omni,normal,1,slow network,21,0.5495,0.4286,0.4762,0.3544,0.3099,,,,
+omni,normal,1,all,135,0.5376,0.2,0.4074,0.1849,0.1902,111.0,3.0,10.0,60.0
+omni,normal,2,disk disconnected,33,0.7692,0.0303,0.8485,0.0,0.017,,,,
+omni,normal,2,program stopped,52,0.4432,0.2885,0.3269,0.3037,0.3213,,,,
+omni,normal,2,server cut off,29,0.3366,0.069,0.069,0.0375,0.0538,,,,
+omni,normal,2,slow network,21,0.5631,0.4286,0.5714,0.3324,0.3258,,,,
+omni,normal,2,all,135,0.5411,0.2,0.437,0.1767,0.1902,111.0,3.0,10.0,60.0
+omni,normal,3,disk disconnected,33,0.7709,0.0303,0.8182,0.0,0.0179,,,,
+omni,normal,3,program stopped,52,0.4402,0.2885,0.3077,0.3054,0.3475,,,,
+omni,normal,3,server cut off,29,0.3363,0.069,0.069,0.0539,0.0719,,,,
+omni,normal,3,slow network,21,0.549,0.381,0.4762,0.3309,0.3103,,,,
+omni,normal,3,all,135,0.5377,0.1926,0.4074,0.1807,0.202,107.0,4.0,8.0,60.0
+omni,normal-gaps,1,disk disconnected,33,0.7805,0.9091,0.9697,0.0773,0.2455,,,,
+omni,normal-gaps,1,program stopped,52,0.4908,0.4038,0.4038,0.4411,0.5601,,,,
+omni,normal-gaps,1,server cut off,29,0.4034,0.3103,0.3793,0.2672,0.4601,,,,
+omni,normal-gaps,1,slow network,21,0.5433,0.5714,0.6667,0.3454,0.3361,,,,
+omni,normal-gaps,1,all,135,0.5684,0.5333,0.5778,0.2999,0.4269,111.0,3.0,9.0,60.0
+omni,normal-gaps,2,disk disconnected,33,0.7787,0.9091,0.9697,0.0773,0.2456,,,,
+omni,normal-gaps,2,program stopped,52,0.4902,0.3846,0.3846,0.4332,0.5471,,,,
+omni,normal-gaps,2,server cut off,29,0.4038,0.3793,0.3793,0.2918,0.4906,,,,
+omni,normal-gaps,2,slow network,21,0.5494,0.5238,0.619,0.353,0.3226,,,,
+omni,normal-gaps,2,all,135,0.5689,0.5333,0.563,0.3033,0.4264,111.0,4.0,9.0,60.0
+omni,normal-gaps,3,disk disconnected,33,0.7789,0.9091,0.9697,0.0773,0.2456,,,,
+omni,normal-gaps,3,program stopped,52,0.4922,0.3846,0.3846,0.4477,0.559,,,,
+omni,normal-gaps,3,server cut off,29,0.4037,0.3448,0.3793,0.2505,0.4667,,,,
+omni,normal-gaps,3,slow network,21,0.5329,0.5714,0.6667,0.3334,0.3096,,,,
+omni,normal-gaps,3,all,135,0.5663,0.5333,0.5704,0.297,0.4238,109.0,5.0,8.0,60.0
+omni,own,1,disk disconnected,33,0.5147,0.3939,0.7576,0.0528,0.0562,,,,
+omni,own,1,program stopped,52,0.4287,0.1731,0.3462,0.3182,0.3613,,,,
+omni,own,1,server cut off,29,0.6838,0.0345,0.1034,0.0058,0.0106,,,,
+omni,own,1,slow network,21,0.4027,0.1429,0.1905,0.1944,0.2213,,,,
+omni,own,1,all,135,0.4912,0.1926,0.3704,0.167,0.1896,73.0,3.0,2.0,5.0
+omni,own,2,disk disconnected,33,0.5039,0.4848,0.7576,0.075,0.0806,,,,
+omni,own,2,program stopped,52,0.4124,0.1731,0.3269,0.3161,0.3491,,,,
+omni,own,2,server cut off,29,0.6843,0.0345,0.0345,0.0058,0.0083,,,,
+omni,own,2,slow network,21,0.402,0.1429,0.1429,0.1573,0.1946,,,,
+omni,own,2,all,135,0.4824,0.2148,0.3407,0.1658,0.1862,74.0,4.0,3.0,7.0
+omni,own,3,disk disconnected,33,0.5163,0.4848,0.7576,0.0862,0.0788,,,,
+omni,own,3,program stopped,52,0.4328,0.1923,0.3846,0.3206,0.3528,,,,
+omni,own,3,server cut off,29,0.6865,0.0345,0.1034,0.0058,0.0106,,,,
+omni,own,3,slow network,21,0.3979,0.1429,0.1429,0.1413,0.2028,,,,
+omni,own,3,all,135,0.4926,0.2222,0.3778,0.1678,0.189,73.0,4.0,3.0,6.0
+omni,own-gaps,1,disk disconnected,33,0.8499,0.9697,0.9697,0.9617,0.9538,,,,
+omni,own-gaps,1,program stopped,52,0.7092,0.7308,0.8077,0.7815,0.7917,,,,
+omni,own-gaps,1,server cut off,29,0.8561,0.8276,0.9655,0.5997,0.6615,,,,
+omni,own-gaps,1,slow network,21,0.4092,0.4286,0.5238,0.3852,0.4157,,,,
+omni,own-gaps,1,all,135,0.7145,0.763,0.837,0.7249,0.7449,84.0,4.0,3.0,4.0
+omni,own-gaps,2,disk disconnected,33,0.8505,0.9697,0.9697,0.9657,0.9559,,,,
+omni,own-gaps,2,program stopped,52,0.7126,0.6923,0.7692,0.7772,0.7916,,,,
+omni,own-gaps,2,server cut off,29,0.8517,0.7931,0.9655,0.5813,0.6621,,,,
+omni,own-gaps,2,slow network,21,0.4072,0.381,0.5714,0.4388,0.4473,,,,
+omni,own-gaps,2,all,135,0.7147,0.7333,0.8296,0.7286,0.7504,85.0,4.0,3.0,4.0
+omni,own-gaps,3,disk disconnected,33,0.8525,0.9697,0.9697,0.9617,0.9537,,,,
+omni,own-gaps,3,program stopped,52,0.7147,0.7308,0.8077,0.7795,0.7955,,,,
+omni,own-gaps,3,server cut off,29,0.8532,0.8621,0.9655,0.5965,0.6577,,,,
+omni,own-gaps,3,slow network,21,0.4076,0.4286,0.5714,0.4556,0.4502,,,,
+omni,own-gaps,3,all,135,0.7164,0.7704,0.8444,0.7344,0.7509,85.0,4.0,3.0,4.0

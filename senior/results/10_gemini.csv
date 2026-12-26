@@ -1,0 +1,5 @@
+,right type,right part,right severity
+"Gemini, from pictures",0.231,0.269,0.423
+Only rules,0.808,0.808,0.5
+"Tickets: network says when, rules say where",0.692,0.667,0.603
+Exact labels: network says both,0.846,0.833,0.769

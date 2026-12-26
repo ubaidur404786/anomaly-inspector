@@ -1,0 +1,7 @@
+,When: VUS-PR,Where: right part first,right server first,NDCG@10
+"Best known method (Autoencoder, gaps shown)",0.758,0.746,0.805,0.734
+Our rules (notebook 03),0.756,0.933,0.941,0.917
+Level A: only normal recordings,0.84,0.822,0.832,0.833
+Level B: tickets,0.788,0.249,0.548,0.429
+"Level B+: practice, then tickets",0.91,0.795,0.812,0.807
+Level C: exact labels,0.924,0.938,0.941,0.935

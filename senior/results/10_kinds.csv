@@ -1,0 +1,9 @@
+,,disk disconnected (12),server cut off (6),program stopped (11),slow network (5)
+When: VUS-PR,"Autoencoder, gaps shown (best known)",0.918,0.951,0.666,0.268
+When: VUS-PR,"Level B+: practice, then tickets",0.997,0.982,0.973,0.602
+When: VUS-PR,Level C: exact labels,0.995,0.976,0.986,0.839
+When: VUS-PR,Our rules,0.986,0.88,0.699,0.487
+Where: right part first,"Autoencoder, gaps shown (best known)",1.0,0.944,0.364,0.2
+Where: right part first,"Level B+: practice, then tickets",1.0,1.0,0.576,0.467
+Where: right part first,Level C: exact labels,1.0,1.0,0.909,1.0
+Where: right part first,Our rules,1.0,1.0,0.909,1.0

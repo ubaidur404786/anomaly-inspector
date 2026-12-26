@@ -1,0 +1,6 @@
+,When: VUS-PR,Where: right part first,right server first,NDCG@10
+Our rules (notebook 03),0.736,0.859,0.859,0.844
+Level A: only normal recordings,0.784,0.805,0.815,0.817
+Level B: tickets,0.854,0.254,0.553,0.431
+"Level B+: practice, then tickets",0.834,0.758,0.79,0.785
+Level C: exact labels,0.75,0.874,0.879,0.873
