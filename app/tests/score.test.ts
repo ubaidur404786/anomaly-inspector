@@ -2,8 +2,8 @@
 import { readFileSync } from "node:fs";
 import * as ort from "onnxruntime-node";
 import { expect, test } from "vitest";
-import { CHECKS, unpack, type CreateInfo, type PointInfo } from "../src/lib/data";
-import { median, scoreBeats, scorePoints, scoreWindow, topMoments, type Run } from "../src/lib/score";
+import { CHECKS, unpack, type CreateInfo, type PointInfo } from "../src/data/packs";
+import { median, scoreBeats, scorePoints, scoreWindow, topMoments, type Run } from "../src/engine/score";
 
 const folder = new URL("../public/data/", import.meta.url);
 const read = <T>(name: string) => {

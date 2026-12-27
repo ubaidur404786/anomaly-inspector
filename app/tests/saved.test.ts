@@ -1,10 +1,10 @@
 /** The website must give the same answers as the Python code of the full system. The fixture comes from there. */
 import { existsSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { Machine, Prices, Side, Warning } from "../src/cases/data/source";
-import { check, readDate, type Rules } from "../src/cases/data/own";
-import { forecastFrom, saved, savings, touching, type SavedForecasts } from "../src/cases/data/saved";
-import { OWN_NAME, parse } from "../src/cases/lib/time";
+import type { Machine, Prices, Side, Warning } from "../src/data/source";
+import { check, readDate, type Rules } from "../src/data/ownFile";
+import { forecastFrom, saved, savings, touching, type SavedForecasts } from "../src/data/saved";
+import { OWN_NAME, parse } from "../src/lib/time";
 
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const fixture = json("tests/fixtures/cases.json"), rules = json("public/data/cases/own.json") as Rules, index = json("public/data/cases/index.json");

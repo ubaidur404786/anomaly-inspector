@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Architecture } from "../src/cases/data/source";
-import { SEANET, TCN, TWINS, allFigures, figuresOf, type Layers, type Shot } from "../src/cases/lib/figures";
+import type { Architecture } from "../src/data/source";
+import { SEANET, TCN, TWINS, allFigures, figuresOf, type Layers, type Shot } from "../src/features/architecture/figures";
 
 const layers = JSON.parse(readFileSync("public/data/cases/layers.json", "utf8")) as Layers;
 const { numbers } = JSON.parse(readFileSync("public/data/cases/architecture.json", "utf8")) as Architecture;

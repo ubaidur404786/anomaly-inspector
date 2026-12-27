@@ -53,14 +53,15 @@ def _prepare(windows):
     return (windows - middle[:, None]).clamp(-20, 20), middle
 
 
-def train(model_class, value, learn, seed=0, epochs=15, batch=1024):
+def train(model_class, value, learn, seed=0, epochs=15, batch=1024, look=None):
     """Train on windows where every minute is in `learn`. Returns the model and its loss history.
 
     The last 10% of these windows is not trained on. It tells us which epoch was best.
+    `look` is called with the network before the first epoch and after each one.
     """
     torch.manual_seed(seed)
     model = model_class().to(DEVICE)
-    spread = float(center_and_spread(value[learn])[1])
+    model.spread = spread = float(center_and_spread(value[learn])[1])
     windows, target = _windows(value, spread)
     good = np.lib.stride_tricks.sliding_window_view(np.asarray(learn), PAST + 1).all(axis=1)
     good = torch.tensor(np.flatnonzero(good), device=DEVICE)
@@ -71,6 +72,8 @@ def train(model_class, value, learn, seed=0, epochs=15, batch=1024):
     optimizer = torch.optim.Adam(model.parameters(), lr=2e-3)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs)
     history, best, best_loss = [], None, float("inf")
+    if look:
+        look(0, model)
     for epoch in range(epochs):
         model.train()
         total = 0.0
@@ -90,8 +93,9 @@ def train(model_class, value, learn, seed=0, epochs=15, batch=1024):
         history.append({"epoch": epoch + 1, "training loss": total / len(training), "check loss": check_loss})
         if check_loss < best_loss:
             best, best_loss = copy.deepcopy(model.state_dict()), check_loss
+        if look:
+            look(epoch + 1, model)
     model.load_state_dict(best)
-    model.spread = spread
     return model, pd.DataFrame(history).set_index("epoch")
 
 
@@ -156,8 +160,8 @@ class ConvAutoencoder(nn.Module):
         return self.draw(self.squeeze(x))
 
 
-def train_autoencoder(model_class, shapes, seed=0, epochs=150, batch=32):
-    """Train on normal beats only. The last 15% of them choose the best epoch."""
+def train_autoencoder(model_class, shapes, seed=0, epochs=150, batch=32, look=None):
+    """Train on normal beats only. The last 15% of them choose the best epoch. `look` as in `train`."""
     torch.manual_seed(seed)
     model = model_class().to(DEVICE)
     model.spread = float(shapes.std())
@@ -168,6 +172,8 @@ def train_autoencoder(model_class, shapes, seed=0, epochs=150, batch=32):
     loss_function = nn.MSELoss()                # the average squared mistake
     optimizer = torch.optim.Adam(model.parameters(), lr=2e-3)
     history, best, best_loss = [], None, float("inf")
+    if look:
+        look(0, model)
     for epoch in range(epochs):
         total = 0.0
         for rows in torch.randperm(cut, device=DEVICE).split(batch):
@@ -181,6 +187,8 @@ def train_autoencoder(model_class, shapes, seed=0, epochs=150, batch=32):
         history.append({"epoch": epoch + 1, "training loss": total / cut, "check loss": check_loss})
         if check_loss < best_loss:
             best, best_loss = copy.deepcopy(model.state_dict()), check_loss
+        if look:
+            look(epoch + 1, model)
     model.load_state_dict(best)
     return model, pd.DataFrame(history).set_index("epoch")
 

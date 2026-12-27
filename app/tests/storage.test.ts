@@ -2,9 +2,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import * as ort from "onnxruntime-node";
 import { expect, test } from "vitest";
-import { unpack } from "../src/lib/data";
-import type { Run } from "../src/lib/score";
-import { PARTS, scoreParts, suspicion, times, type Sample, type StorageInfo } from "../src/lib/storage";
+import { unpack } from "../src/data/packs";
+import type { Run } from "../src/engine/score";
+import { PARTS, scoreParts, suspicion, times, type Sample, type StorageInfo } from "../src/engine/storage";
 
 const folder = new URL("../public/data/", import.meta.url);
 const json = (path: string | URL) => JSON.parse(readFileSync(path, "utf8"));

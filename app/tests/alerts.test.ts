@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { allChecks, pointAlerts } from "../src/lib/alerts";
-import { unpack, type PointInfo } from "../src/lib/data";
-import { rainOf } from "../src/lib/rain";
-import { CASES } from "../src/lib/words";
+import { allChecks, pointAlerts } from "../src/engine/alerts";
+import { unpack, type PointInfo } from "../src/data/packs";
+import { rainOf } from "../src/features/nets/rain";
+import { CASES } from "../src/catalog/checks";
 
 const load = (name: string) => {
   const b = readFileSync(`public/data/${name}.bin`);

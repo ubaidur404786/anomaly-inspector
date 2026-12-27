@@ -1,22 +1,26 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Machine, Report, Warning } from "../src/cases/data/source";
-import { DAY, HOUR, around, duration, historyLink, inside, moment, parse, readView, spansFor, ticks } from "../src/cases/lib/time";
-import { DOMAINS, FIRST, PHASES, caseLink, closed, readPlace } from "../src/cases/lib/domains";
-import { lastRaised, sceneOf, speedOf, until } from "../src/cases/lib/replay";
-import { chanceText, chartOf, doubts, missed, momentsOf } from "../src/cases/lib/forecast";
-import type { Architecture, Forecast, Tested } from "../src/cases/data/source";
-import { money, reportOf, timing } from "../src/cases/lib/words";
-import { BESIDE, FIELDS, SYSTEM, fill, filesOf, snake } from "../src/cases/lib/architecture";
-import { METHODS, MONEY, PLACE, RANGE, type Method } from "../src/cases/lib/methods";
-import { OPEN, OWN, RULES, VERDICTS, failed, marksOf, trust, truthOf } from "../src/cases/lib/proof";
-import { decode, example } from "../src/cases/lib/own";
-import { tourOf } from "../src/cases/lib/tour";
-import { FORECAST_NETS, netsOf, savedRain } from "../src/cases/lib/nets";
-import { OWN_NAME, reportLink } from "../src/cases/lib/time";
-import { longestPause } from "../src/cases/pages/Start";
-import { CASES } from "../src/lib/words";
-import { linePath } from "../src/cases/parts/Chart";
+import type { Machine, Report, Warning } from "../src/data/source";
+import { DAY, HOUR, around, duration, historyLink, inside, moment, parse, readView, spansFor, ticks } from "../src/lib/time";
+import { DOMAINS, FIRST, PHASES, caseLink, closed, readPlace } from "../src/catalog/domains";
+import { lastRaised, sceneOf, speedOf, until } from "../src/features/dashboard/replayScene";
+import { chanceText, chartOf, doubts, missed, momentsOf } from "../src/features/dashboard/forecast";
+import type { Architecture, Forecast, Tested } from "../src/data/source";
+import { money, reportOf, timing } from "../src/lib/format";
+import { BESIDE, FIELDS, SYSTEM, fill, filesOf, snake } from "../src/catalog/architecture";
+import { METHODS, MONEY, PLACE, RANGE, type Method } from "../src/catalog/methods";
+import { OPEN, OWN, RULES, VERDICTS, failed, marksOf, trust, truthOf } from "../src/catalog/verdicts";
+import { decode, example } from "../src/features/own/ownExample";
+import { tally } from "../src/features/nets/savedNets";
+import { rowsOf } from "../src/features/investigate/rows";
+import { causeOf, explain, labelOf } from "../src/features/investigate/words";
+import { checksStops, tourOf } from "../src/features/tour/stops";
+import { FORECAST_NETS, netsOf, savedRain } from "../src/features/nets/savedNets";
+import { labelsOf, MOST, ROW, spread } from "../src/features/nets/labels";
+import { OWN_NAME, reportLink } from "../src/lib/time";
+import { longestPause } from "../src/features/start/Start";
+import { CASES } from "../src/catalog/checks";
+import { linePath } from "../src/ui/Chart";
 
 const all = { from: 0, to: 90 * DAY };
 describe("time", () => {
@@ -67,19 +71,25 @@ describe("place", () => {
     expect(new Set(names).size).toBe(names.length);
   });
   it("reads the problem and the phase from the address", () => {
-    const place = readPlace(caseLink("cloud server", "current").slice(2).split("/"));
-    expect([place.domain.id, place.one.id, place.phase]).toEqual(["server", "cloud server", "current"]);
+    const place = readPlace(caseLink("cloud server", "live").slice(2).split("/"));
+    expect([place.domain.id, place.one.id, place.phase]).toEqual(["server", "cloud server", "live"]);
   });
   it("still opens the addresses from before", () => {
     for (const { id } of CASES) { const { one, phase } = readPlace(["inspect", id]); expect([one.checks?.id, phase]).toEqual([id, "checks"]); }
   });
+  it("still opens past and current, also with a stretch", () => {
+    const old = readPlace(["inspect", "cloud%20server", "past", "1000-5000"]);
+    expect([old.one.id, old.phase, readPlace(["inspect", "cloud%20server", "current"]).phase]).toEqual(["cloud server", "history", "live"]);
+    expect(historyLink("cloud server", { from: 1000, to: 5000 })).toBe("#/inspect/cloud%20server/history/1000-5000");
+    for (const odd of ["constructor", "toString"]) expect(readPlace(["inspect", "cloud%20server", odd]).phase).toBe("history");
+  });
   it("opens the first problem for an unknown address", () => {
     for (const route of [["inspect"], ["inspect", "nothing", "never"], ["inspect", "%"]])
-      expect([readPlace(route).one.id, readPlace(route).phase]).toEqual([FIRST, "past"]);
+      expect([readPlace(route).one.id, readPlace(route).phase]).toEqual([FIRST, "history"]);
   });
 });
 
-describe("current", () => {
+describe("live", () => {
   it("shows a point only when its time is over", () => {
     const all = { time: [0, 10, 20], low: [1, 1, 1], high: [1, 9, 1] };
     expect(until(all, 19, 10).time).toEqual([0]);
@@ -225,8 +235,11 @@ describe("trust", () => {
     expect(reportLink({ machine: "a b", from: 1, to: 2 })).toBe("#/report/a%20b/1-2");
   });
   it("points the tour only at pages that exist", () => {
-    for (const stop of [...tourOf(FIRST, true), ...tourOf("example iot", false)]) expect(stop.link).toMatch(/^#\/(inspect\/.+|proof|own)$/);
-    expect(tourOf("example iot", false).map((s) => s.at)).not.toContain(".marks");
+    const every = ["cloud server", "example iot", "heart easy"].flatMap((id) => [tourOf(id, { warned: true, wide: true }), tourOf(id, { warned: false, wide: false })]);
+    for (const stop of every.flat()) expect(stop.link).toMatch(/^#\/(inspect\/.+|architecture\/.+|proof|own)$/);
+    for (const stop of [...every.flat(), ...checksStops("storage"), ...checksStops("point")]) expect(stop.text.split(" ").length, stop.text).toBeLessThanOrEqual(14);
+    // A chapter is one stretch, so its button leads to its beginning.
+    for (const stops of every) { const names = stops.map((s) => s.chapter).filter((c, i, all) => c !== all[i - 1]); expect(new Set(names).size).toBe(names.length); }
   });
   it("reads old Windows files and makes a stable example", () => {
     expect(decode(new Uint8Array([0x54, 0xfc]).buffer)).toBe("T\u00fc");
@@ -269,8 +282,73 @@ describe("the nets on the dashboard", () => {
   });
   it("say why a grey view does not fit", () => {
     for (const d of DOMAINS) for (const one of d.cases) for (const p of PHASES) {
-      const machine = index.machines.find((m) => m.name === one.id)!, fits = p.id === "future" ? !!machine.forecast?.length : p.id === "checks" ? !!one.checks : true;
+      const machine = index.machines.find((m) => m.name === one.id)!, fits = p.id === "future" ? !!machine.forecast?.length : true;
       expect(closed(d, one, p.id) === null, `${one.id} ${p.id}`).toBe(fits);
     }
+  });
+});
+
+describe("the list and the answer", () => {
+  const index = JSON.parse(readFileSync("public/data/cases/index.json", "utf8")) as { machines: Machine[]; warnings: Warning[]; reports: Report[] };
+  const of = (m: Machine) => ({ warnings: index.warnings.filter((w) => w.machine === m.name), reports: index.reports.filter((r) => r.machine === m.name) });
+  it("list every warning and every missed problem of all recordings, by time", () => {
+    expect(index.machines).toHaveLength(19);
+    for (const m of index.machines) {
+      const { warnings, reports } = of(m), rows = rowsOf(m, warnings, reports), sum = tally(m, warnings, reports);
+      expect(rows.length, m.name).toBeGreaterThan(0);
+      expect(rows.length, m.name).toBe(sum.warnings + sum.known - sum.caught);
+      expect(rows.filter((r) => r.look === "wrong").length, m.name).toBe(sum.wrong);
+      expect(new Set(rows.map((r) => r.id)).size, m.name).toBe(rows.length);
+      const times = rows.map((r) => Date.parse(`${r.start}Z`) || Date.parse(r.start));
+      expect(times, m.name).toEqual([...times].sort((a, b) => a - b));
+    }
+  });
+  it("give every warning a label, a cause and at most two short sentences", () => {
+    for (const w of index.warnings) {
+      const m = index.machines.find((one) => one.name === w.machine)!, text = explain(m, w.answer), cause = causeOf(m, w.answer);
+      expect(labelOf(m, w.answer), w.machine).toBeTruthy();
+      expect(cause.main, w.machine).toBeTruthy();
+      expect(text, w.machine).not.toMatch(/undefined|NaN|null/);
+      expect(text.split(/(?<=\.)\s/).length, text).toBeLessThanOrEqual(2);
+      expect(text.length, text).toBeLessThan(140);
+    }
+  });
+  it("never name a broken part in the visitor's own file", () => {
+    const m = index.machines.find((one) => one.name === "storage disk")!, { answer } = index.warnings.find((w) => w.machine === m.name)!;
+    expect(causeOf({ ...m, own: true }, answer).title).toBe("Possible cause");
+  });
+  it("name the broken part for storage, and call everything else a guess", () => {
+    for (const w of index.warnings) {
+      const m = index.machines.find((one) => one.name === w.machine)!, { title, main } = causeOf(m, w.answer);
+      expect(title, w.machine).toBe(m.name.startsWith("storage") ? "Cause" : "Possible cause");
+      if (title === "Cause") expect(main).toMatch(/^Server \d/);
+    }
+  });
+});
+
+describe("the labels beside the nets", () => {
+  const index = JSON.parse(readFileSync("public/data/cases/index.json", "utf8")) as { machines: Machine[]; warnings: Warning[]; reports: Report[] };
+  it("never overlap, stay inside and keep their order", () => {
+    for (const wanted of [[], [480], [120, 120, 120], [10, 10, 300, 480, 480, 480], Array(MOST).fill(475)]) {
+      const at = spread(wanted, ROW, 30, 500);
+      at.forEach((y, i) => { expect(y - ROW / 2).toBeGreaterThanOrEqual(30); expect(y + ROW / 2).toBeLessThanOrEqual(500); if (i) expect(y - at[i - 1]).toBeGreaterThanOrEqual(ROW - 1e-6); });
+    }
+    expect(spread([100, 300], ROW, 0, 500)).toEqual([100, 300]);
+  });
+  it("name only anomalies, always the selected one, and count the rest", () => {
+    for (const m of index.machines) {
+      const rain = savedRain(m, index.warnings.filter((w) => w.machine === m.name), index.reports.filter((r) => r.machine === m.name), [true, true, true, true, true]);
+      for (const { tag } of rain.drops) {
+        const { labels, more } = labelsOf(rain, tag!.id);
+        expect(labels.some((l) => l.drop.tag!.id === tag!.id), `${m.name} ${tag!.id}`).toBe(true);
+        expect(labels.length + more, m.name).toBe(rain.drops.length);
+        expect(new Set(labels.map((l) => l.key)).size, m.name).toBe(labels.length);
+      }
+    }
+  });
+  it("carry the real model names", () => {
+    const of = (name: string) => netsOf(index.machines.find((m) => m.name === name)!).filter((n) => !n.why).map((n) => n.name);
+    expect(of("machine temperature")).toEqual(["Robust z-score", "Same time on earlier days", "Isolation Forest", "Dense network", "TCN"]);
+    for (const m of index.machines) expect(of(m.name).length, m.name).toBeGreaterThan(0);
   });
 });

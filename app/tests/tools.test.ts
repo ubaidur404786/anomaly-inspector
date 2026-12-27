@@ -2,9 +2,9 @@
 import { readFileSync } from "node:fs";
 import * as ort from "onnxruntime-node";
 import { expect, test } from "vitest";
-import { unpack, type CreateInfo } from "../src/lib/data";
-import { editHeart, HEART_TOOLS, type HeartTool } from "../src/lib/edit";
-import { scoreBeats, scoreWindow, type Run } from "../src/lib/score";
+import { unpack, type CreateInfo } from "../src/data/packs";
+import { editHeart, HEART_TOOLS, type HeartTool } from "../src/features/create/edit";
+import { scoreBeats, scoreWindow, type Run } from "../src/engine/score";
 
 const folder = new URL("../public/data/", import.meta.url);
 const bytes = readFileSync(new URL("create.bin", folder));
