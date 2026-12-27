@@ -4,7 +4,7 @@
 
 [Open the live app](https://ubaidur404786.github.io/anomaly-inspector/)
 
-![The dashboard: three months of a train compressor, with the warnings in yellow and the leak the operator reported below](docs/app/dashboard.jpg)
+![The dashboard for a cloud server: four numbers, the chart with its warnings, and the anomaly catcher where a cloud explains one ball](docs/app/dashboard.jpg)
 
 ## Which problems it is for
 
@@ -19,13 +19,13 @@
 
 - **Dashboard:** choose a field and one of 19 recorded cases: factory machines, servers, storage, heartbeats, city demand and short examples. One page has **Past** (search the recording), **Current** (a recording that plays like a sensor, always marked "Replay"), **Future** (a saved forecast beside a simple one) and, for most cases, **Checks** (change the checks and see the answer at once).
 - **All warnings:** 192 saved warnings with what, where, why, and the next step. Where we have the information, also a possible cause (a guess) and an estimated cost with example prices. Each has a report to print.
-- **Five nets:** real problems fall as red balls through one net for each check. Take a net away and see what is missed.
+- **Anomaly catcher:** every reading falls through one net for each check, and a strange one gets stuck. One cloud at a time says what it is and, where we know it, a possible cause. Take a net away and see what is missed, or hide the animation.
 - **Storage system:** pick one of eight recordings, look at the real readings and press "Check for anomalies". You see when it happened, which part broke, what it means, and if the answer was right.
 - **My own data:** check your own CSV file. It never leaves your browser. In our test on 14 website recordings this method found 80% of the problems, and 43% of its warnings were right.
 - **Savings:** put in your own prices and see the formula. The prices at the start are invented examples.
 - **Challenge:** find the anomaly before the inspector does.
 - **Try to fool it:** draw on a real signal. The trained models answer in your browser.
-- **How it works:** a diagram from the sensor to the answer, and one page for each field with data, method, formulas, results and where it fails.
+- **How it works:** a diagram from the sensor to the answer, drawings of ten models with the real output of their layers, and one page for each field with data, method, formulas, results and where it fails.
 - **Can I trust it?** All test results with their false alarms. Repair the blamed part and see if the alarm stops. See the mistakes too.
 
 **Choose a field.** Every problem uses real data.
@@ -38,7 +38,7 @@
 
 **Change the checks** and see at once what is caught and what is missed.
 
-![A machine breakdown is marked, and data falls through five nets](docs/app/checks.jpg)
+![Heartbeats of a difficult person: 31 of 82 strange beats are caught, and the balls show which check saw them](docs/app/checks.jpg)
 
 **Look ahead** with a saved forecast, and compare it with what really came.
 
@@ -67,6 +67,14 @@
 | 5 | TCN | 1D-CNN autoencoder |
 
 [SEA-Net](https://arxiv.org/abs/2610.17939) is the sixth method. It learns from yes/no labels for 5-second windows and still points to the moment.
+
+**Look inside each model.** The app draws ten models with a real recording and the real output of each layer. This is SEA-Net, from the heart signal to the score:
+
+![SEA-Net as a drawing: heart signal, start layer, four blocks, two questions, moment scores and the final score](docs/app/sea-net.jpg)
+
+And this is the ready forecast model (Chronos-2-small):
+
+![The forecast transformer as a drawing: readings, patches, three stages of its blocks and the forecast](docs/app/transformer.jpg)
 
 The website has no server. The warnings, forecasts and AI texts were made before on our computer and are saved files. The five checks, the storage network, "Try to fool it" and your own file are calculated in your browser. Connecting a live sensor needs the full local system (Downtime Inspector), which is a separate project.
 
@@ -145,7 +153,7 @@ npm install
 npm run dev
 ```
 
-`npm test` checks that the browser gives the same scores, charts and own-file answers as Python. The files in `app/public/data/cases/` come from Downtime Inspector (`python src/export_site.py`).
+`npm test` checks that the browser gives the same scores, charts and own-file answers as Python. The files in `app/public/data/cases/` come from Downtime Inspector (`python src/export_site.py`). The layer outputs in `layers.json` come from `python -m src.export_layers` here, and then from `python src/export_layers.py` there.
 
 New to the topic? Start with [notebooks/00_start_here.ipynb](notebooks/00_start_here.ipynb). Each method has a simple idea, a formula and a small calculation by hand.
 

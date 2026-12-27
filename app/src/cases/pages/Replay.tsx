@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { Machine } from "../data/source";
 import { source, useLoad } from "../data";
 import { Card } from "../parts/Card";
+import { Catch } from "../parts/Catch";
 import { Chart } from "../parts/Chart";
 import { duration, historyLink, moment, parse } from "../lib/time";
 import { lastRaised, sceneOf, speedOf, until } from "../lib/replay";
@@ -44,11 +45,16 @@ export function Replay({ machine, warnings, reports, onMark, onConnect }: Pick<K
   };
   // A saved answer knows the whole problem, so it may only be read when the problem is over.
   const warning = lastRaised(warnings, scene, now), told = warning && (!machine.method || now >= parse(warning.until) || ended);
+  // The nets show only what this replay has already told.
+  const caught = warnings.filter((w) => parse(w.raised) >= scene.from && parse(w.raised) <= now && (!machine.method || now >= parse(w.until) || ended));
   const again = () => { setPlayed(0); setPlaying(true); };
   const { label, unit } = machine.sensors[sensor], pace = speed * 1000;
   return (
     <>
       <div className="notice"><p><strong>This is saved data, not live.</strong> It plays as if a sensor sent it.</p><button type="button" className="button plain" onClick={onConnect}>How to connect</button></div>
+      <div className="desk">
+      <Catch machine={machine} warnings={caught} reports={reports} open={told ? warning : null} onOpen={() => document.querySelector("#root .card")?.scrollIntoView({ block: "start" })} playing />
+      <div className="signal">
       <section className="panel">
         <div className="controls">
           {inOrder.length > 1 && <label>Play the part around<select value={pick} onChange={(e) => { const id = Number(e.target.value); setPick(id); if (!machine.rule) setSensor(inOrder.find((w) => w.id === id)?.answer.where?.sensors[0] ?? sensor); again(); }}>{inOrder.map((w, i) => <option key={w.id} value={w.id}>Warning {i + 1}: {moment(parse(w.raised), axis)}</option>)}</select></label>}
@@ -64,6 +70,8 @@ export function Replay({ machine, warnings, reports, onMark, onConnect }: Pick<K
       <div role="status">{warning ? <p className={now <= parse(warning.until) ? "warn" : "hint"}><strong>Warning at {moment(parse(warning.raised), axis)}.</strong> {told ? "" : "The answer follows when this problem is over in the recording."}</p>
         : ended ? <p className="hint">{reports.length ? "The recording ends here. No warning came, although the data marks a problem: our method did not see it." : "The recording ends here. No warning came."}</p>
         : <p className="good"><strong>No warning at this moment of the recording.</strong></p>}</div>
+      </div>
+      </div>
       {warning && told && <>
         {machine.method && <p className={reportOf(warning, reports) ? "good" : "bad"}>{reportOf(warning, reports) ? "The data marks a real problem here too." : "False alarm: the data marks nothing here."}</p>}
         <Card answer={warning.answer} question={{ warning: warning.id }} machine={machine} verdict={warning.verdict} onMark={(v) => onMark(warning.id, v)} /></>}

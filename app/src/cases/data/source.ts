@@ -1,4 +1,5 @@
 /** What the pages ask for. The answer format is the one of the full system. */
+import type { Layers } from "../lib/figures";
 export interface Answer {
   label: "Anomaly" | "Normal"; sure: string; source: string; type: string | null;
   where: { start: string; end: string; sensors: string[] } | null;
@@ -64,6 +65,8 @@ export interface Source {
   moments(machine: string, sensor: string): Promise<number[]>;
   mark(id: number, verdict: Verdict): Promise<void>;
   architecture(): Promise<Architecture>;
+  /** What our models answered inside, for the drawings. */
+  layers(): Promise<Layers>;
   /** Read and check the user's own CSV. It replaces the one before. */
   checkOwn(name: string, text: string, calmShare: number): Promise<void>;
   deleteOwn(): Promise<void>;

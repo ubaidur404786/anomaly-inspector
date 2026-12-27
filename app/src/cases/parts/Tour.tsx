@@ -1,9 +1,9 @@
 /** The guide tour. It moves through the real pages and marks one place on each. The page stays usable. */
 import { useEffect, useRef, useState } from "react";
-import { TOUR } from "../lib/tour";
+import type { Stop } from "../lib/tour";
 
-export function Tour({ onClose }: { onClose: () => void }) {
-  const [at, setAt] = useState(0), title = useRef<HTMLHeadingElement>(null), stop = TOUR[at];
+export function Tour({ stops, onClose }: { stops: Stop[]; onClose: () => void }) {
+  const [at, setAt] = useState(0), title = useRef<HTMLHeadingElement>(null), stop = stops[at];
   useEffect(() => {
     if (location.hash !== stop.link) location.hash = stop.link;
     let place: Element | null = null, tries = 0;
@@ -13,7 +13,7 @@ export function Tour({ onClose }: { onClose: () => void }) {
       if (found !== place) {
         place?.classList.remove("toured");
         place = found;
-        place?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        place?.scrollIntoView({ block: found && (found as HTMLElement).offsetHeight > innerHeight * 0.6 ? "start" : "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
       place?.classList.add("toured");
       if (++tries > 60) clearInterval(timer);
@@ -28,12 +28,12 @@ export function Tour({ onClose }: { onClose: () => void }) {
   }, [onClose]);
   return (
     <section className="tour" aria-label="Guide tour">
-      <small>Step {at + 1} of {TOUR.length}</small>
+      <small>Step {at + 1} of {stops.length}</small>
       <h2 ref={title} tabIndex={-1}>{stop.title}</h2>
       <p>{stop.text}</p>
       <div className="row">
         {at > 0 && <button type="button" className="button plain" onClick={() => setAt(at - 1)}>Back</button>}
-        {at < TOUR.length - 1 ? <><button type="button" className="button go" onClick={() => setAt(at + 1)}>Next</button><button type="button" className="link" onClick={onClose}>End the tour</button></>
+        {at < stops.length - 1 ? <><button type="button" className="button go" onClick={() => setAt(at + 1)}>Next</button><button type="button" className="link" onClick={onClose}>End the tour</button></>
           : <button type="button" className="button go" onClick={onClose}>Finish</button>}
       </div>
     </section>

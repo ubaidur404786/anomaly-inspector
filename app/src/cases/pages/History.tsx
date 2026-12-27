@@ -2,9 +2,13 @@ import { useEffect, useState } from "react";
 import type { Answer, Machine, Warning } from "../data/source";
 import { source, useLoad } from "../data";
 import { Card } from "../parts/Card";
+import { Catch } from "../parts/Catch";
 import { Chart } from "../parts/Chart";
 import { Icon } from "../parts/Icons";
 import { HOUR, spansFor, DAY, around, date, duration, historyLink, inside, moment, parse, roomFor, type View } from "../lib/time";
+import { missedId, tally, whatOf } from "../lib/nets";
+import { MiniMap } from "../parts/MiniMap";
+import { Numbers } from "../../parts/Numbers";
 import { truthOf } from "../lib/proof";
 import type { Known } from "./Start";
 
@@ -18,6 +22,13 @@ export function History({ machine, asked, warnings, reports, onMark }: Pick<Know
   const at = inOrder.findIndex((w) => w.id === open), warning = at >= 0 && touches(inOrder[at], view) ? inOrder[at] : null;
   const truth = at >= 0 ? truthOf(machine, inOrder[at], reports) : null;
   const show = (next: number) => { const w = inOrder[next], room = roomFor(machine, total); setOpen(w.id); go({ from: parse(w.since) - room, to: parse(w.until) + room }); };
+  /** A number below zero is a missed problem: there is no warning to open, only a place to look at. */
+  const visit = (id: number) => {
+    if (id >= 0) return show(inOrder.findIndex((w) => w.id === id));
+    const r = reports.find((_, i) => missedId(i) === id)!, room = roomFor(machine, total);
+    setOpen(null); go({ from: parse(r.start) - room, to: parse(r.end) + room });
+  };
+  const [thinking, setThinking] = useState<number | null>(null), sum = tally(machine, warnings, reports), watched = all.to - (machine.checked_from ? parse(machine.checked_from) : all.from);
   const [sensor, setSensor] = useState(machine.rule?.sensor ?? Object.keys(machine.sensors)[0]);
   const [chosen, setChosen] = useState<View | null>(null);
   const [answer, setAnswer] = useState<{ stretch: View; found?: Answer; error?: string } | null>(null);
@@ -38,6 +49,14 @@ export function History({ machine, asked, warnings, reports, onMark }: Pick<Know
   return (
     <>
       <p className="hint">{axis === "date" ? `Recorded data from ${date(all.from)} to ${date(all.to)}.` : `Recorded data without a date: ${duration(total, axis)}.`}{machine.checked_from && ` The method learned until ${axis === "date" ? date(parse(machine.checked_from)) : moment(parse(machine.checked_from), axis)} and looks for problems after that.`}</p>
+      {!machine.own && <Numbers cells={[
+        { icon: "clock", name: "Checked", value: duration(watched, axis), note: machine.checked_from ? "after the learning part" : "the whole recording" },
+        { icon: "bell", name: "Warnings", value: String(sum.warnings), note: "places to look at" },
+        { icon: "tick", name: "Caught", value: `${sum.caught} of ${sum.known}`, note: !sum.known ? "no known problem here" : sum.caught === sum.known ? "nothing was missed" : `${sum.known - sum.caught} missed`, tone: "good" },
+        { icon: "cross", name: machine.method ? "False alarms" : "Nothing reported", value: String(sum.wrong), note: !sum.wrong ? "no warning for nothing" : `of ${sum.warnings} warnings`, tone: "bad" }]} />}
+      <div className={machine.own ? undefined : "desk"}>
+      {!machine.own && <Catch machine={machine} warnings={warnings} reports={reports} open={warning} onOpen={visit} onThink={setThinking} />}
+      <div className="signal">
       <section className="panel">
         <div className="controls">
           {Object.keys(machine.sensors).length > 1 && <label>Reading<select value={sensor} onChange={(e) => setSensor(e.target.value)}>{Object.entries(machine.sensors).map(([id, s]) => <option key={id} value={id}>{s.label}</option>)}</select></label>}
@@ -52,8 +71,9 @@ export function History({ machine, asked, warnings, reports, onMark }: Pick<Know
           <Chart readings={readings} view={view} unit={unit} percent={unit === "%"} axis={axis} truth={machine.truth} label={`${machine.sensors[sensor].label} of ${machine.title}`} height={340}
             limit={sensor === machine.rule?.sensor ? machine.rule.limit : undefined} 
             empty={sensor === machine.rule?.sensor && length < HOUR ? "This value is calculated every 10 minutes. Choose another reading for this zoom." : undefined} chosen={chosen} onChoose={setChosen}
-            warnings={warnings.map((w) => ({ from: parse(w.raised), to: parse(w.until), label: "Warning" }))} reports={reports.map((r) => ({ from: parse(r.start), to: parse(r.end), label: r.text }))} />
+            warnings={warnings.map((w) => ({ from: parse(w.raised), to: parse(w.until), label: machine.own ? "Warning" : whatOf(machine, w) }))} reports={reports.map((r) => ({ from: parse(r.start), to: parse(r.end), label: r.text }))} />
         </div>}
+        {!machine.own && <MiniMap machine={machine} sensor={sensor} warnings={warnings} reports={reports} view={view} all={all} thinking={thinking} onOpen={visit} onPlace={(t) => go(around(t, length < total * 0.98 ? length : 2 * roomFor(machine, total), all))} />}
         <div className="panel-foot">
           <p className="hint">{chosen ? <>Marked: {moment(chosen.from, axis)} to {moment(chosen.to, axis)} ({duration(chosen.to - chosen.from, axis)})</> : "Drag over the chart to mark a stretch."}</p>
           <div className="row">
@@ -70,6 +90,8 @@ export function History({ machine, asked, warnings, reports, onMark }: Pick<Know
         {at >= 0 && <button type="button" className="button plain" onClick={() => show(at)}>Show it in the chart</button>}
         {truth && <span className={truth.real ? "good" : "bad"}>{truth.text}</span>}
       </div>}
+      </div>
+      </div>
       <div aria-live="polite">
         {answer ? (answer.found ? <><p className="hint">Answer for {moment(answer.stretch.from, axis)} to {moment(answer.stretch.to, axis)}{answer.found.source === "saved" && ". It is the clearest saved warning that touches this stretch"}</p><Card answer={answer.found} question={{ machine: machine.name, ...answer.stretch }} machine={machine} /></>
           : <p className={answer.error ? "warn" : "hint"}>{answer.error ?? "Looking at the readings…"}</p>)

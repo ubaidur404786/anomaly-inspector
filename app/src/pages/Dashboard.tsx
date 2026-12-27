@@ -6,11 +6,14 @@ import { rainOf } from "../lib/rain";
 import { CASES, CHECK_WORDS, type CaseWords } from "../lib/words";
 import { Choice, useLoad, Waiting } from "../parts/Bits";
 import { Explanation } from "../parts/Explain";
-import { Icon, Picture, type IconName } from "../parts/Icons";
-import { Nets } from "../parts/Nets";
+import { Icon, Picture } from "../parts/Icons";
+import { Nets, type Net } from "../parts/Nets";
+import { Numbers, type Cell } from "../parts/Numbers";
 import { pathOf, Strip, type Line, type Scale } from "../parts/Strip";
 
 const DAY = 86400000, ROWS = 8;
+const FIVE: Net[] = allChecks.map((c) => ({ name: CHECK_WORDS[c].name }));
+const PATIENT: Net[] = FIVE.map((n, i) => (i === FIVE.length - 1 ? { name: "SEA-Net" } : { name: n.name, why: `“${n.name}” is not used for a new person. It would first need this person's own normal heartbeats.` }));
 
 export function Dashboard({ id, pack, onPack }: { id: string; /** which person */ pack?: string; onPack: (pack: string) => void }) {
   const words = CASES.find((c) => c.id === id) ?? CASES[0];
@@ -52,7 +55,7 @@ function Desk({ words, pack, bad }: { words: CaseWords; pack: Pack<any>; bad: bo
   const [truth, setTruth] = useState(true);
   const need = Math.min(votes, enabled.length);
   const result: Result = useMemo(() => point ? pointAlerts(pack, words.windows!, enabled, need) : kind === "heart" ? heartAlerts(pack, enabled, need) : patientAlerts(pack), [pack, enabled, need]);
-  const rain = useMemo(() => rainOf(words, pack, enabled), [pack, enabled]);
+  const rain = useMemo(() => rainOf(words, pack, enabled, (t) => (point ? `${day(t)}, ${hour(t)}` : clock(t))), [pack, enabled]);
   const width = point ? (words.id === "server" ? 1.5 : 7) * DAY : kind === "heart" ? 6 : 12;
   const [place, setPlace] = useState(() => {
     const start = result.alerts.find((a) => a.what === words.windows?.[words.first ?? 0]) ?? result.alerts.find((a) => a.right && a.peak > result.from + width) ?? result.alerts[0];
@@ -90,7 +93,7 @@ function Desk({ words, pack, bad }: { words: CaseWords; pack: Pack<any>; bad: bo
   return (
     <>
       <div className="board-top">
-        <Numbers result={result} words={words} pack={pack} />
+        <Counts result={result} words={words} pack={pack} />
         <section className="panel" data-tour="chart" aria-label="Signal">
           <div className="panel-head"><h2>{words.value}</h2>
             <label className="check"><input type="checkbox" checked={truth} onChange={(e) => setTruth(e.target.checked)} /> Show the real problems</label></div>
@@ -113,7 +116,11 @@ function Desk({ words, pack, bad }: { words: CaseWords; pack: Pack<any>; bad: bo
           {kind !== "patient" && <div className="votes" data-tour="votes"><div><strong>How many checks must agree?</strong><p className="hint">Fewer finds more, but also raises more false alarms.</p></div>
             <Choice label="How many checks must agree" options={enabled.map((_, i) => ({ value: i + 1, text: String(i + 1) }))} value={need} onChange={setVotes} /></div>}
         </section>
-        <Nets rain={rain} signal={pulse} need={need} enabled={enabled} onToggle={(c) => setEnabled(allChecks.filter((x) => (x === c ? !enabled.includes(c) : enabled.includes(x))))} />
+        <Nets rain={rain} signal={pulse} nets={kind === "patient" ? PATIENT : FIVE} on={allChecks.map((c) => enabled.includes(c))} onOpen={open}
+          say={kind === "patient" ? "A network that learned from other people reads pieces of 5 seconds. Pieces with a strange beat get stuck." : `Every ${point ? "reading" : "heartbeat"} falls through five checks. A strange one gets stuck.`}
+          onToggle={(i) => setEnabled(allChecks.filter((x, k) => (k === i ? !enabled.includes(x) : enabled.includes(x))))}
+          foot={<p><b className="dot red" />{rain.missed === 0 ? "No real problem fell through" : `${rain.missed} real ${rain.missed === 1 ? "problem" : "problems"} fell through`}{kind !== "patient" && need > 1 && <small>Here one net is enough. An alert needs {need} checks to agree, so “Caught” can be lower.</small>}</p>}
+          help={kind === "patient" ? "This network learned from yes/no labels of other people." : "Each problem counts for the first net that catches it."} />
       </div>
       {bad && <p className="warn">Almost everything is marked, and almost all of it is wrong. This person's normal heartbeat looks different from everybody the network learned from. A tool like this must be tested on each new person first.</p>}
       <div className="board-low">
@@ -127,20 +134,17 @@ function Desk({ words, pack, bad }: { words: CaseWords; pack: Pack<any>; bad: bo
   );
 }
 
-function Numbers({ result, words, pack }: { result: Result; words: CaseWords; pack: Pack<any> }) {
+function Counts({ result, words, pack }: { result: Result; words: CaseWords; pack: Pack<any> }) {
   const { kind } = words, wrong = result.alerts.filter((a) => !a.right).length;
   const total = kind === "patient" ? patientWindows(pack) : result.truth.length, days = Math.round((result.to - result.from) / DAY);
   const checked = kind === "point" ? `${days} days` : (result.normal + total).toLocaleString("en-GB");
-  const cells: { icon: IconName; name: string; value: string; note: string; tone?: string }[] = [
+  const cells: Cell[] = [
     { icon: "clock", name: "Checked", value: checked, note: kind === "point" ? `every ${pack.info.minutes} minutes` : kind === "heart" ? "heartbeats in 12 minutes".replace("12", String(Math.round(result.to / 60))) : "pieces of 5 seconds" },
     { icon: "bell", name: "Alerts", value: String(result.alerts.length), note: "places to look at" },
     { icon: "tick", name: "Caught", value: `${result.caught} of ${total}`, note: result.caught === total ? "nothing was missed" : `${total - result.caught} missed`, tone: "good" },
     { icon: "cross", name: "False alarms", value: String(wrong), note: wrong === 0 ? "no alert for nothing" : kind === "point" ? (wrong >= days ? `${(wrong / days).toFixed(1)} each day` : `1 in ${Math.round(days / wrong)} days`) : `in ${result.normal.toLocaleString("en-GB")} normal ${kind === "heart" ? "beats" : "pieces"}`, tone: "bad" },
   ];
-  return (
-    <dl className="numbers" data-tour="numbers" aria-live="polite">{cells.map((c) => (
-      <div key={c.name} className={c.tone}><dt><Icon name={c.icon} />{c.name}</dt><dd>{c.value}</dd><dd className="note">{c.note}</dd></div>))}</dl>
-  );
+  return <Numbers cells={cells} />;
 }
 
 const STATE = { real: "Real problem", false: "False alarm", missed: "Missed" } as const;

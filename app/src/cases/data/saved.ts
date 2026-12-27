@@ -1,5 +1,6 @@
 /** The source of the website: answers that the full system saved as files (src/export_site.py there).
  *  Only the visitor's own file is checked here, in the browser. */
+import type { Layers } from "../lib/figures";
 import { loadJson, loadPack } from "../../lib/data";
 import { OWN_NAME, parse } from "../lib/time";
 import { chart, type Series } from "./chart";
@@ -102,6 +103,7 @@ export const saved: Source = {
     if (w) keep({ ...marks, [markOf(w)]: verdict });
   },
   architecture: () => loadJson<Architecture>("cases/architecture"),
+  layers: () => loadJson<Layers>("cases/layers"),
   async checkOwn(name, text, calmShare) {
     const rules = await loadJson<Rules>("cases/own"), next = check(text, OWN_NAME, name.replace(/\.[^.]*$/, "").trim().slice(0, 60) || "My data", calmShare, rules);
     forgetOwn(); // with the marks: they belong to the old file

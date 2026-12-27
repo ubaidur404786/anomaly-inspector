@@ -1,10 +1,10 @@
 /** The one page for every domain: Past, Current and Future of the chosen problem. Only data and words change. */
 import { useState } from "react";
-import { caseLink, readPlace, type Phase } from "../lib/domains";
+import { reasonOf, readPlace, type Phase } from "../lib/domains";
 import { readView } from "../lib/time";
 import { Phases } from "../parts/Phases";
 import { ConnectPopup } from "../parts/Popup";
-import { Future } from "./Future";
+import { Future, NoFuture } from "./Future";
 import { History } from "./History";
 import { Replay } from "./Replay";
 import type { Known } from "./Start";
@@ -25,7 +25,7 @@ export function Dashboard({ route, ...known }: Known & { route: string[] }) {
       {shown === "past" ? <History key={one.id} machine={machine} asked={readView(route[3])} {...own} />
         : shown === "current" ? <Replay key={one.id} machine={machine} {...own} onConnect={() => setPopup(true)} />
         : machine.forecast?.length ? <Future key={one.id} machine={machine} warnings={own.warnings} />
-        : <section className="panel"><h2>There is no forecast here</h2><p>{domain.noFuture ?? "It is not tested yet: too little is recorded. Until then we show nothing instead of a guess."}</p><p><a href={caseLink(one.id)}>Look at the past</a></p></section>}
+        : <NoFuture machine={machine} reason={reasonOf(domain, one, "future")} />}
       {popup && <ConnectPopup onClose={() => setPopup(false)} />}
     </div>
   );

@@ -1,13 +1,27 @@
 /** The future: a forecast with a range, beside a simple one, and how wrong both were before. */
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { Machine, Side, Warning } from "../data/source";
 import { source, useLoad } from "../data";
+import { Nets } from "../../parts/Nets";
+import { usePulse } from "../parts/Catch";
 import { Chart } from "../parts/Chart";
+import { architectureLink, caseLink, findCase } from "../lib/domains";
+import { FORECAST_NETS, forecastRain, noForecastNets } from "../lib/nets";
 import { NAMES, chanceText, chartOf, doubts, missed, momentsOf } from "../lib/forecast";
 import { duration, moment, parse } from "../lib/time";
 import { number } from "../lib/words";
 
 const Key = ({ name, look }: { name: string; look: string }) => <li><svg width="28" height="12" aria-hidden="true">{look === "range" ? <rect className="range" width="28" height="12" /> : <path d="M0 6H28" className={look} />}</svg>{name}</li>;
+
+const ALL = FORECAST_NETS.map(() => true);
+/** The same place on the page as for every other problem, but nothing falls here. */
+export function NoFuture({ machine, reason }: { machine: Machine; reason: string }) {
+  const rain = useMemo(() => forecastRain(undefined, ""), []), pulse = usePulse(machine);
+  return (
+    <div className="desk"><Nets rain={rain} signal={pulse} nets={noForecastNets(`There is no forecast here. ${reason}`)} on={ALL} say="A forecast would try to catch a problem before it comes. There is none for this recording." foot={<p>Nothing to catch in this view.</p>} help="All nets are grey, because nothing was tested here." />
+      <div className="signal"><section className="panel"><h2>There is no forecast here</h2><p>{reason}</p><p className="row"><a className="button go" href={caseLink(machine.name)}>Look at the past</a><a className="button plain" href={caseLink(machine.name, "current")}>Play the recording</a></p></section></div></div>
+  );
+}
 
 export function Future({ machine, warnings }: { machine: Machine; warnings: Warning[] }) {
   const sensors = machine.forecast!;
@@ -24,10 +38,17 @@ export function Future({ machine, warnings }: { machine: Machine; warnings: Warn
   const here = f ? parse(f.at) : NaN, earlier = saved.filter((t) => t < here).at(-1), later = saved.find((t) => t > here);
   const shown = f && chartOf(f), weak = f ? doubts(f.tested) : [], last = f ? f.time.length - 1 : 0;
   const passed = f?.tested.passed[f.method], way = f?.side === "low" ? "below" : "above";
+  const rain = useMemo(() => forecastRain(f, unit), [f?.tested, unit]), pulse = usePulse(machine);
   const wrong = f && real ? [missed(f.middle, f.after), missed(f.simple, f.after)] : null;
   return (
     <>
       <div className="notice"><p><strong>Saved forecasts, made from recorded data.</strong> Each one used only the readings before its moment. So you can check it: look at what really happened.</p></div>
+      <div className="desk">
+      <Nets rain={rain} signal={pulse} nets={FORECAST_NETS} on={ALL} words={["seen early", "false"]} say="The forecast tries to catch a problem before it comes. Here is what happened in our test."
+        foot={<p><b className="dot red" />{!passed ? "Loading the test…" : passed.limit_passed ? `The limit was passed ${passed.limit_passed} times. It saw ${passed.warned_right} of them coming, with ${passed.warned_wrong} false alarms.` : "The limit was never passed in the test, so nothing could be caught."}
+          <small><a href={architectureLink(findCase(machine.name)?.domain.id)}>See how the forecast works inside</a></small></p>}
+        help="Each red ball is a tested time at which the limit was really passed. The forecast catches it if it gave a chance of 50% or more." />
+      <div className="signal">
       <section className="panel">
         <div className="controls">
           {sensors.length > 1 && <label>Reading<select value={sensor} onChange={(e) => other(e.target.value)}>{sensors.map((id) => <option key={id} value={id}>{machine.sensors[id].label}</option>)}</select></label>}
@@ -52,6 +73,8 @@ export function Future({ machine, warnings }: { machine: Machine; warnings: Warn
           {f.note && <p className="warn">{f.note}</p>}
         </>}
       </section>
+      </div>
+      </div>
       {f && !error && <section className="panel">
         <h2>How good is this forecast?</h2>
         <p>We made {f.tested.tested_on} forecasts for times that were already over{f.tested.recordings > 1 && `, in ${f.tested.recordings} recordings`}, and compared them with what really came. A smaller mistake is better.</p>

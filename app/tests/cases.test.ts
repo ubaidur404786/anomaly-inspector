@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Machine, Report, Warning } from "../src/cases/data/source";
 import { DAY, HOUR, around, duration, historyLink, inside, moment, parse, readView, spansFor, ticks } from "../src/cases/lib/time";
-import { DOMAINS, caseLink, readPlace } from "../src/cases/lib/domains";
+import { DOMAINS, FIRST, PHASES, caseLink, closed, readPlace } from "../src/cases/lib/domains";
 import { lastRaised, sceneOf, speedOf, until } from "../src/cases/lib/replay";
 import { chanceText, chartOf, doubts, missed, momentsOf } from "../src/cases/lib/forecast";
 import type { Architecture, Forecast, Tested } from "../src/cases/data/source";
@@ -11,7 +11,8 @@ import { BESIDE, FIELDS, SYSTEM, fill, filesOf, snake } from "../src/cases/lib/a
 import { METHODS, MONEY, PLACE, RANGE, type Method } from "../src/cases/lib/methods";
 import { OPEN, OWN, RULES, VERDICTS, failed, marksOf, trust, truthOf } from "../src/cases/lib/proof";
 import { decode, example } from "../src/cases/lib/own";
-import { TOUR } from "../src/cases/lib/tour";
+import { tourOf } from "../src/cases/lib/tour";
+import { FORECAST_NETS, netsOf, savedRain } from "../src/cases/lib/nets";
 import { OWN_NAME, reportLink } from "../src/cases/lib/time";
 import { longestPause } from "../src/cases/pages/Start";
 import { CASES } from "../src/lib/words";
@@ -74,7 +75,7 @@ describe("place", () => {
   });
   it("opens the first problem for an unknown address", () => {
     for (const route of [["inspect"], ["inspect", "nothing", "never"], ["inspect", "%"]])
-      expect([readPlace(route).one.id, readPlace(route).phase]).toEqual(["compressor 1", "past"]);
+      expect([readPlace(route).one.id, readPlace(route).phase]).toEqual([FIRST, "past"]);
   });
 });
 
@@ -224,11 +225,52 @@ describe("trust", () => {
     expect(reportLink({ machine: "a b", from: 1, to: 2 })).toBe("#/report/a%20b/1-2");
   });
   it("points the tour only at pages that exist", () => {
-    for (const stop of TOUR) expect(stop.link).toMatch(/^#\/(inspect\/.+|proof|own)$/);
+    for (const stop of [...tourOf(FIRST, true), ...tourOf("example iot", false)]) expect(stop.link).toMatch(/^#\/(inspect\/.+|proof|own)$/);
+    expect(tourOf("example iot", false).map((s) => s.at)).not.toContain(".marks");
   });
   it("reads old Windows files and makes a stable example", () => {
     expect(decode(new Uint8Array([0x54, 0xfc]).buffer)).toBe("T\u00fc");
     expect(example()).toBe(example());
     expect(example().split("\n")).toHaveLength(673);
+  });
+});
+
+describe("the nets on the dashboard", () => {
+  const index = JSON.parse(readFileSync("public/data/cases/index.json", "utf8")) as { machines: Machine[]; warnings: Warning[]; reports: Report[] };
+  const rainFor = (name: string, on?: boolean[]) => {
+    const machine = index.machines.find((m) => m.name === name)!;
+    return savedRain(machine, index.warnings.filter((w) => w.machine === name), index.reports.filter((r) => r.machine === name), on ?? FORECAST_NETS.map(() => true));
+  };
+  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+  it("catch every saved warning and say the same as the test result", () => {
+    for (const m of index.machines) {
+      const rain = rainFor(m.name), own = index.warnings.filter((w) => w.machine === m.name);
+      expect(sum(rain.real) + sum(rain.wrong), m.name).toBe(own.length);
+      expect(rain.drops.length, m.name).toBeGreaterThan(0);
+      const told = /Found (\d+) of (\d+) (?:known|failures)/.exec(m.method?.result ?? "");
+      if (told) expect(rain.missed, m.name).toBe(+told[2] - +told[1]);
+      const wrong = /(\d+) false alarms? in \d+ (?:days|hours)/.exec(m.method?.result ?? "");
+      if (wrong) expect(sum(rain.wrong), m.name).toBe(+wrong[1]);
+    }
+  });
+  it("have the same five places for every problem, and a reason for each grey one", () => {
+    for (const m of index.machines) {
+      const nets = netsOf(m), rain = rainFor(m.name);
+      expect(nets.length, m.name).toBe(5);
+      nets.forEach((n, i) => { if (n.why) expect(rain.real[i] + rain.wrong[i], `${m.name} ${n.name}`).toBe(0); });
+      expect([0, 4], m.name).toContain(nets.filter((n) => n.why).length);
+      for (const d of rain.drops) expect(d.tag?.what, m.name).toBeTruthy();
+    }
+  });
+  it("let a warning fall when the nets that caught it are off", () => {
+    const all = rainFor("machine temperature"), last = rainFor("machine temperature", [false, false, true, false, false]);
+    expect(sum(all.real) + sum(all.wrong)).toBe(3);
+    expect(sum(last.real) + sum(last.wrong)).toBe(1);
+  });
+  it("say why a grey view does not fit", () => {
+    for (const d of DOMAINS) for (const one of d.cases) for (const p of PHASES) {
+      const machine = index.machines.find((m) => m.name === one.id)!, fits = p.id === "future" ? !!machine.forecast?.length : p.id === "checks" ? !!one.checks : true;
+      expect(closed(d, one, p.id) === null, `${one.id} ${p.id}`).toBe(fits);
+    }
   });
 });

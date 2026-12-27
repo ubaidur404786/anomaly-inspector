@@ -52,7 +52,7 @@ export function Chart({ readings, view, unit, label, height = 300, warnings = []
   // A label that would touch the one before it is left out.
   let free = 0;
   const labels = warnings.filter(seen).sort((a, b) => a.from - b.from).map((b) => ({ ...b, at: Math.max(6, x(b.from)) }))
-    .filter((b) => { if (b.at < free) return false; free = b.at + b.label.length * 7 + 12; return true; });
+    .filter((b) => { const long = b.label.length * 7 + 12, start = b.at > width - 130 ? b.at - long : b.at; if (start < free) return false; free = start + long; return true; });
   const at = (e: PointerEvent) => { const r = box.current!.getBoundingClientRect(); return view.from + (Math.min(r.width, Math.max(0, e.clientX - r.left)) / r.width) * (view.to - view.from); };
 
   const near = useMemo(() => {

@@ -7,7 +7,7 @@ interface Stop { /** the part that gets the light */ at: string; /** where the h
 const ALL: Stop[] = [
   { at: "case", click: "case", title: "Change the problem", text: "Click here to switch between taxis, machines, servers and heartbeats." },
   { at: "numbers", click: "numbers", title: "The answer in four numbers", text: "How much was checked, how many alerts you got, how many real problems were caught, and how many alerts were wrong." },
-  { at: "nets", click: "nets-toggle", title: "Watch how a problem is caught", text: "Data falls like rain. Red balls are real problems. When there are five nets, click a box to take one away and see what falls through." },
+  { at: "nets", click: "nets-toggle", title: "Watch how a problem is caught", text: "Data falls like rain. Red balls are real problems. Click a box to take a net away and see what falls through. The cloud tells you what each ball is." },
   { at: "votes", click: "votes", title: "Make it strict or sensitive", text: "Click a number to choose how many checks must agree. A low number finds more, but also gives more false alarms." },
   { at: "chart", click: "chart", title: "See where it happened", text: "Yellow marks are alerts. Click one to open it. Drag the small chart below to travel through time." },
   { at: "alerts", click: "alerts-row", title: "Go through the alerts", text: "Click a row to open that alert. The list also shows false alarms and the problems that were missed." },

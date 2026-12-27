@@ -22,13 +22,25 @@ export const DOMAINS: Domain[] = [
     { id: "example finance", checks: null, short: "Exchange rate", question: "Is this jump unusual?", weak: true }, { id: "example iot", checks: null, short: "Connected device", question: "Is this device used normally?", weak: true },
     { id: "example social", checks: null, short: "Social media", question: "Is this attention normal?", weak: true }] },
 ];
-export const FIRST = DOMAINS[0].cases[0].id;
+/** Opened when nobody chose yet: all five checks, and every known problem is caught. */
+export const FIRST = "cloud server";
 
 const OLD: Record<string, string> = { taxi: "city taxis", machine: "machine temperature", server: "cloud server", heart: "heart medium", "new-patient": "new patient", storage: "storage disk" };
 
 /** "Checks" is the page that calculates in the browser. Only some recordings have it. */
 export const PHASES = [{ id: "past", name: "Past" }, { id: "current", name: "Current" }, { id: "future", name: "Future" }, { id: "checks", name: "Checks" }] as const;
 export type Phase = (typeof PHASES)[number]["id"];
+
+/** Why a view does not fit this problem. null: it does. */
+export function closed(domain: Domain, one: Case, phase: Phase): string | null {
+  if (phase === "future" && domain.noFuture) return one.weak ? "Too few readings" : "Not for heartbeats";
+  if (phase === "checks" && !one.checks) return one.weak ? "Too few readings" : "Only one fixed rule";
+  return null;
+}
+
+/** The same reason in full, for the message after a click. */
+export const reasonOf = (domain: Domain, one: Case, phase: Phase) => (phase === "future" ? domain.noFuture ?? "It is not tested yet: too little is recorded. Until then we show nothing instead of a guess."
+  : one.weak ? "This example has at most 128 readings. That is too few to calculate the checks again." : "This recording is watched by one fixed rule, so there are no checks to change.");
 
 export function findCase(id: string | undefined) {
   for (const domain of DOMAINS) for (const one of domain.cases) if (one.id === id) return { domain, one };

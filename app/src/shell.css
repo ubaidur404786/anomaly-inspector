@@ -10,3 +10,101 @@
 .welcome .back { justify-self: start; background: none; border: 0; padding: 0; color: var(--pen); }
 @media (max-width: 760px) { .side nav h2 { display: none; } }
 @media print { .bar-top { display: none !important; } }
+
+/* the nets: the one dark place on the page */
+.nets { background: var(--ink); color: #f2f6fa; border-radius: 10px; padding: 1rem 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; overflow: hidden; }
+.nets header { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+.nets h2 { font-size: 1.15rem; letter-spacing: 0; }
+.nets .round { background: transparent; border-color: #5c7186; width: 2rem; height: 2rem; }
+.nets .round:hover { border-color: #fff; }
+.nets header > div { display: flex; align-items: center; gap: 0.5rem; }
+.nets .ghost { background: transparent; border: 1px solid #5c7186; border-radius: 999px; color: inherit; padding: 0.2rem 0.8rem; font-size: 0.88rem; }
+.nets .ghost:hover { border-color: #fff; }
+.nets-say { color: #c6d3df; font-size: 0.95rem; line-height: 1.4; }
+.nets-body { position: relative; flex: 1; min-height: 470px; }
+.nets-body.still { min-height: 0; display: grid; gap: 0.6rem; padding: 0.4rem 0; }
+.still .net-word { position: static; width: auto; transform: none; grid-template-columns: 11rem 1fr; align-items: center; }
+.nets-sky { position: absolute; inset: 0 9.6rem 0 0; }
+.nets-sky canvas { display: block; }
+.net-word { position: absolute; right: 0; width: 9.1rem; transform: translateY(-34%); display: grid; font-size: 0.85rem; line-height: 1.35; color: #c6d3df; }
+.net-word strong { white-space: nowrap; color: #fff; font-size: 0.95rem; }
+.net-word label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; margin-left: -0.15rem; }
+.net-word input { accent-color: var(--marker); width: 1rem; height: 1rem; margin: 0; flex: none; }
+.net-word.off { opacity: 0.65; }
+.net-word.unused, .net-word.unused strong { color: #8fa1b2; }
+.net-word.unused strong { font-weight: 500; }
+.net-word.unused input { opacity: 0.45; }
+.net-calm { position: absolute; right: 0; width: 9.1rem; bottom: 10px; font-size: 0.85rem; color: #8fd6b2; }
+.nets a { color: #a9c6ff; }
+.dot { display: inline-block; width: 0.62rem; height: 0.62rem; border-radius: 50%; background: #a9b8c6; margin: 0 0.3rem 0 0; }
+.net-word span .dot + .dot, .net-word span .dot:last-of-type { margin-left: 0.5rem; }
+.dot.red { background: #ff6262; }
+.nets-foot { border-top: 1px solid #3a4f64; padding-top: 0.6rem; }
+.nets-foot small { display: block; color: #c6d3df; line-height: 1.4; margin-top: 0.2rem; }
+.nets details { font-size: 0.92rem; color: #d6e0e9; }
+.nets summary { cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
+.nets details p { margin-top: 0.4rem; }
+.nets :focus-visible { outline-color: var(--marker); }
+.caught { border-top: 1px solid #3a4f64; padding-top: 0.6rem; display: grid; gap: 0.4rem; font-size: 0.95rem; line-height: 1.45; }
+.caught h3 { color: var(--marker); }
+.caught .button { padding: 0.25rem 0.8rem; }
+
+/* the dashboard: the signal and the nets side by side, the nets first on a phone */
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 1rem; align-items: start; }
+.desk > .nets { grid-column: 2; grid-row: 1; }
+.desk > .signal { grid-column: 1; grid-row: 1; display: grid; gap: 1.1rem; min-width: 0; }
+.phases .off { padding: 0.5rem 1.1rem; color: #5f6d7a; display: grid; line-height: 1.2; background: none; border: 0; text-align: left; font: inherit; cursor: help; }
+.phases .off small { font-size: 0.8rem; }
+@media (max-width: 1180px) { .desk { grid-template-columns: minmax(0, 1fr); } .desk > .nets, .desk > .signal { grid-column: 1; grid-row: auto; } }
+@media print { .nets { display: none !important; } }
+.welcome .ask { display: grid; gap: 0.8rem; justify-items: center; text-align: center; padding: 1rem 0; }
+.welcome .ask .float { width: 9rem; }
+.welcome .ask h1 { padding: 0; }
+
+/* one thought at a time: the canvas draws the cloud, this is the text on it */
+.thought { position: absolute; left: 0; top: 0; display: grid; justify-items: center; text-align: center; width: max-content; max-width: min(12rem, calc(100% - 40px)); background: none; border: 0; padding: 0.2rem 0.4rem; color: #33475a; font-size: 0.86rem; line-height: 1.35; }
+.thought:disabled { opacity: 1; cursor: default; }
+.thought strong { font-size: 0.95rem; font-weight: 650; }
+.thought strong.real { color: #b3141f; }
+.thought small { font-size: 0.8rem; color: #4b5d6e; }
+.thought:not(:disabled):hover strong { text-decoration: underline; }
+.votes-row { display: flex; align-items: center; gap: 0.6rem; }
+.vote-dots { display: inline-flex; gap: 0.3rem; }
+.vote-dots i { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid #8fa1b2; }
+.vote-dots .yes { background: var(--marker); border-color: var(--marker); }
+.vote-dots .none { border: 1px dashed #5c7186; }
+
+.toast-place { position: fixed; z-index: 40; left: 50%; bottom: 1.4rem; transform: translateX(-50%); width: max-content; max-width: min(34rem, calc(100vw - 2rem)); }
+.toast { display: flex; align-items: center; gap: 1rem; background: var(--ink); color: #fff; border-left: 6px solid var(--marker); border-radius: 8px; padding: 0.75rem 1rem; box-shadow: 0 6px 24px rgba(20, 40, 60, 0.35); animation: toast-in 0.25s ease-out; }
+.toast button { background: none; border: 0; color: var(--marker); text-decoration: underline; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(0.8rem); } }
+
+/* four numbers above every dashboard */
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-radius: 10px; }
+.numbers > div { padding: 0.85rem 1.1rem; }
+.numbers > div + div { border-left: 1px solid var(--rule); }
+.numbers dt { display: flex; align-items: center; gap: 0.45rem; color: var(--soft); font-size: 0.94rem; }
+.numbers dd { font-size: 1.6rem; font-weight: 740; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.numbers .note { font-size: 0.86rem; font-weight: 400; color: var(--soft); }
+.numbers .good .icon { color: var(--good); }
+.numbers .bad .icon { color: var(--hot); }
+@media (max-width: 1260px) { .numbers { grid-template-columns: 1fr 1fr; } .numbers > div:nth-child(3) { border-left: 0; } .numbers > div:nth-child(n + 3) { border-top: 1px solid var(--rule); } }
+@media (max-width: 480px) { .numbers > div { padding: 0.7rem 0.8rem; } .numbers dd { font-size: 1.3rem; } }
+
+/* the whole recording */
+.minimap svg { display: block; cursor: ew-resize; touch-action: pan-y; }
+.map-paper { fill: #f1f5f4; }
+.map-learned { fill: #dfe7e8; }
+.minimap text { font-size: 12px; fill: var(--soft); pointer-events: none; }
+.minimap .pen { fill: none; stroke: var(--pen); stroke-width: 1; opacity: 0.75; }
+.minimap .lens { fill: rgba(255, 225, 74, 0.28); stroke: #a38a00; stroke-width: 1.5; }
+.mark { cursor: pointer; }
+.mark circle, .map-key i { fill: #8496a6; background: #8496a6; }
+.mark.real circle, .map-key .real { fill: var(--hot); background: var(--hot); }
+.mark.missed circle { fill: #fff; stroke: var(--hot); stroke-width: 2; }
+.map-key .missed { background: #fff; box-shadow: inset 0 0 0 2px var(--hot); }
+.mark .ring { fill: none !important; stroke: var(--ink); stroke-width: 2; animation: ring 1.2s ease-out infinite; }
+@keyframes ring { from { transform: scale(1); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mark .ring { animation: none; transform: scale(1.7); } }
+.map-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
+.map-key i { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-right: 0.35rem; }

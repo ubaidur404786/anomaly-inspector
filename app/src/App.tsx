@@ -14,6 +14,7 @@ import { Savings } from "./cases/pages/Savings";
 import { Start, type Known } from "./cases/pages/Start";
 import { Phases } from "./cases/parts/Phases";
 import { Tour } from "./cases/parts/Tour";
+import { tourOf } from "./cases/lib/tour";
 import { Welcome } from "./cases/parts/Welcome";
 import casesStyle from "./cases/cases.css?inline";
 import { CASES } from "./lib/words";
@@ -24,6 +25,7 @@ import { How } from "./pages/How";
 import { Storage } from "./pages/Storage";
 import { Trust } from "./pages/Trust";
 import { Icon, type IconName } from "./parts/Icons";
+import { Toast } from "./parts/Toast";
 import { Tour as ChecksTour } from "./parts/Tour";
 import pagesStyle from "./styles.css?inline";
 
@@ -73,7 +75,7 @@ export function App() {
   useEffect(() => { if (!checks) setChecksTour(false); }, [checks]);
 
   const close = () => { memory.set("greeted", "yes"); setPop(null); }, endTour = useCallback(() => setTour(0), []);
-  const startTour = () => { close(); if (calculating) location.hash = caseLink(FIRST); setTimeout(() => setTour((n) => n + 1)); };
+  const startTour = () => { close(); if (readRoute()[0] !== "inspect" || calculating) location.hash = caseLink(last); setTimeout(() => setTour((n) => n + 1)); };
   const { value, error } = useLoad(async () => {
     const [machines, warnings, reports] = await Promise.all([source.machines(), source.warnings(), source.reports()]);
     return { machines, warnings, reports };
@@ -117,8 +119,9 @@ export function App() {
           </Suspense>
         </main>
       </div>
-      {pop && <Welcome greet={pop === "greet"} onPick={(id) => { location.hash = caseLink(id); close(); }} onTour={startTour} onClose={close} />}
-      {tour > 0 && !calculating && <Tour key={tour} onClose={endTour} />}
+      <Toast />
+      {pop && <Welcome greet={pop === "greet"} onPick={(id) => { location.hash = caseLink(id); setLast(id); }} onTour={startTour} onClose={close} />}
+      {tour > 0 && !calculating && known && <Tour key={`${tour} ${last}`} stops={tourOf(last, known.warnings.some((w) => w.machine === last))} onClose={endTour} />}
       {checksTour && checks && <ChecksTour kind={CASES.find((c) => c.id === checks.id)!.kind} onEnd={() => { setChecksTour(false); window.scrollTo(0, 0); }} />}
     </div>
   );

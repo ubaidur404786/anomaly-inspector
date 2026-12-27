@@ -5,6 +5,8 @@ import { source, useLoad } from "../data";
 import { BESIDE, FIELDS, SYSTEM, filesOf, fill, snake, type Field, type Step } from "../lib/architecture";
 import { DOMAINS, architectureLink, caseLink } from "../lib/domains";
 import { METHODS, type Formula, type Method } from "../lib/methods";
+import { allFigures, figuresOf, type Recording } from "../lib/figures";
+import { Figures } from "../parts/Figure";
 import { Icon, Picture } from "../parts/Icons";
 
 export function Architecture({ machines, field: id }: { machines: Machine[]; field?: string }) {
@@ -12,6 +14,13 @@ export function Architecture({ machines, field: id }: { machines: Machine[]; fie
   if (!value) return <div className="page"><h1>How it works</h1><p className={error ? "warn" : undefined}>{error ?? "Loading…"}</p></div>;
   const field = FIELDS.find((f) => f.id === id);
   return field ? <FieldPage field={field} found={value} machines={machines} /> : <System found={value} />;
+}
+
+/** The drawings of a method. They come in their own file, so the page is there before them. */
+function Inside({ id, recording, title }: { id: string; recording?: Recording; title?: string }) {
+  const { value, error } = useLoad(() => source.layers(), []);
+  if (!value) return <p className={error ? "warn" : "hint"}>{error ?? "Loading the drawing…"}</p>;
+  return <Figures title={title} plans={id === "all" ? allFigures(value) : figuresOf(id, value, recording)} />;
 }
 
 function System({ found }: { found: Found }) {
@@ -29,6 +38,7 @@ function System({ found }: { found: Found }) {
         <Flow label="The way of a forecast" steps={BESIDE.map((s) => [s.name, s.short])} chosen={BESIDE.indexOf(step)} onChoose={(k) => choose(BESIDE[k].id)} />
       </div>
       <section ref={panel} className="panel" aria-live="polite"><StepText step={step} found={found} /></section>
+      <section className="panel"><h2>Look inside the models</h2><p>Each drawing shows one model with a real example. The pictures are the real answers of its layers. Choose a layer to open it.</p><Inside id="all" /></section>
       <section className="panel"><h2>What runs in your browser</h2><p>Most answers here were calculated before and saved. Two things are calculated while you watch: the check of your own file, and the page “Checks” with five checks, SEA-Net and the network for storage systems.</p><p><a href="#/how">How the checks work, with data and licences</a></p></section>
       <h2>One method for each field</h2>
       <p>Open a field to see its data, its method with formulas, the test, and where it fails.</p>
@@ -66,7 +76,8 @@ function FieldPage({ field, found, machines }: { field: Field; found: Found; mac
           <dl>{([["Source", d.source], ["Licence", d.licence], ["Size", d.shape], ["True answers", d.labels], ["Used for", d.split]] as const).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{say(v)}</dd></div>)}</dl></div>)}
         <From files={filesOf(data, found.numbers)} /></section>
 
-      {field.methods.map((id) => <MethodText key={id} method={METHODS[id]} found={found} />)}
+      {field.methods.map((id) => <MethodText key={id} id={id} method={METHODS[id]} found={found} recording={field.id === "machine" || field.id === "taxi" ? field.id : "server"} />)}
+      {field.tables.some((t) => t.startsWith("forecast")) && <section className="panel"><h2>The look ahead</h2><p>The forecast runs beside the check. It is a ready model, the same for all fields. More about it is on the page <a href={architectureLink()}>How it works</a>.</p><Inside id="forecast" /></section>}
 
       <section className="panel"><h2>The test</h2>
         <p>The marked row is the one the app uses. A table without a mark compares parts that work together.</p>
@@ -81,13 +92,14 @@ function FieldPage({ field, found, machines }: { field: Field; found: Found; mac
   );
 }
 
-function MethodText({ method, found }: { method: Method; found: Found }) {
+function MethodText({ id, method, found, recording }: { id: string; method: Method; found: Found; recording: Recording }) {
   const say = (t: string) => fill(t, found.numbers), parts = method.parts.flatMap((p) => [p.layers, p.size, p.input, p.output]);
   return (
     <section className="panel">
       <h2>{method.name}</h2>
       <p>{say(method.idea)}</p>
       <Flow label={method.name} steps={method.flow.map(([a, b]) => [say(a), say(b)])} />
+      <Inside id={id} recording={recording} title="Look inside, with a real example" />
       <div className="scroll"><table><thead><tr>{["Part", "Built from", "Size", "Goes in", "Comes out"].map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{method.parts.map((p) => <tr key={p.name}><th scope="row">{p.name}</th><td>{say(p.layers)}</td><td>{say(p.size)}</td><td>{say(p.input)}</td><td>{say(p.output)}</td></tr>)}</tbody></table></div>
       <From files={filesOf([method.idea, ...parts, ...method.flow.flat()], found.numbers)} />
