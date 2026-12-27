@@ -17,7 +17,7 @@
 
 ## What you can do in the app
 
-New here? Press **Show me around**. A short guide leads you from a dataset to an answer.
+The app opens with one step: pick a dataset. New here? Press **Guide**. It leads from the dataset and the problem to the dashboard, and then to the models. At the end you choose: play with a problem, see the detailed guide, or skip.
 
 ![The guide: the rest of the page is dimmed, and an arrow points to the list of anomalies](docs/app/tour.jpg)
 

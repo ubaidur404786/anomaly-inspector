@@ -1,42 +1,55 @@
-/** The popup: choose a dataset, then a problem in it. A new visitor is then asked if a guide would help. */
+/** The popup: choose a dataset, then a problem in it. A new visitor sees the way to the guide above it. */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DATASETS, EXPERIMENTS, detailsOf, problemsOf, shortResult, type Dataset } from "../../catalog/datasets";
-import { findCase } from "../../catalog/domains";
 import { source, useLoad } from "../../data";
 import type { Architecture, Machine } from "../../data/source";
 import { Icon } from "../../ui/Icons";
+import { BEFORE, guideOf } from "../tour/stops";
 import { Drawing } from "./Drawings";
+import { GuideButton } from "./GuideButton";
 
-interface Props { /** false: only change the problem */ greet: boolean; /** the problem that is open now */ now: string; onPick: (id: string) => void; onTour: () => void; onClose: () => void }
-export function Welcome({ greet, now, onPick, onTour, onClose }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null), title = useRef<HTMLHeadingElement>(null);
-  const [chosen, setChosen] = useState<string | null>(null), [picked, setPicked] = useState<string | null>(null), ready = findCase(picked ?? undefined);
+/** greet: somebody new. guide: the first two steps of the guide. change: another problem. */
+export type Mode = "greet" | "guide" | "change";
+const CLOSEST = "Each one is a real kind of system. Take the one closest to your work.";
+interface Props { mode: Mode; /** the problem that is open now */ now: string; onPick: (id: string) => void; onGuide: () => void; onClose: () => void }
+export function Welcome({ mode, now, onPick, onGuide, onClose }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null), title = useRef<HTMLHeadingElement>(null), guide = mode === "guide";
+  const [chosen, setChosen] = useState<string | null>(null);
   const { value } = useLoad(async () => { const [found, machines] = await Promise.all([source.architecture(), source.machines()]); return { found, machines }; }, []);
   useEffect(() => { dialog.current?.showModal(); }, []);
   // The button that was pressed is gone, so the keyboard needs a new place.
-  useEffect(() => { title.current?.focus(); dialog.current?.scrollTo(0, 0); }, [chosen, picked]);
+  useEffect(() => { title.current?.focus(); dialog.current?.scrollTo(0, 0); }, [chosen, mode]);
   const set = DATASETS.find((d) => d.id === chosen);
+  /** "Next" takes the outlined card: the open problem, or the first one of another dataset. */
+  const marked = set && (set.cases.includes(now) ? now : problemsOf(set)[0]?.id);
+  const next = () => { if (!set) setChosen(DATASETS.find((d) => d.cases.includes(now))!.id); else if (marked) onPick(marked); else setChosen(null); };
   const heading = (text: string) => <h1 id="welcome-title" ref={title} tabIndex={-1}>{text}</h1>;
   return (
-    <dialog ref={dialog} className="welcome" aria-labelledby="welcome-title" onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === dialog.current) onClose(); }}>
+    <dialog ref={dialog} className="welcome" aria-labelledby="welcome-title" onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (!guide && e.target === dialog.current) onClose(); }}>
       <div className="welcome-in">
-        <button type="button" className="round close" onClick={onClose} aria-label="Close"><Icon name="cross" /></button>
-        {ready ? <div className="ask">
-          <span className="float"><Drawing id={ready.one.id} /></span>
-          {heading("Do you want a quick guide?")}
-          <p><strong>{ready.one.short}</strong> is ready.</p>
-          <p className="row"><button type="button" className="button go" onClick={onTour}>Show me around</button><button type="button" className="button plain" onClick={onClose}>I will look by myself</button></p>
-          <p className="hint">Later: the Guide button at the top.</p>
-        </div> : !set ? <>
-          {heading(greet ? "Hi Inspector. Pick a dataset." : "Pick a dataset")}
-          <ul className="sets">{DATASETS.map((d) => <SetCard key={d.id} set={d} found={value?.found} open={!greet && d.cases.includes(now)} onOpen={() => setChosen(d.id)} />)}</ul>
-          <p className="row foot"><a className="button plain" href="#/own" onClick={onClose}>Use my own data</a>{greet && <button type="button" className="button plain" onClick={onClose}>Skip</button>}</p>
+        {!guide && <button type="button" className="round close" onClick={onClose} aria-label="Close"><Icon name="cross" /></button>}
+        {mode === "greet" && <div className="welcome-top"><GuideButton onClick={onGuide} /></div>}
+        {guide && <div className="welcome-guide">
+          <div className="tour-card">
+            <div key={chosen} className="tour-say">{heading(!set ? "Pick a dataset" : set.results ? `${set.domain}: our results` : "Pick a problem")}
+              <p>{!set ? CLOSEST : set.results ? "Only results here, no recording. Next: pick another dataset." : `These problems are hidden in ${set.name}. Pick one to find it.`}</p></div>
+            <div className="tour-keys">
+              <button type="button" className="tour-next" onClick={next}>Next</button>
+              <span>{set ? 2 : 1} of {BEFORE + guideOf(now, { warned: true }).filter((s) => !s.ask).length}</span>
+              <button type="button" className="tour-skip" onClick={onClose}>Skip</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 3v36M7 27l13 13 13-13" /><path d="M20 3v36M7 27l13 13 13-13" /></svg>
+        </div>}
+        {!set ? <>
+          {!guide && <div className="welcome-say">{heading("Pick a dataset")}<p>{CLOSEST}</p></div>}
+          <ul className={guide ? "sets lit" : "sets"}>{DATASETS.map((d) => <SetCard key={d.id} set={d} found={value?.found} open={mode !== "greet" && d.cases.includes(now)} onOpen={() => setChosen(d.id)} />)}</ul>
+          {!guide && <p className="row foot"><a className="button plain" href="#/own" onClick={onClose}>Use my own data</a></p>}
         </> : <>
-          <button type="button" className="back" onClick={() => setChosen(null)}><Icon name="left" />All datasets</button>
-          {heading(set.results ? `${set.name}: our results` : `${set.name}: pick a problem`)}
-          {set.results ? <Results set={set} found={value?.found} onClose={onClose} />
-            : <ul className="problems">{problemsOf(set).map((c) => <ProblemCard key={c.id} id={c.id} name={c.short} question={c.question} machine={value?.machines.find((m) => m.name === c.id)} open={!greet && c.id === now}
-              onOpen={() => { onPick(c.id); if (greet) setPicked(c.id); else onClose(); }} />)}</ul>}
+          {!guide && <button type="button" className="back" onClick={() => setChosen(null)}><Icon name="left" />All datasets</button>}
+          {!guide && heading(set.results ? `${set.domain}: our results` : `${set.domain}: pick a problem`)}
+          {set.results ? <Results set={set} found={value?.found} guide={guide} onClose={onClose} />
+            : <ul className={guide ? "problems lit" : "problems"}>{problemsOf(set).map((c) => <ProblemCard key={c.id} id={c.id} name={c.short} question={c.question} machine={value?.machines.find((m) => m.name === c.id)} open={mode !== "greet" && c.id === marked} onOpen={() => onPick(c.id)} />)}</ul>}
         </>}
       </div>
     </dialog>
@@ -50,8 +63,8 @@ function SetCard({ set, found, open, onOpen }: { set: Dataset; found?: Architect
     <li className={open ? "set open" : "set"}>
       <button type="button" onClick={onOpen}>
         <span className="set-art"><span className="float"><Drawing id={set.id} /></span></span>
-        <span className="set-name"><strong>{set.name}</strong><Badge look={set.look}>{set.badge}</Badge></span>
-        <span className="set-soft">{set.domain}</span>
+        <span className="set-name"><strong>{set.domain}</strong><Badge look={set.look}>{set.badge}</Badge></span>
+        <span className="set-soft">Dataset: {set.name}</span>
         <span className="set-score">{set.score && <b>{found ? set.score(found) : "…"}</b>}<span>{set.meaning}</span></span>
       </button>
       <details><summary>Details</summary>
@@ -74,11 +87,11 @@ function ProblemCard({ id, name, question, machine, open, onOpen }: { id: string
 }
 
 /** Numbers only: we may not show the data itself. */
-function Results({ set, found, onClose }: { set: Dataset; found?: Architecture; onClose: () => void }) {
+function Results({ set, found, guide, onClose }: { set: Dataset; found?: Architecture; guide: boolean; onClose: () => void }) {
   return <>
     <ul className="problems">{found && set.results!(found).map((r) => (
       <li key={r.name} className="set still"><span className="set-art"><span className="float"><Drawing id={set.id} /></span></span><strong>{r.name}</strong><span className="set-score"><b>{r.score}</b><span>F1 score</span></span><span className="set-soft">Best: {r.check}</span></li>))}</ul>
     <p>{set.weak}</p>
-    <p className="row foot"><a className="button plain" href="#/how" onClick={onClose}>See all results</a></p>
+    {!guide && <p className="row foot"><a className="button plain" href="#/how" onClick={onClose}>See all results</a></p>}
   </>;
 }

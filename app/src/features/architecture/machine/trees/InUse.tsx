@@ -12,8 +12,8 @@ import { FIELDS, chance, plain, sums, type Example, type Flow } from "./think";
 const SIGNAL = { x: 160, y: 156, w: 250, h: 130 }, FACTS = { x: 160, y: 392, across: 10, cell: 25 }, TREES = { x: 500, y: 116, across: 20, dx: 25, dy: 25 }, SUM = { x: 500, y: 442, w: 500, h: 150 }, PHASES = [["Take", "One short signal, without dates."], ["Measure", "51 numbers describe its shape."], ["Ask", "200 trees ask questions, one after the other."], ["Compare", "Is the chance over the limit?"], ["Answer", "Problem, or not, and what kind."]] as const;
 const SPEEDS = [0.2, 0.45, 1.4], /** 97.7% must not look like the limit of 98%. */ pct = (v: number) => `${v > 0.95 && v < 0.995 && v !== 0.98 ? (v * 100).toFixed(1) : Math.round(v * 100)}%`, squash = (v: number) => v / (1 + Math.abs(v));
 
-export function InUse({ t }: { t: Flow }) {
-  const run = useRun({ count: FIELDS.length, first: 0, end: PHASES.length, speeds: SPEEDS }), { k, phase } = run, [id, name, what] = FIELDS[k], e = t.examples[id], total = useMemo(() => sums(t.start, e.each), [e]), most = useMemo(() => Math.max(...e.each.map(Math.abs)), [e]), hit = e.chance > t.limit;
+export function InUse({ t, first }: { t: Flow; first?: string }) {
+  const run = useRun({ count: FIELDS.length, first: Math.max(0, FIELDS.findIndex(([id]) => id === first)), end: PHASES.length, speeds: SPEEDS }), { k, phase } = run, [id, name, what] = FIELDS[k], e = t.examples[id], total = useMemo(() => sums(t.start, e.each), [e]), most = useMemo(() => Math.max(...e.each.map(Math.abs)), [e]), hit = e.chance > t.limit;
   const treeAt = (i: number) => [TREES.x + 12 + (i % TREES.across) * TREES.dx, TREES.y + 12 + Math.floor(i / TREES.across) * TREES.dy] as const;
   const paint = (g: CanvasRenderingContext2D, time: number) => {
     const f = run.now.current, done = part(f, 2, 1) * e.each.length, count = Math.floor(done), frame = range(e.signal);

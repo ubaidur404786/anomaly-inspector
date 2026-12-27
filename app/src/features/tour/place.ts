@@ -35,6 +35,14 @@ function place(light: Box, side: Side, { w, h }: { w: number; h: number }, W: nu
   return { light, card: { left, top }, side, arrow };
 }
 
+/** A large picture on a large screen: all of it is lit. The card stands at the bottom right, where our pictures are empty. */
+export function wholeSpot(target: Box, size: { w: number; h: number }, W: number, H: number): Spot | null {
+  const spot = spotFor(target, size, W, H);
+  if (!spot || W < 760) return spot;
+  const light = { left: Math.max(4, target.left - 8), top: Math.max(4, target.top - 8), right: Math.min(W - 4, target.right + 8), bottom: Math.min(H - 4, target.bottom + 8) };
+  return { light, card: { left: clamp(light.right - size.w - EDGE, EDGE, W - size.w - EDGE), top: H - size.h - EDGE }, side: "below", arrow: "" };
+}
+
 /** The whole screen with a round hole in it. */
 export function hole({ left, top, right, bottom }: Box, W: number, H: number) {
   const r = Math.min(ROUND, (right - left) / 2, (bottom - top) / 2), f = (n: number) => n.toFixed(1), arc = (x: number, y: number) => `A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y)}`;

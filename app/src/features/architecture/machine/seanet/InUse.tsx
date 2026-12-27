@@ -16,8 +16,8 @@ const SPEEDS = [["Slow", 0.3], ["Normal", 0.6], ["Fast", 2.4]] as const;
 const X = 330, W = 480, RIGHT = X + W, SIGNAL = { y: 134, h: 72 }, MAPS = [228, 286, 344, 402, 460], H = 34, LINES2 = [512, 542], ROW = 26, SCORE = { y: 580, h: 58 }, STRIP = { x: 160, y: 58, w: 1030, h: 22 }, BARS = { x: 880, y: 430, w: 138, h: 190 };
 const px = (t: number) => X + ((t + 0.5) / LENGTH) * W, clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-export function InUse({ people }: { people: Table }) {
-  const [name, setName] = useState<string>(PEOPLE[0][0]), { value, error, busy } = useLoad(() => meet(name).then((person) => ({ name, person })), [name]);
+export function InUse({ people, first }: { people: Table; first?: string }) {
+  const [name, setName] = useState<string>((PEOPLE.find((p) => p[0] === first) ?? PEOPLE[0])[0]), { value, error, busy } = useLoad(() => meet(name).then((person) => ({ name, person })), [name]);
   const [wanted, setWanted] = useState<{ k: number; n: number } | null>(null), at = useRef(0), ready = value?.name === name && !busy;
   const count = (v: Verdict) => (ready ? value.person.verdicts.filter((x) => x === v).length : 0);
   return (

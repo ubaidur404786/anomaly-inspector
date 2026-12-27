@@ -19,8 +19,8 @@ const TOPS = ROWS.map((_, i) => 78 + Math.floor(i / 5) * 186 + (i % 5 ? 12 + (i 
 const ORDER = ROWS.map((r) => PARTS.indexOf(r)), STRIP = { x: 238, w: 100 }, VIEWS = 362, CARD = { x: 478, w: 352, y: 72, h: 494 }, MAP = { x: 602, w: 176, h: 46 }, MAPS = [96, 172, 256, 340, 424], ENDS = [500, 532], SMALL = { y: 584, h: 48 }, GRID = { x: 900, w: 128 };
 const clock = (ms: number) => new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
-export function InUse() {
-  const [id, setId] = useState("1774292005"), samples = useLoad(() => loadJson<Sample[]>("storage/index"), []), { value, error, busy } = useLoad(() => think(id).then((thought) => ({ id, thought })), [id]);
+export function InUse({ first = "1774292005" }: { first?: string }) {
+  const [id, setId] = useState<string>(FIRST_TO_LAST.some((k) => k === first) ? first : "1774292005"), samples = useLoad(() => loadJson<Sample[]>("storage/index"), []), { value, error, busy } = useLoad(() => think(id).then((thought) => ({ id, thought })), [id]);
   const ready = value?.id === id && !busy ? value.thought : null;
   return (
     <div className="scene">

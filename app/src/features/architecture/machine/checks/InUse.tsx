@@ -19,8 +19,8 @@ const bar = (r: number) => (r <= 1 ? r / 2 : 1 - 0.5 / r);
 export const rate = (r: number) => (r >= 10 ? Math.round(r) : r.toFixed(r > 0.95 && r < 1.05 ? 2 : 1));
 
 export interface Choice { id: string; text: string }
-export function InUse({ choices }: { choices: Choice[] }) {
-  const [name, setName] = useState(choices[Math.min(1, choices.length - 1)].id), { value, error, busy } = useLoad(() => meet(name).then((subject) => ({ name, subject })), [name]);
+export function InUse({ choices, first }: { choices: Choice[]; first: string }) {
+  const [name, setName] = useState(first), { value, error, busy } = useLoad(() => meet(name).then((subject) => ({ name, subject })), [name]);
   const ready = value?.name === name && !busy, at = useRef(0), [wanted, setWanted] = useState<{ k: number; n: number } | null>(null), verdicts = value?.subject.items.map((i) => i.verdict) ?? [];
   const count = (v: Verdict) => (ready ? verdicts.filter((x) => x === v).length : 0);
   return (

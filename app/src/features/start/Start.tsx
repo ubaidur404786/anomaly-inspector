@@ -10,16 +10,16 @@ import { Flowmap } from "./Flowmap";
 
 export interface Known { machines: Machine[]; warnings: Warning[]; reports: Report[]; onMark: (id: number, verdict: Verdict) => void }
 
-export function Start({ machines, warnings, reports, onMark, onChoose, onTour, onPick }: Known & { onChoose: () => void; onTour: () => void; onPick: (id: string) => void }) {
+export function Start({ machines, warnings, reports, onMark, now, onChoose, onPick }: Known & { /** the picked problem. null: none yet */ now: string | null; onChoose: () => void; onPick: (id: string) => void }) {
   // The stored warning that belongs to a reported failure: the one real breakdown we can tell.
   const story = warnings.map((w) => ({ w, report: reportOf(w, reports) })).find((s) => s.report && !machines.find((m) => m.name === s.w.machine)?.method);
   return (
     <div className="page start">
       <header className="start-head">
         <h1>Know before it breaks.</h1>
-        <p className="row"><button type="button" className="button plain" onClick={onChoose}><Icon name="board" />Choose a problem</button><button type="button" className="button plain" onClick={onTour}><Icon name="help" />Show me around</button></p>
+        <p className="row"><button type="button" className="button plain" onClick={onChoose}><Icon name="board" />Choose a problem</button></p>
       </header>
-      <Flowmap machines={machines} warnings={warnings} reports={reports} onPick={onPick} />
+      <Flowmap machines={machines} warnings={warnings} reports={reports} now={now} onPick={onPick} />
       {story && <Fold icon="alert" title="One real breakdown" sub="Air leak on a train"><Story warning={story.w} report={story.report!} machine={machines.find((m) => m.name === story.w.machine)!} others={warnings.filter((w) => w.machine === story.w.machine && !reportOf(w, reports)).length} onMark={onMark} /></Fold>}
     </div>
   );

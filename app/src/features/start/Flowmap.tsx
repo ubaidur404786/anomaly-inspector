@@ -16,9 +16,15 @@ const STAY = [1300, 1300, 1300, 1000, 1200, 3800];
 /** The next angle that brings a place to the pointer on the shortest way. */
 const turnTo = (now: number, place: number, places: number) => { const want = (-360 / places) * place, away = ((want - now) % 360 + 540) % 360 - 180; return now + away; };
 
-export function Flowmap({ machines, warnings, reports, onPick }: { machines: Machine[]; warnings: Warning[]; reports: Report[]; onPick: (id: string) => void }) {
-  const [at, setAt] = useState(() => ({ set: DATASETS[0].id, one: FIRST_OF[DATASETS[0].id], outer: 0, inner: turnTo(0, DATASETS[0].cases.indexOf(FIRST_OF[DATASETS[0].id]!), DATASETS[0].cases.length) }));
-  const [step, setStep] = useState(() => (still() ? LAST : 0)), [touring, setTouring] = useState(() => !still()), [seen, setSeen] = useState(true), [more, setMore] = useState(false), place = useRef<HTMLElement>(null);
+/** Where the wheel stands for a problem. */
+function standAt(one: string | null) {
+  const id = one ? setOf(one) : DATASETS[0].id, k = DATASETS.findIndex((d) => d.id === id), shown = one ?? FIRST_OF[id]!;
+  return { set: id, one: shown as string | null, outer: turnTo(0, k, DATASETS.length), inner: turnTo(0, DATASETS[k].cases.indexOf(shown), DATASETS[k].cases.length) };
+}
+
+export function Flowmap({ machines, warnings, reports, now, onPick }: { /** the picked problem. null: the picture shows one dataset after the other */ now: string | null; machines: Machine[]; warnings: Warning[]; reports: Report[]; onPick: (id: string) => void }) {
+  const [at, setAt] = useState(() => standAt(now));
+  const [step, setStep] = useState(() => (still() ? LAST : 0)), [touring, setTouring] = useState(() => !still() && !now), [seen, setSeen] = useState(true), [more, setMore] = useState(false), place = useRef<HTMLElement>(null);
   const { value: found } = useLoad(() => source.architecture(), []);
   const index = DATASETS.findIndex((d) => d.id === at.set), set = DATASETS[index], model = modelOf(at.set, at.one), one = at.one ? findCase(at.one)! : null;
   const machine = machines.find((m) => m.name === at.one), flow = machine ? flowOf(machine, warnings, reports) : null;
@@ -29,6 +35,7 @@ export function Flowmap({ machines, warnings, reports, onPick }: { machines: Mac
     setStep(still() ? LAST : 0);
   };
   const choose = (id: string, next: string | null) => { setTouring(false); go(id, next); if (next) onPick(next); };
+  useEffect(() => { if (now && now !== at.one) { setTouring(false); go(setOf(now), now); } }, [now]);
   // It rests when nobody can see it.
   useEffect(() => { const watch = new IntersectionObserver(([e]) => setSeen(e.isIntersecting)); watch.observe(place.current!); return () => watch.disconnect(); }, []);
   useEffect(() => {

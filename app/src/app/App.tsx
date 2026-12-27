@@ -15,8 +15,9 @@ import { Savings } from "../features/savings/Savings";
 import { Start, type Known } from "../features/start/Start";
 import { Phases } from "../features/dashboard/Phases";
 import { Tour } from "../features/tour/Tour";
-import { checksStops, tourOf } from "../features/tour/stops";
-import { Welcome } from "../features/welcome/Welcome";
+import { BEFORE, checksStops, detailsOf, guideOf } from "../features/tour/stops";
+import { GuideButton } from "../features/welcome/GuideButton";
+import { Welcome, type Mode } from "../features/welcome/Welcome";
 import casesStyle from "../styles/cases.css?inline";
 import { CASES } from "../catalog/checks";
 import { Business } from "../features/business/Business";
@@ -49,8 +50,8 @@ const caseOfPack = (pack: string) => DOMAINS.flatMap((d) => d.cases).find((c) =>
 
 export function App() {
   const [route, setRoute] = useState(readRoute), [last, setLast] = useState(() => (readRoute()[0] === "inspect" ? readPlace(readRoute()).one.id : FIRST));
-  const [pop, setPop] = useState<"greet" | "change" | null>(null);
-  const [tour, setTour] = useState(0), [changes, setChanges] = useState(0), [problem, setProblem] = useState("");
+  const [pop, setPop] = useState<Mode | null>(() => (readRoute()[0] === "" ? "greet" : null));
+  const [tour, setTour] = useState<"guide" | "details" | "checks" | null>(null), [picked, setPicked] = useState<string | null>(null), [changes, setChanges] = useState(0), [problem, setProblem] = useState("");
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     // Another field on the Architecture page is a new page for the reader, another day on the Dashboard is not.
@@ -71,10 +72,15 @@ export function App() {
   const checks = page.id === "inspect" && place.phase === "checks" ? place.one.checks : null, calculating = !!checks || CALCULATING.includes(page.id);
   useEffect(() => { document.title = `${page.name} | Anomaly Inspector`; }, [page]);
   // Each guide belongs to one group of pages.
-  useEffect(() => { if (calculating) setTour(0); }, [calculating]);
+  useEffect(() => { if (calculating) setTour(null); }, [calculating]);
 
-  const close = () => setPop(null), endTour = (finished: boolean) => { setTour(0); if (!finished) return; if (!checks) location.hash = caseLink(last); window.scrollTo(0, 0); };
-  const startTour = () => { close(); if (!checks && (readRoute()[0] !== "inspect" || calculating)) location.hash = caseLink(last); setTimeout(() => setTour((n) => n + 1)); };
+  const close = () => setPop(null), endTour = (finished: boolean) => { setTour(null); if (!finished) return; if (!checks) location.hash = caseLink(last); window.scrollTo(0, 0); };
+  /** After the guide the visitor picks a problem and goes on alone. */
+  const play = () => { setTour(null); setPop("change"); };
+  const choose = (id: string) => { setLast(id); setPicked(id); };
+  // The guide begins with the dataset. Only the pages that calculate have their own short one.
+  const openGuide = () => { if (checks) setTour("checks"); else { setTour(null); setPop("guide"); } };
+  const pick = (id: string) => { choose(id); close(); if (pop === "guide") { location.hash = "#/"; setTour("guide"); } else location.hash = caseLink(id); };
   const { value, error } = useLoad(async () => {
     const [machines, warnings, reports] = await Promise.all([source.machines(), source.warnings(), source.reports()]);
     return { machines, warnings, reports };
@@ -99,8 +105,8 @@ export function App() {
       <div className="body">
         <header className="bar-top">
           {page.id === "" ? <span /> : <button type="button" className="case" data-tour="case" title="Change the dataset or the problem" onClick={() => setPop("change")}><span>{datasetOf(case_.one.id).name}</span><strong>{case_.one.short}</strong><Icon name="down" /></button>}
+          <GuideButton small onClick={openGuide} />
           {!calculating && <a className="button plain how" href={architectureLink(page.id === "" ? "" : case_.domain.id)}><Icon name="book" /><span>How it works</span></a>}
-          <button type="button" className={calculating ? "button guide" : "button plain how"} onClick={startTour}><Icon name="help" /><span>Guide</span></button>
         </header>
         <main ref={main} id="main" tabIndex={-1}>
           {problem && <p className="warn" role="alert">{problem}</p>}
@@ -112,16 +118,17 @@ export function App() {
               : error ? <div className="page"><h1>The data did not load</h1><p className="warn">{error}</p><p><button type="button" className="button" onClick={refresh}>Try again</button></p></div>
               : !known ? <p className="page">Loading…</p>
               : page.id === "overview" ? <Overview {...known} /> : page.id === "inspect" ? <Dashboard key={`${place.one.id} ${place.phase}`} {...known} route={route} />
-              : page.id === "architecture" ? <Architecture key={route[1]} machines={known.machines} field={route[1]} /> : page.id === "proof" ? <Proof {...known} />
+              : page.id === "architecture" ? <Architecture key={route[1]} machines={known.machines} field={route[1]} one={last} /> : page.id === "proof" ? <Proof {...known} />
               : page.id === "own" ? <Own {...known} view={route[1]} onChange={refresh} /> : page.id === "report" ? <Report key={route.join("/")} {...known} route={route} />
-              : page.id === "savings" ? <Savings machines={known.machines} /> : <Start {...known} onChoose={() => setPop("greet")} onTour={startTour} onPick={setLast} />}
+              : page.id === "savings" ? <Savings machines={known.machines} /> : <Start {...known} now={picked} onChoose={() => setPop("change")} onPick={choose} />}
           </Suspense>
         </main>
       </div>
       <Toast />
-      {pop && <Welcome greet={pop === "greet"} now={case_.one.id} onPick={(id) => { location.hash = caseLink(id); setLast(id); }} onTour={startTour} onClose={close} />}
-      {tour > 0 && !calculating && known && <Tour key={`${tour} ${last}`} stops={tourOf(last, { warned: known.warnings.some((w) => w.machine === last), wide: innerWidth >= 760 })} last="Start inspecting" onEnd={endTour} />}
-      {tour > 0 && checks && <Tour key={tour} stops={checksStops(CASES.find((c) => c.id === checks.id)!.kind)} last="Start inspecting" onEnd={endTour} />}
+      {pop && <Welcome mode={pop} now={last} onPick={pick} onGuide={openGuide} onClose={close} />}
+      {tour && tour !== "checks" && !calculating && known && <Tour key={`${tour} ${last}`} stops={(tour === "guide" ? guideOf : detailsOf)(last, { warned: known.warnings.some((w) => w.machine === last), wide: innerWidth >= 760 })}
+        before={tour === "guide" ? BEFORE : 0} onMore={() => setTour("details")} onPlay={play} last="Start inspecting" onEnd={endTour} />}
+      {tour === "checks" && checks && <Tour stops={checksStops(CASES.find((c) => c.id === checks.id)!.kind)} last="Start inspecting" onEnd={endTour} />}
     </div>
   );
 }

@@ -12,11 +12,11 @@ import { LIVE } from "./machine/Machine";
 import { Fold } from "../../ui/Fold";
 import { Icon, Picture } from "../../ui/Icons";
 
-export function Architecture({ machines, field: id }: { machines: Machine[]; field?: string }) {
+export function Architecture({ machines, field: id, one }: { machines: Machine[]; field?: string; /** the picked problem */ one: string }) {
   const { value, error } = useLoad(() => source.architecture(), []);
   if (!value) return <div className="page"><h1>How it works</h1><p className={error ? "warn" : undefined}>{error ?? "Loading…"}</p></div>;
   const field = FIELDS.find((f) => f.id === id);
-  return field ? <FieldPage field={field} found={value} machines={machines} /> : <System found={value} />;
+  return field ? <FieldPage field={field} found={value} machines={machines} one={one} /> : <System found={value} />;
 }
 
 /** The drawings of a method. They come in their own file, so the page is there before them. */
@@ -61,7 +61,7 @@ function StepText({ step, found }: { step: Step; found: Found }) {
   </>;
 }
 
-function FieldPage({ field, found, machines }: { field: Field; found: Found; machines: Machine[] }) {
+function FieldPage({ field, found, machines, one }: { field: Field; found: Found; machines: Machine[]; one: string }) {
   const domain = DOMAINS.find((d) => d.id === field.id)!, say = (t: string) => fill(t, found.numbers);
   const own = domain.cases.flatMap((c) => { const m = machines.find((x) => x.name === c.id); return m?.method ? [{ ...m.method, id: c.id, short: c.short }] : []; });
   const Live = LIVE[field.id], data = field.data.flatMap((d) => [d.shape, d.labels, d.split]);
@@ -71,7 +71,7 @@ function FieldPage({ field, found, machines }: { field: Field; found: Found; mac
       <header className="page-head"><h1>{domain.name}</h1>{field.id === "more" && <span className="stamp bad">Method not ready</span>}</header>
       <p className="lead">{domain.question}</p>
       <p className="row">{domain.cases.map((c) => <a key={c.id} className="button plain" href={caseLink(c.id)}><Icon name="target" />{c.short}</a>)}</p>
-      {Live && <Live found={found} />}
+      {Live && <Live found={found} one={domain.cases.some((c) => c.id === one) ? one : undefined} />}
 
       <Fold icon="database" title="The data" sub={field.data.map((d) => d.name).join(", ")}>
         <p>{field.problem}</p>

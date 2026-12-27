@@ -179,8 +179,6 @@ th, td { padding: 0.4rem 1.1rem 0.4rem 0; border-bottom: 1px solid var(--rule); 
 .case:hover { border-color: var(--ink); }
 .button .icon { margin-right: 0.45rem; vertical-align: -0.28em; }
 .button.small { white-space: nowrap; padding: 0.25rem 0.7rem; font-size: 0.92rem; border-color: var(--rule); }
-.guide { background: var(--marker); color: var(--ink); border-color: var(--ink); white-space: nowrap; }
-.guide:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .round { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1.5px solid var(--rule); background: var(--white); padding: 0; flex: none; }
 .round:hover:not(:disabled) { border-color: var(--ink); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
@@ -236,7 +234,6 @@ th, td { padding: 0.4rem 1.1rem 0.4rem 0; border-bottom: 1px solid var(--rule); 
 @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.07); } }
 @keyframes drive { from { transform: translateX(-6px); } to { transform: translateX(8px); } }
 
-/* greeting */
 
 /* guide */
 [data-tour], .panel { scroll-margin-top: 82px; }

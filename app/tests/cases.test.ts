@@ -14,7 +14,7 @@ import { decode, example } from "../src/features/own/ownExample";
 import { tally } from "../src/features/nets/savedNets";
 import { rowsOf } from "../src/features/investigate/rows";
 import { causeOf, explain, labelOf } from "../src/features/investigate/words";
-import { checksStops, tourOf } from "../src/features/tour/stops";
+import { checksStops, detailsOf, guideOf } from "../src/features/tour/stops";
 import { FORECAST_NETS, netsOf, savedRain } from "../src/features/nets/savedNets";
 import { labelsOf, MOST, ROW, spread } from "../src/features/nets/labels";
 import { OWN_NAME, reportLink } from "../src/lib/time";
@@ -235,11 +235,19 @@ describe("trust", () => {
     expect(reportLink({ machine: "a b", from: 1, to: 2 })).toBe("#/report/a%20b/1-2");
   });
   it("points the tour only at pages that exist", () => {
-    const every = ["cloud server", "example iot", "heart easy"].flatMap((id) => [tourOf(id, { warned: true, wide: true }), tourOf(id, { warned: false, wide: false })]);
-    for (const stop of every.flat()) expect(stop.link).toMatch(/^#\/(inspect\/.+|architecture\/.+|proof|own)$/);
+    const every = ["cloud server", "example iot", "heart easy"].flatMap((id) => [true, false].flatMap((yes) => [guideOf(id, { warned: yes }), detailsOf(id, { warned: yes, wide: yes })]));
+    for (const stop of every.flat()) if (!stop.ask) expect(stop.link).toMatch(/^#\/(|inspect\/.+|architecture(\/.+)?|proof|own)$/);
     for (const stop of [...every.flat(), ...checksStops("storage"), ...checksStops("point")]) expect(stop.text.split(" ").length, stop.text).toBeLessThanOrEqual(14);
-    // A chapter is one stretch, so its button leads to its beginning.
-    for (const stops of every) { const names = stops.map((s) => s.chapter).filter((c, i, all) => c !== all[i - 1]); expect(new Set(names).size).toBe(names.length); }
+  });
+  it("asks what comes next only at the end", () => {
+    const stops = guideOf("heart easy", { warned: true });
+    expect(stops.map((s) => !!s.ask)).toEqual(stops.map((_, i) => i === stops.length - 1));
+  });
+  it("walks the dashboard from the picked problem to the nets, then shows a vote", () => {
+    const at = (id: string) => guideOf(id, { warned: true }).map((s) => s.at);
+    expect(at("storage cut")).toEqual([".map-grid", ".case", ".phases", ".finds", ".signal > .panel", ".signal .panel-foot", ".answer > section", ".nets", ".fields", ".votes-scene .stage", ""]);
+    const vote = (id: string) => guideOf(id, { warned: true }).find((s) => s.at === ".votes-scene .stage")!.link;
+    expect(["storage cut", "compressor 1", "new patient", "cloud server", "city taxis"].map(vote)).toEqual(["heart", "heart", "heart", "server", "taxi"].map((f) => `#/architecture/${f}`));
   });
   it("reads old Windows files and makes a stable example", () => {
     expect(decode(new Uint8Array([0x54, 0xfc]).buffer)).toBe("T\u00fc");

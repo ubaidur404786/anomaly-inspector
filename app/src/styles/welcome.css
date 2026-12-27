@@ -3,7 +3,7 @@
 .welcome::backdrop { background: rgba(20, 40, 60, 0.62); }
 .welcome-in { background: var(--white); border-radius: 16px; padding: clamp(1rem, 2.4vw, 1.7rem); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; animation: rise 0.35s ease-out; }
 @keyframes rise { from { opacity: 0; } }
-.welcome h1 { max-width: 24ch; padding-right: 2.5rem; }
+.welcome h1 { max-width: none; padding-right: 2.5rem; }
 .welcome h1:focus { outline: none; }
 .welcome .close { position: absolute; right: 1rem; top: 1rem; border-color: transparent; }
 .welcome .back { justify-self: start; background: none; border: 0; padding: 0; color: var(--pen); }
@@ -45,9 +45,6 @@
 
 .float { display: block; animation: float 4.5s ease-in-out infinite; }
 @keyframes float { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
-.welcome .ask { display: grid; gap: 0.8rem; justify-items: center; text-align: center; padding: 1rem 0; }
-.welcome .ask .float { width: 10rem; }
-.welcome .ask h1 { padding: 0; }
 
 /* the drawings: without movement every one of them stands in its last, complete state */
 .d-draw { stroke-dasharray: 1; animation: d-draw 4s ease-in-out infinite; }
@@ -81,5 +78,42 @@
   .set-score b { font-size: 1.45rem; }
 }
 @media (prefers-reduced-motion: reduce) { .set, .welcome-in, .float { animation: none; } }
-.case span, .set-name strong { white-space: nowrap; }
-.welcome .ask .row { justify-content: center; }
+.case span { white-space: nowrap; }
+
+/* the way into the guide: a heartbeat runs through the button, and a ring asks for a click */
+.guide-call { position: relative; display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.55rem 1.3rem 0.6rem 0.95rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--marker); color: var(--ink); font: inherit; text-align: left; line-height: 1.25; cursor: pointer; }
+.guide-call:hover { background: #fff; }
+.guide-call::after { content: ""; position: absolute; inset: -2px; border-radius: 12px; border: 2px solid var(--ink); pointer-events: none; animation: guide-ask 2.4s ease-out infinite; }
+.guide-call strong { font-size: 1.15rem; font-weight: 760; }
+.guide-call svg { width: 44px; height: 28px; flex: none; }
+.guide-call path { fill: none; stroke: rgb(20 40 60 / 0.22); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.guide-call path + path { stroke: var(--ink); stroke-dasharray: 1; animation: d-draw 2.4s ease-in-out infinite; }
+.guide-call.small { padding: 0.2rem 0.95rem 0.25rem 0.7rem; gap: 0.6rem; border-radius: 9px; line-height: 1.2; white-space: nowrap; }
+.guide-call.small::after { border-radius: 9px; }
+.guide-call.small strong { font-size: 1rem; }
+.guide-call.small svg { width: 34px; height: 22px; }
+@keyframes guide-ask { 45% { inset: -2px; opacity: 0.8; } 100% { inset: -13px; border-radius: 20px; opacity: 0; } }
+.shell .bar-top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.shell .bar-top > :first-child { justify-self: start; max-width: 100%; }
+.shell .bar-top > .how { justify-self: end; }
+.welcome-top { display: grid; justify-items: center; padding: 0.2rem 3rem 0.4rem; }
+.welcome-say { display: grid; gap: 0.3rem; }
+/* the first two steps of the guide: its card, an arrow, and the light around all cards */
+.welcome-guide { position: relative; justify-self: center; margin-bottom: 2.3rem; }
+.welcome-guide .tour-card { opacity: 1; width: min(30rem, 100%); box-shadow: 0 8px 28px rgb(8 20 34 / 0.28); }
+.welcome-guide h1 { padding: 0; font-size: 1.6rem; line-height: 1.15; }
+.welcome-guide > svg { position: absolute; left: 50%; bottom: -2.6rem; width: 34px; margin-left: -17px; animation: guide-tap 1.1s ease-in-out infinite alternate; }
+.welcome-guide > svg path { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.welcome-guide > svg path + path { stroke: var(--marker); stroke-width: 4.5; }
+.welcome ul.lit { border-radius: 14px; box-shadow: 0 0 0 7px var(--white), 0 0 0 10px var(--marker), 0 0 0 11.5px var(--ink), 0 0 34px 14px rgb(255 225 74 / 0.45); margin: 11px; }
+.welcome .lit details { display: none; }
+.sets .set-art { padding-block: 0.4rem 0.3rem; } .sets .set-art .float { width: 6.6rem; }
+@keyframes guide-tap { to { transform: translateY(6px); } }
+@media (max-width: 760px) {
+  .shell .bar-top { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .guide-call.small svg { display: none; }
+  .guide-call.small { padding: 0.4rem 0.8rem; }
+  .welcome-top { padding-inline: 0; margin-top: 2.6rem; }
+  .welcome-guide { margin-top: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .guide-call::after, .guide-call path + path, .welcome-guide > svg { animation: none; } }
