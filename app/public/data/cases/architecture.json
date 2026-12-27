@@ -1,0 +1,1364 @@
+{
+ "numbers": {
+  "tried": {
+   "text": "144",
+   "from": "results/warning_tune.csv"
+  },
+  "leak_hours": {
+   "text": "2.0",
+   "from": "results/warning_tune.csv"
+  },
+  "leak_false": {
+   "text": "4",
+   "from": "results/warning_tune.csv"
+  },
+  "leak_month": {
+   "text": "2.5",
+   "from": "results/warning_tune.csv"
+  },
+  "leak_luck": {
+   "text": "20%",
+   "from": "results/warning_tune.csv"
+  },
+  "rule_limit": {
+   "text": "44%",
+   "from": "config.yaml"
+  },
+  "rule_hours": {
+   "text": "1",
+   "from": "config.yaml"
+  },
+  "rule_usual": {
+   "text": "6%",
+   "from": "config.yaml"
+  },
+  "laptop_limit": {
+   "text": "80",
+   "from": "config.yaml"
+  },
+  "board_limit": {
+   "text": "50",
+   "from": "config.yaml"
+  },
+  "live_minutes": {
+   "text": "1",
+   "from": "config.yaml"
+  },
+  "metro_rows": {
+   "text": "1,516,948",
+   "from": "results/data_report.md"
+  },
+  "metro_sensors": {
+   "text": "15",
+   "from": "results/data_report.md"
+  },
+  "metro_learn": {
+   "text": "214,850",
+   "from": "results/data_report.md"
+  },
+  "metro_choose": {
+   "text": "429,182",
+   "from": "results/data_report.md"
+  },
+  "metro_locked": {
+   "text": "872,916",
+   "from": "results/data_report.md"
+  },
+  "metro_leaks": {
+   "text": "4",
+   "from": "results/data_report.md"
+  },
+  "final_leaks": {
+   "text": "3",
+   "from": "results/final_test.json"
+  },
+  "final_seen": {
+   "text": "3",
+   "from": "results/final_test.json"
+  },
+  "final_before": {
+   "text": "1",
+   "from": "results/final_test.json"
+  },
+  "final_early": {
+   "text": "1.5",
+   "from": "results/final_test.json"
+  },
+  "final_late": {
+   "text": "1.5",
+   "from": "results/final_test.json"
+  },
+  "final_false": {
+   "text": "4",
+   "from": "results/final_test.json"
+  },
+  "final_days": {
+   "text": "95",
+   "from": "results/final_test.json"
+  },
+  "final_month": {
+   "text": "1.3",
+   "from": "results/final_test.json"
+  },
+  "final_luck": {
+   "text": "0.2%",
+   "from": "results/final_test.json"
+  },
+  "temp_rows": {
+   "text": "22,683",
+   "from": "data/ready/machine.json"
+  },
+  "temp_minutes": {
+   "text": "5",
+   "from": "data/ready/machine.json"
+  },
+  "temp_from": {
+   "text": "2 December 2013",
+   "from": "data/ready/machine.json"
+  },
+  "temp_to": {
+   "text": "19 February 2014",
+   "from": "data/ready/machine.json"
+  },
+  "temp_problems": {
+   "text": "4",
+   "from": "data/ready/machine.json"
+  },
+  "temp_tested": {
+   "text": "2",
+   "from": "data/ready/machine.json"
+  },
+  "temp_learn": {
+   "text": "25%",
+   "from": "data/ready/machine.json"
+  },
+  "temp_limits": {
+   "text": "25%",
+   "from": "data/ready/machine.json"
+  },
+  "temp_trees": {
+   "text": "100",
+   "from": "data/ready/machine.json"
+  },
+  "cloud_rows": {
+   "text": "4,033",
+   "from": "data/ready/server.json"
+  },
+  "cloud_minutes": {
+   "text": "5",
+   "from": "data/ready/server.json"
+  },
+  "cloud_from": {
+   "text": "7 March 2014",
+   "from": "data/ready/server.json"
+  },
+  "cloud_to": {
+   "text": "21 March 2014",
+   "from": "data/ready/server.json"
+  },
+  "cloud_problems": {
+   "text": "3",
+   "from": "data/ready/server.json"
+  },
+  "cloud_tested": {
+   "text": "3",
+   "from": "data/ready/server.json"
+  },
+  "cloud_learn": {
+   "text": "25%",
+   "from": "data/ready/server.json"
+  },
+  "cloud_limits": {
+   "text": "25%",
+   "from": "data/ready/server.json"
+  },
+  "cloud_trees": {
+   "text": "100",
+   "from": "data/ready/server.json"
+  },
+  "taxi_rows": {
+   "text": "10,320",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_minutes": {
+   "text": "30",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_from": {
+   "text": "1 July 2014",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_to": {
+   "text": "31 January 2015",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_problems": {
+   "text": "5",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_tested": {
+   "text": "5",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_learn": {
+   "text": "40%",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_limits": {
+   "text": "15%",
+   "from": "data/ready/taxi.json"
+  },
+  "taxi_trees": {
+   "text": "100",
+   "from": "data/ready/taxi.json"
+  },
+  "votes": {
+   "text": "2",
+   "from": "config.yaml"
+  },
+  "human_model": {
+   "text": "0.85",
+   "from": "results/yes_no_human_labels.csv"
+  },
+  "human_simple": {
+   "text": "0.80",
+   "from": "results/yes_no_human_labels.csv"
+  },
+  "type_right": {
+   "text": "53%",
+   "from": "results/final_test.json"
+  },
+  "type_top": {
+   "text": "83%",
+   "from": "results/final_test.json"
+  },
+  "where_overlap": {
+   "text": "0.68",
+   "from": "results/where_scores.csv"
+  },
+  "where_simple": {
+   "text": "0.38",
+   "from": "results/where_scores.csv"
+  },
+  "features": {
+   "text": "51",
+   "from": "models/small.json"
+  },
+  "types": {
+   "text": "14",
+   "from": "models/small.json"
+  },
+  "depth": {
+   "text": "5",
+   "from": "models/small.json"
+  },
+  "trees": {
+   "text": "200",
+   "from": "models/small.json"
+  },
+  "type_trees": {
+   "text": "2,800",
+   "from": "models/small.json"
+  },
+  "yes_limit": {
+   "text": "0.98",
+   "from": "config.yaml"
+  },
+  "most_points": {
+   "text": "64",
+   "from": "config.yaml"
+  },
+  "window": {
+   "text": "64",
+   "from": "config.yaml"
+  },
+  "rats_train": {
+   "text": "9,076",
+   "from": "results/investigate_report.md"
+  },
+  "rats_val": {
+   "text": "1,604",
+   "from": "results/investigate_report.md"
+  },
+  "kpi_series": {
+   "text": "29",
+   "from": "results/investigate_report.md"
+  },
+  "compressor_wrong": {
+   "text": "30 to 97%",
+   "from": "results/investigate_report.md"
+  },
+  "rats_all": {
+   "text": "36,311",
+   "from": "results/data_report.md"
+  },
+  "rats_kept": {
+   "text": "22,141",
+   "from": "results/data_report.md"
+  },
+  "trees_when": {
+   "text": "0.96",
+   "from": "results/ready/storage.csv"
+  },
+  "trees_where": {
+   "text": "94%",
+   "from": "results/ready/storage.csv"
+  },
+  "storage_when": {
+   "text": "0.96",
+   "from": "results/ready/storage.csv"
+  },
+  "storage_where": {
+   "text": "97%",
+   "from": "results/ready/storage.csv"
+  },
+  "storage_known": {
+   "text": "0.71",
+   "from": "results/ready/storage.csv"
+  },
+  "storage_found": {
+   "text": "30",
+   "from": "results/ready/storage_alarms.csv"
+  },
+  "storage_failures": {
+   "text": "34",
+   "from": "results/ready/storage_alarms.csv"
+  },
+  "storage_false": {
+   "text": "0",
+   "from": "results/ready/storage_alarms.csv"
+  },
+  "storage_normal": {
+   "text": "18",
+   "from": "results/ready/storage_alarms.csv"
+  },
+  "storage_learned": {
+   "text": "171",
+   "from": "results/ready/storage_rules.json"
+  },
+  "storage_locked": {
+   "text": "44",
+   "from": "results/ready/storage_rules.json"
+  },
+  "storage_sensors": {
+   "text": "171",
+   "from": "data/ready/storage/1773767785.json"
+  },
+  "storage_rows": {
+   "text": "1,027",
+   "from": "data/ready/storage/1773767785.json"
+  },
+  "storage_shown": {
+   "text": "5",
+   "from": "config.yaml"
+  },
+  "seanet_low": {
+   "text": "0.65",
+   "from": "results/ready/new_people.csv"
+  },
+  "seanet_high": {
+   "text": "0.84",
+   "from": "results/ready/new_people.csv"
+  },
+  "seanet_same": {
+   "text": "0.72",
+   "from": "results/ready/new_people.csv"
+  },
+  "facts_same": {
+   "text": "0.76",
+   "from": "results/ready/new_people.csv"
+  },
+  "people_learn": {
+   "text": "17",
+   "from": "results/ready/people.csv"
+  },
+  "people_choose": {
+   "text": "6",
+   "from": "results/ready/people.csv"
+  },
+  "people_test": {
+   "text": "21",
+   "from": "results/ready/people.csv"
+  },
+  "heart_rate": {
+   "text": "360",
+   "from": "data/ready/heart_easy.json"
+  },
+  "heart_least": {
+   "text": "633",
+   "from": "data/ready/heart_*.json"
+  },
+  "heart_most": {
+   "text": "1,042",
+   "from": "data/ready/heart_*.json"
+  },
+  "forecast_leaks": {
+   "text": "28",
+   "from": "results/forecast_scores.csv"
+  },
+  "forecast_leaks_seen": {
+   "text": "0",
+   "from": "results/forecast_scores.csv"
+  },
+  "forecast_range": {
+   "text": "80%",
+   "from": "config.yaml"
+  },
+  "app_texts": {
+   "text": "187",
+   "from": "results/writer_app.csv"
+  },
+  "app_right": {
+   "text": "187",
+   "from": "results/writer_app.csv"
+  },
+  "size_dense": {
+   "text": "10,305",
+   "from": "results/ready/networks.csv"
+  },
+  "layers_dense": {
+   "text": "127 → 64 → 32 → 1",
+   "from": "results/ready/networks.csv"
+  },
+  "size_tcn": {
+   "text": "10,585",
+   "from": "results/ready/networks.csv"
+  },
+  "features_tcn": {
+   "text": "24",
+   "from": "results/ready/networks.csv"
+  },
+  "filters_tcn": {
+   "text": "3",
+   "from": "results/ready/networks.csv"
+  },
+  "size_beat_dense": {
+   "text": "38,312",
+   "from": "results/ready/networks.csv"
+  },
+  "layers_beat_dense": {
+   "text": "288 → 64 → 8 → 64 → 288",
+   "from": "results/ready/networks.csv"
+  },
+  "size_beat_cnn": {
+   "text": "15,353",
+   "from": "results/ready/networks.csv"
+  },
+  "features_beat_cnn": {
+   "text": "16",
+   "from": "results/ready/networks.csv"
+  },
+  "filters_beat_cnn": {
+   "text": "7",
+   "from": "results/ready/networks.csv"
+  },
+  "size_seanet": {
+   "text": "40,658",
+   "from": "results/ready/networks.csv"
+  },
+  "features_seanet": {
+   "text": "64",
+   "from": "results/ready/networks.csv"
+  },
+  "filters_seanet": {
+   "text": "5, 7, 11, 23",
+   "from": "results/ready/networks.csv"
+  },
+  "size_storage": {
+   "text": "16,180",
+   "from": "results/ready/networks.csv"
+  },
+  "features_storage": {
+   "text": "32",
+   "from": "results/ready/networks.csv"
+  },
+  "filters_storage": {
+   "text": "5, 11, 23",
+   "from": "results/ready/networks.csv"
+  },
+  "size_forecast": {
+   "text": "28 million",
+   "from": "the model files on this computer"
+  },
+  "size_writer": {
+   "text": "752 million",
+   "from": "the model files on this computer"
+  },
+  "size_learned": {
+   "text": "10 million",
+   "from": "the model files on this computer"
+  },
+  "fields_low": {
+   "text": "0.50",
+   "from": "results/domain_scores.csv"
+  },
+  "fields_high": {
+   "text": "0.66",
+   "from": "results/domain_scores.csv"
+  },
+  "fields_heart": {
+   "text": "0.54",
+   "from": "results/domain_scores.csv"
+  },
+  "own_series": {
+   "text": "14",
+   "from": "results/own_scores.csv"
+  },
+  "own_hours_found": {
+   "text": "80%",
+   "from": "results/own_scores.csv"
+  },
+  "own_hours_right": {
+   "text": "43%",
+   "from": "results/own_scores.csv"
+  },
+  "own_whole_found": {
+   "text": "41%",
+   "from": "results/own_scores.csv"
+  },
+  "own_whole_right": {
+   "text": "44%",
+   "from": "results/own_scores.csv"
+  }
+ },
+ "tables": {
+  "warning": {
+   "title": "Air leak of the compressor: when was it noticed?",
+   "head": [
+    "Method",
+    "Noticed, from the reported start",
+    "False alarms per month",
+    "Time under false alarm"
+   ],
+   "rows": [
+    [
+     "Working time only",
+     "2.0 h after",
+     "2.5",
+     "7%"
+    ],
+    [
+     "Simple statistics, all sensors",
+     "3.0 h after",
+     "2.5",
+     "4%"
+    ],
+    [
+     "Fixed limit for each sensor",
+     "4.8 h after",
+     "2.5",
+     "3%"
+    ],
+    [
+     "Isolation Forest",
+     "no setting was good enough",
+     "",
+     ""
+    ]
+   ],
+   "used": "Working time only",
+   "note": "Measured on the same two months on which the settings were chosen, with one failure. So these numbers are optimistic.",
+   "from": "results/warning_tune.csv"
+  },
+  "final": {
+   "title": "The final test: three later leaks, opened once",
+   "head": [
+    "Method",
+    "Leak 2",
+    "Leak 3",
+    "Leak 4",
+    "False alarms",
+    "False alarms per month",
+    "Time under false alarm"
+   ],
+   "rows": [
+    [
+     "Working time only",
+     "1.3 h after",
+     "1.5 h after",
+     "1.5 h before",
+     4,
+     "1.3",
+     "1%"
+    ],
+    [
+     "Simple statistics, all sensors",
+     "2.2 h after",
+     "2.2 h after",
+     "4.7 h before",
+     2,
+     "0.6",
+     "1%"
+    ],
+    [
+     "Fixed limit for each sensor",
+     "3.5 h after",
+     "4.0 h after",
+     "10.7 h before",
+     4,
+     "1.3",
+     "1%"
+    ]
+   ],
+   "used": "Working time only",
+   "note": "Times are from the reported start of the leak. The rule was fixed before the test and is not changed after it, also where another method did better.",
+   "from": "results/final_test.json"
+  },
+  "points": {
+   "title": "The five checks alone, on website data labelled by people",
+   "head": [
+    "Check",
+    "Easy",
+    "Daily rhythm",
+    "Noisy"
+   ],
+   "rows": [
+    [
+     "Usual range",
+     "0.76",
+     "0.78",
+     "0.83"
+    ],
+    [
+     "Look back",
+     "0.76",
+     "0.74",
+     "0.86"
+    ],
+    [
+     "Odd one out",
+     "0.76",
+     "0.76",
+     "0.89"
+    ],
+    [
+     "Simple network",
+     "0.76",
+     "0.80",
+     "0.87"
+    ],
+    [
+     "Pattern network",
+     "0.76",
+     "0.80",
+     "0.88"
+    ]
+   ],
+   "used": null,
+   "note": "F1 of three training runs: 1 means every problem found and no false alarm. This is other data than in the app, and it tests each check alone, not the rule that two must agree.",
+   "from": "results/ready/points.csv"
+  },
+  "yes_no": {
+   "title": "Problem, yes or no? Server data labelled by people",
+   "head": [
+    "Method",
+    "Balanced accuracy",
+    "Problems found",
+    "Normal called a problem"
+   ],
+   "rows": [
+    [
+     "Always says “problem”",
+     "0.50",
+     "100%",
+     "100%"
+    ],
+    [
+     "One simple limit",
+     "0.80",
+     "74%",
+     "13%"
+    ],
+    [
+     "XGBoost, usual limit",
+     "0.78",
+     "99%",
+     "44%"
+    ],
+    [
+     "XGBoost, strict limit",
+     "0.85",
+     "81%",
+     "11%"
+    ]
+   ],
+   "used": "XGBoost, strict limit",
+   "note": "Half of the series chose the limits, the other half gives these numbers. Balanced accuracy counts problems and normal signals the same: guessing gives 0.50, perfect is 1.",
+   "from": "results/yes_no_human_labels.csv"
+  },
+  "final_yes_no": {
+   "title": "The final test: problem, yes or no?",
+   "head": [
+    "Method",
+    "Balanced accuracy",
+    "Problems found",
+    "Normal called a problem"
+   ],
+   "rows": [
+    [
+     "Always says “problem”",
+     "0.50",
+     "100%",
+     "100%"
+    ],
+    [
+     "One simple limit",
+     "0.70",
+     "59%",
+     "19%"
+    ],
+    [
+     "Logistic regression",
+     "0.88",
+     "90%",
+     "13%"
+    ],
+    [
+     "XGBoost, usual limit",
+     "0.93",
+     "97%",
+     "11%"
+    ],
+    [
+     "XGBoost, strict limit",
+     "0.88",
+     "79%",
+     "3%"
+    ]
+   ],
+   "used": "XGBoost, strict limit",
+   "note": "879 signals of servers and machines from RATs40K, opened once. An AI wrote these labels, so the numbers are friendlier than those on labels made by people.",
+   "from": "results/final_test.json"
+  },
+  "type": {
+   "title": "Which of the types is it?",
+   "head": [
+    "Method",
+    "Right",
+    "In the first three",
+    "Macro F1"
+   ],
+   "rows": [
+    [
+     "Always the most common type",
+     "37%",
+     "60%",
+     "0.04"
+    ],
+    [
+     "XGBoost",
+     "53%",
+     "83%",
+     "0.35"
+    ]
+   ],
+   "used": "XGBoost",
+   "note": "Macro F1 counts every type the same, also the rare ones; 1 is perfect. Final test on RATs40K, servers and machines, opened once. An AI wrote these labels.",
+   "from": "results/final_test.json"
+  },
+  "where": {
+   "title": "Where exactly? Server data labelled by people",
+   "head": [
+    "Method",
+    "Highest moment is inside the problem",
+    "Overlap"
+   ],
+   "rows": [
+    [
+     "A random moment",
+     "14%",
+     ""
+    ],
+    [
+     "Robust z-score",
+     "87%",
+     "0.38"
+    ],
+    [
+     "Distance from the neighbours",
+     "95%",
+     "0.35"
+    ],
+    [
+     "Average of both",
+     "97%",
+     "0.44"
+    ],
+    [
+     "Isolation Forest",
+     "96%",
+     "0.68"
+    ]
+   ],
+   "used": "Isolation Forest",
+   "note": "Overlap 1 means that exactly the right stretch is marked. An earlier draw of the data gave 0.62.",
+   "from": "results/where_scores.csv"
+  },
+  "storage": {
+   "title": "When, and which part? Recordings that were opened once, at the end",
+   "head": [
+    "Method",
+    "When (VUS-PR)",
+    "Broken part comes first"
+   ],
+   "rows": [
+    [
+     "Guessing",
+     "0.14",
+     "8%"
+    ],
+    [
+     "KMeansAD, gaps filled",
+     "0.52",
+     "25%"
+    ],
+    [
+     "Autoencoder, the best known method",
+     "0.71",
+     "67%"
+    ],
+    [
+     "Our rules alone",
+     "0.77",
+     "97%"
+    ],
+    [
+     "Decision trees, same labels",
+     "0.96",
+     "94%"
+    ],
+    [
+     "Our network",
+     "0.96",
+     "97%"
+    ]
+   ],
+   "used": "Our network",
+   "note": "VUS-PR says how well the scores follow the real failure times; 1 is perfect. The race is not equal: our network learned from exact labels of other failures, the known methods did not.",
+   "from": "results/ready/storage.csv"
+  },
+  "storage_kinds": {
+   "title": "The same network for each kind of failure",
+   "head": [
+    "Kind",
+    "When (VUS-PR)",
+    "Broken part comes first"
+   ],
+   "rows": [
+    [
+     "Disk disconnected, 12 failures",
+     "1.00",
+     "100%"
+    ],
+    [
+     "Server cut off, 6 failures",
+     "0.98",
+     "100%"
+    ],
+    [
+     "Program stopped, 11 failures",
+     "0.99",
+     "91%"
+    ],
+    [
+     "Slow network, 5 failures",
+     "0.84",
+     "100%"
+    ]
+   ],
+   "used": null,
+   "note": "",
+   "from": "results/ready/storage_kinds.csv"
+  },
+  "beats": {
+   "title": "The five checks alone, for each person",
+   "head": [
+    "Check",
+    "Person 1: easy",
+    "Person 2: medium",
+    "Person 3: hard"
+   ],
+   "rows": [
+    [
+     "Usual range",
+     "1.00",
+     "1.00",
+     "0.88"
+    ],
+    [
+     "Look back",
+     "1.00",
+     "1.00",
+     "0.47"
+    ],
+    [
+     "Odd one out",
+     "0.90",
+     "0.99",
+     "0.29"
+    ],
+    [
+     "Simple network",
+     "1.00",
+     "1.00",
+     "0.51"
+    ],
+    [
+     "Pattern network",
+     "1.00",
+     "1.00",
+     "0.47"
+    ]
+   ],
+   "used": null,
+   "note": "F1 joins missed problems and false alarms in one number; 1 is perfect. Average of three training runs, on the last part of each recording. The app adds that two checks must agree.",
+   "from": "results/ready/beats.csv"
+  },
+  "people": {
+   "title": "People the network has never seen",
+   "head": [
+    "Method",
+    "F1",
+    "Pieces found",
+    "Alarms that were right",
+    "Marks the right beat",
+    "By luck"
+   ],
+   "rows": [
+    [
+     "SEA-Net",
+     "0.75",
+     "71%",
+     "80%",
+     "86%",
+     "33%"
+    ],
+    [
+     "Same network, all moments decide",
+     "0.57",
+     "49%",
+     "67%",
+     "62%",
+     "33%"
+    ]
+   ],
+   "used": "SEA-Net",
+   "note": "F1 joins missed problems and false alarms in one number; 1 is perfect. Average of three training runs.",
+   "from": "results/ready/new_people.csv"
+  },
+  "forecast compressor 1": {
+   "title": "Forecast: Compressor, working time (%)",
+   "head": [
+    "Method",
+    "Average mistake",
+    "Range held",
+    "Limit passed",
+    "Seen coming",
+    "False alarms"
+   ],
+   "rows": [
+    [
+     "Forecast model",
+     "6.54",
+     "78%",
+     "28",
+     "0",
+     "0"
+    ],
+    [
+     "Stays as it is now",
+     "8.50",
+     "77%",
+     "28",
+     "1",
+     "0"
+    ],
+    [
+     "Same as yesterday",
+     "11.75",
+     "72%",
+     "28",
+     "3",
+     "18"
+    ],
+    [
+     "Same as last week",
+     "13.89",
+     "72%",
+     "28",
+     "0",
+     "21"
+    ]
+   ],
+   "used": "Forecast model",
+   "note": "127 forecasts in the second half of the test. The first half chose the method.",
+   "from": "results/forecast_scores.csv"
+  },
+  "forecast machine temperature": {
+   "title": "Forecast: Machine temperature",
+   "head": [
+    "Method",
+    "Average mistake",
+    "Range held",
+    "Limit passed",
+    "Seen coming",
+    "False alarms"
+   ],
+   "rows": [
+    [
+     "Forecast model",
+     "7.53",
+     "74%",
+     "9",
+     "7",
+     "14"
+    ],
+    [
+     "Stays as it is now",
+     "8.03",
+     "78%",
+     "9",
+     "6",
+     "34"
+    ],
+    [
+     "Same as yesterday",
+     "11.21",
+     "75%",
+     "9",
+     "9",
+     "116"
+    ],
+    [
+     "Same as last week",
+     "16.76",
+     "62%",
+     "9",
+     "0",
+     "72"
+    ]
+   ],
+   "used": "Forecast model",
+   "note": "277 forecasts in the second half of the test. The first half chose the method.",
+   "from": "results/forecast_scores.csv"
+  },
+  "forecast cloud server": {
+   "title": "Forecast: Cloud server",
+   "head": [
+    "Method",
+    "Average mistake",
+    "Range held",
+    "Limit passed",
+    "Seen coming",
+    "False alarms"
+   ],
+   "rows": [
+    [
+     "Forecast model",
+     "0.87",
+     "81%",
+     "39",
+     "7",
+     "7"
+    ],
+    [
+     "Stays as it is now",
+     "1.31",
+     "78%",
+     "39",
+     "15",
+     "27"
+    ],
+    [
+     "Same as yesterday",
+     "1.25",
+     "83%",
+     "39",
+     "33",
+     "92"
+    ]
+   ],
+   "used": "Forecast model",
+   "note": "148 forecasts in the second half of the test. The first half chose the method.",
+   "from": "results/forecast_scores.csv"
+  },
+  "forecast city taxis": {
+   "title": "Forecast: Taxis, passengers",
+   "head": [
+    "Method",
+    "Average mistake",
+    "Range held",
+    "Limit passed",
+    "Seen coming",
+    "False alarms"
+   ],
+   "rows": [
+    [
+     "Forecast model",
+     "1,126",
+     "77%",
+     "165",
+     "124",
+     "22"
+    ],
+    [
+     "Stays as it is now",
+     "7,440",
+     "81%",
+     "165",
+     "85",
+     "85"
+    ],
+    [
+     "Same as yesterday",
+     "2,722",
+     "78%",
+     "165",
+     "145",
+     "144"
+    ],
+    [
+     "Same as last week",
+     "1,531",
+     "76%",
+     "165",
+     "129",
+     "64"
+    ]
+   ],
+   "used": "Forecast model",
+   "note": "698 forecasts in the second half of the test. The first half chose the method.",
+   "from": "results/forecast_scores.csv"
+  },
+  "forecast storage disk, downloads": {
+   "title": "Forecast: Storage, downloads",
+   "head": [
+    "Method",
+    "Average mistake",
+    "Range held",
+    "Limit passed",
+    "Seen coming",
+    "False alarms"
+   ],
+   "rows": [
+    [
+     "Forecast model",
+     "1.32",
+     "72%",
+     "68",
+     "52",
+     "7"
+    ],
+    [
+     "Stays as it is now",
+     "1.59",
+     "72%",
+     "68",
+     "52",
+     "8"
+    ]
+   ],
+   "used": "Forecast model",
+   "note": "155 forecasts in the second half of the test. The first half chose the method.",
+   "from": "results/forecast_scores.csv"
+  },
+  "forecast storage disk, answer time": {
+   "title": "Forecast: Storage, answer time",
+   "head": [
+    "Method",
+    "Average mistake",
+    "Range held",
+    "Limit passed",
+    "Seen coming",
+    "False alarms"
+   ],
+   "rows": [
+    [
+     "Forecast model",
+     "1.43",
+     "65%",
+     "97",
+     "51",
+     "3"
+    ],
+    [
+     "Stays as it is now",
+     "1.18",
+     "68%",
+     "97",
+     "51",
+     "5"
+    ]
+   ],
+   "used": "Stays as it is now",
+   "note": "171 forecasts in the second half of the test. The first half chose the method.",
+   "from": "results/forecast_scores.csv"
+  },
+  "writer": {
+   "title": "Is every number in the text right?",
+   "head": [
+    "Writer",
+    "Texts",
+    "Passed the check",
+    "Seconds for each text"
+   ],
+   "rows": [
+    [
+     "Fixed text",
+     "600",
+     "100%",
+     "0.0"
+    ],
+    [
+     "Our trained AI",
+     "600",
+     "100%",
+     "2.5"
+    ],
+    [
+     "The same AI, not trained",
+     "600",
+     "84%",
+     "0.9"
+    ]
+   ],
+   "used": "Fixed text",
+   "note": "Validation part. The AI is not better than the fixed text, so the fixed text comes first.",
+   "from": "results/writer_scores.csv"
+  },
+  "alone": {
+   "title": "Why the AI does not decide",
+   "head": [
+    "Method",
+    "Balanced accuracy",
+    "Problems found",
+    "Normal called a problem"
+   ],
+   "rows": [
+    [
+     "Small model (XGBoost)",
+     "0.93",
+     "93%",
+     "7%"
+    ],
+    [
+     "Language model alone",
+     "0.74",
+     "97%",
+     "48%"
+    ]
+   ],
+   "used": "Small model (XGBoost)",
+   "note": "The same signals for both. An AI wrote these labels, so both numbers are too friendly.",
+   "from": "results/qwen_alone_scores.csv"
+  },
+  "fields": {
+   "title": "The general model outside of servers",
+   "head": [
+    "Field",
+    "Balanced accuracy",
+    "One simple limit",
+    "Problems found",
+    "Normal called a problem",
+    "Normal signals tested"
+   ],
+   "rows": [
+    [
+     "Weather sensors",
+     "0.57",
+     "0.59",
+     "21%",
+     "6%",
+     "83"
+    ],
+    [
+     "Road traffic",
+     "0.53",
+     "0.53",
+     "7%",
+     "0%",
+     "3"
+    ],
+    [
+     "Exchange rates",
+     "0.66",
+     "0.66",
+     "32%",
+     "0%",
+     "5"
+    ],
+    [
+     "Connected devices",
+     "0.50",
+     "0.57",
+     "0%",
+     "0%",
+     "18"
+    ],
+    [
+     "Social media",
+     "0.51",
+     "0.51",
+     "22%",
+     "20%",
+     "10"
+    ],
+    [
+     "Machines",
+     "0.65",
+     "0.55",
+     "31%",
+     "0%",
+     "30"
+    ],
+    [
+     "Heartbeats",
+     "0.54",
+     "0.52",
+     "88%",
+     "79%",
+     "207"
+    ]
+   ],
+   "used": null,
+   "note": "Guessing gives 0.50. Validation part of RATs40K; an AI wrote these labels. Fields with few normal signals say little.",
+   "from": "results/domain_scores.csv"
+  },
+  "own": {
+   "title": "Your own file: which method?",
+   "head": [
+    "Method",
+    "Problems found",
+    "Warnings that were right",
+    "F1",
+    "False alarms per month"
+   ],
+   "rows": [
+    [
+     "Fixed limit, one usual value",
+     "67%",
+     "23%",
+     "0.28",
+     "47"
+    ],
+    [
+     "One usual value",
+     "41%",
+     "44%",
+     "0.35",
+     "0"
+    ],
+    [
+     "Usual value for each hour",
+     "80%",
+     "43%",
+     "0.43",
+     "19"
+    ]
+   ],
+   "used": "Usual value for each hour",
+   "note": "Website data labelled by people. Half of the series chose the settings, the other half gives these numbers. F1 joins missed problems and false alarms; 1 is perfect. Without dates, or with too few calm days, the app uses one usual value.",
+   "from": "results/own_scores.csv"
+  }
+ }
+}

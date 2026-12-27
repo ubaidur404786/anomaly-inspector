@@ -4,7 +4,7 @@
 
 [Open the live app](https://ubaidur404786.github.io/anomaly-inspector/)
 
-![The dashboard: a machine breakdown is marked, and data falls through five nets](docs/app/dashboard.jpg)
+![The dashboard: three months of a train compressor, with the warnings in yellow and the leak the operator reported below](docs/app/dashboard.jpg)
 
 ## Which problems it is for
 
@@ -17,19 +17,44 @@
 
 ## What you can do in the app
 
-- **Dashboard:** choose one of six real cases, go through the alerts and read why each one was raised. A short guide explains every part.
+- **Dashboard:** choose a field and one of 19 recorded cases: factory machines, servers, storage, heartbeats, city demand and short examples. One page has **Past** (search the recording), **Current** (a recording that plays like a sensor, always marked "Replay"), **Future** (a saved forecast beside a simple one) and, for most cases, **Checks** (change the checks and see the answer at once).
+- **All warnings:** 192 saved warnings with what, where, why, and the next step. Where we have the information, also a possible cause (a guess) and an estimated cost with example prices. Each has a report to print.
 - **Five nets:** real problems fall as red balls through one net for each check. Take a net away and see what is missed.
 - **Storage system:** pick one of eight recordings, look at the real readings and press "Check for anomalies". You see when it happened, which part broke, what it means, and if the answer was right.
-- **For your business:** find a problem like yours, check your own CSV file and estimate the value. The file never leaves your browser.
+- **My own data:** check your own CSV file. It never leaves your browser. In our test on 14 website recordings this method found 80% of the problems, and 43% of its warnings were right.
+- **Savings:** put in your own prices and see the formula. The prices at the start are invented examples.
 - **Challenge:** find the anomaly before the inspector does.
 - **Try to fool it:** draw on a real signal. The trained models answer in your browser.
-- **Can I trust it?** Repair the blamed part and see if the alarm stops. See the mistakes too.
+- **How it works:** a diagram from the sensor to the answer, and one page for each field with data, method, formulas, results and where it fails.
+- **Can I trust it?** All test results with their false alarms. Repair the blamed part and see if the alarm stops. See the mistakes too.
 
-![Choose a problem](docs/app/welcome.jpg)
+**Choose a field.** Every problem uses real data.
+
+![Six fields to choose from](docs/app/welcome.jpg)
+
+**Read the answer:** what, what to do, the cost with example prices, where and why.
+
+![The answer for a machine whose temperature fell](docs/app/answer.jpg)
+
+**Change the checks** and see at once what is caught and what is missed.
+
+![A machine breakdown is marked, and data falls through five nets](docs/app/checks.jpg)
+
+**Look ahead** with a saved forecast, and compare it with what really came.
+
+![A forecast for New York taxis that missed the peak of New Year's Eve](docs/app/future.jpg)
+
+**Find the broken part** in a storage system.
 
 ![The answer for a storage system with four broken disks](docs/app/storage.jpg)
 
-![Checking a file](docs/app/own-file.jpg)
+**Check your own file.** This one is an invented example.
+
+![Two warnings in an invented file](docs/app/own-file.jpg)
+
+**See where it works and where it fails.**
+
+![The test results of each field](docs/app/proof.jpg)
 
 ## How it works
 
@@ -42,6 +67,8 @@
 | 5 | TCN | 1D-CNN autoencoder |
 
 [SEA-Net](https://arxiv.org/abs/2610.17939) is the sixth method. It learns from yes/no labels for 5-second windows and still points to the moment.
+
+The website has no server. The warnings, forecasts and AI texts were made before on our computer and are saved files. The five checks, the storage network, "Try to fool it" and your own file are calculated in your browser. Connecting a live sensor needs the full local system (Downtime Inspector), which is a separate project.
 
 ## Results on test data
 
@@ -80,6 +107,16 @@ Average F1 of three training runs. F1 is 1 when every anomaly is found without a
 
 The race is not equal: our network learned from known failures, the other method did not. A full report overlooks about 1 in 8 failures. Details are in [senior/README.md](senior/README.md).
 
+**Train compressor** (MetroPT-3, three later air leaks, opened once, at the end)
+
+| Method | Leaks noticed | Before the reported start | False alarms per month |
+|---|---|---|---|
+| Working time in the last hour, one limit (used) | 3 of 3 | 1 of 3, by 1.5 hours | 1.3 |
+| Simple statistics, all sensors | 3 of 3 | 1 of 3, by 4.7 hours | 0.6 |
+| Fixed limit for each sensor | 3 of 3 | 1 of 3, by 10.7 hours | 1.3 |
+
+The rule was fixed before the test, so we did not switch afterwards. The other two leaks were noticed 1.3 and 1.5 hours after their reported start. It is one machine with few leaks.
+
 ### What we learned
 
 - **Simple methods are hard to beat.** For the hard heartbeats, the time since the last beat matters more than a neural network.
@@ -108,7 +145,7 @@ npm install
 npm run dev
 ```
 
-`npm test` checks that the browser gives the same scores as Python.
+`npm test` checks that the browser gives the same scores, charts and own-file answers as Python. The files in `app/public/data/cases/` come from Downtime Inspector (`python src/export_site.py`).
 
 New to the topic? Start with [notebooks/00_start_here.ipynb](notebooks/00_start_here.ipynb). Each method has a simple idea, a formula and a small calculation by hand.
 

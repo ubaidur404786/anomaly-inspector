@@ -1,5 +1,6 @@
 /** Small line icons, and one drawing for each real problem. All drawn here, so there is no image to load. */
 const PATHS = {
+  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
   board: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
   target: "M12 3v4M12 17v4M3 12h4M17 12h4M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z",
   pencil: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
@@ -56,6 +57,10 @@ export function Picture({ id }: { id: string }) {
         <rect className="p-soft" x="28" y="10" width="58" height="66" rx="4" /><rect className="p-ink" x="46" y="5" width="22" height="10" rx="2.500" />
         <path className="p-line" d="M36 28h42M36 60h42" /><path className="p-blue" d="M36 44h9l3-9 5 17 4-8h21" />
         <circle className="p-yellow look" cx="84" cy="56" r="14" /><circle className="p-line look" cx="84" cy="56" r="14" /><path className="p-line look" strokeWidth="4" d="M94 66l10 10" /><text className="look" x="84" y="62" textAnchor="middle">?</text></>}
+      {id === "more" && <>
+        <path className="p-line" d="M10 74h100" />
+        <rect className="p-soft" x="14" y="48" width="14" height="26" /><rect className="p-ink" x="33" y="36" width="14" height="38" /><rect className="p-soft" x="52" y="54" width="14" height="20" />
+        <circle className="p-yellow" cx="92" cy="24" r="11" /><path className="p-blue" d="M14 34l20-12 20 10 18-14" /><path className="p-line" d="M78 62h28M78 54h28" /></>}
     </svg>
   );
 }

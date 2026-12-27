@@ -1,0 +1,12 @@
+/* Parts that both style sheets need: the menu groups, the phases above the older pages, and the way back. */
+.side nav h2 { font-size: 0.86rem; font-weight: 650; color: var(--soft); padding: 0.9rem 0.7rem 0.1rem; }
+.phases { display: flex; flex-wrap: wrap; gap: 0.4rem; border-bottom: 2px solid var(--rule); }
+.phases a { padding: 0.5rem 1.1rem; color: var(--ink); text-decoration: none; font-weight: 650; border-bottom: 4px solid transparent; margin-bottom: -2px; }
+.phases a:hover { background: #e2e9ea; }
+.phases [aria-current] { border-color: var(--pen); }
+.above { max-width: 1320px; margin: 0 auto; padding: 1.2rem clamp(1rem, 4vw, 3rem) 0; display: grid; gap: 0.4rem; }
+.above + .page { padding-top: 1rem; }
+.above p { margin: 0; color: var(--soft); }
+.welcome .back { justify-self: start; background: none; border: 0; padding: 0; color: var(--pen); }
+@media (max-width: 760px) { .side nav h2 { display: none; } }
+@media print { .bar-top { display: none !important; } }

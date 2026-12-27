@@ -19,9 +19,9 @@ const MINUTE = 60000;
 export const long = (ms: number) => { const m = Math.max(1, Math.round(ms / MINUTE)), h = Math.floor(m / 60), r = m % 60; return [h ? `${h} hour${h > 1 ? "s" : ""}` : "", r ? `${r} minute${r > 1 ? "s" : ""}` : ""].filter(Boolean).join(" "); };
 const span = (a: number, b: number) => `${day(a)}, ${hour(a)} to ${hour(b)}`;
 
-export function Storage({ words }: { words: CaseWords }) {
+export function Storage({ words, first }: { words: CaseWords; /** the recording that is open first */ first?: string }) {
   const { data: samples, error } = useLoad(() => loadJson<Sample[]>("storage/index"), "storage");
-  const [id, setId] = useState<string | null>(null);
+  const [id, setId] = useState(first);
   const [results, setResults] = useState<Record<string, Float32Array>>({});
   const sample = samples?.find((s) => s.id === id) ?? samples?.[0];
   return (

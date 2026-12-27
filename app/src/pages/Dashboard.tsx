@@ -12,15 +12,14 @@ import { pathOf, Strip, type Line, type Scale } from "../parts/Strip";
 
 const DAY = 86400000, ROWS = 8;
 
-export function Dashboard({ id }: { id?: string }) {
+export function Dashboard({ id, pack, onPack }: { id: string; /** which person */ pack?: string; onPack: (pack: string) => void }) {
   const words = CASES.find((c) => c.id === id) ?? CASES[0];
-  const [chosen, setChosen] = useState<Record<string, string>>({});
-  const name = chosen[words.id] ?? words.pack;
+  const name = pack ?? words.pack;
   const { data, error } = useLoad(() => loadPack<any>(name), name);
   return (
     <div className="page board">
       <header className="board-head"><Picture id={words.id} /><div><h1>{words.question}</h1><p>{words.story}</p>
-        {words.group && <Choice label="Which person" options={words.group.map((g) => ({ value: g.pack, text: g.label }))} value={name} onChange={(v) => setChosen({ ...chosen, [words.id]: v })} />}</div></header>
+        {words.group && <Choice label="Which person" options={words.group.map((g) => ({ value: g.pack, text: g.label }))} value={name} onChange={onPack} />}</div></header>
       {data ? <Desk key={name} words={words} pack={data} bad={name === "patient_bad"} /> : <Waiting error={error} height={420} />}
       <p className="source">Data: {words.source}</p>
     </div>

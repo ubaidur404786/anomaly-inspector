@@ -67,6 +67,8 @@ export function How() {
           <li><a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a> (ODC-BY 1.0). Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng in Med and Biol, 2001. Goldberger et al. PhysioNet, 2000.</li>
           <li><a href="https://github.com/numenta/NAB">Numenta Anomaly Benchmark</a> (MIT licence): machine temperature, New York taxis and an Amazon cloud server.</li>
           <li><a href="https://github.com/scality/shad">SHAD</a> by Inria and Scality (<a href="data/storage/LICENSE.txt">AGPL-3.0</a>): eight recordings of a storage system. Stanzione et al. <a href="https://arxiv.org/abs/2610.01168">Detect, Explain, Interpret</a>, 2026. We moved the failure times about 11 minutes earlier, because the original labels start too late.</li>
+          <li><a href="https://archive.ics.uci.edu/dataset/791/metropt+3+dataset">MetroPT-3</a> (CC BY 4.0): the air compressor of a train in Porto. We show summarised readings and our own warnings.</li>
+          <li>RATs40K (Apache 2.0, as the public copy says): five short examples from other fields. Its labels were written by an AI, so they are not always right.</li>
           <li>AIOps KPI competition data: only our results are shown here, not the data itself.</li>
         </ul>
       </section>

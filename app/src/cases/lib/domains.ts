@@ -1,0 +1,47 @@
+/** The fields of work and the real problems inside them. Every text for choosing a problem is here. */
+export interface Case { id: string; short: string; question: string; /** the same data on the older, more detailed page */ checks: { id: string; pack?: string } | null; /** the method does not work for it yet */ weak?: boolean }
+export interface Domain { id: string; name: string; question: string; also: string; cases: Case[]; /** why there is no forecast */ noFuture?: string }
+
+/** `id` of a case is the name of its recording. */
+export const DOMAINS: Domain[] = [
+  { id: "machine", name: "Factory machines", question: "Is this machine about to break?", also: "Pumps, lifts, wind turbines, cooling rooms",
+    cases: [{ id: "compressor 1", checks: null, short: "Train compressor", question: "Is air leaking somewhere?" }, { id: "machine temperature", checks: { id: "machine" }, short: "Machine temperature", question: "Is this machine about to break?" }] },
+  { id: "server", name: "Servers and cloud", question: "When did the server start to fail?", also: "Payment systems, apps, networks, call centres",
+    cases: [{ id: "cloud server", checks: { id: "server" }, short: "Cloud server", question: "When did the server start to fail?" }] },
+  { id: "storage", name: "Storage systems", question: "Which part of the system broke?", also: "Production lines, wind farms, groups of equal machines", cases: [
+    { id: "storage disk", checks: { id: "storage", pack: "1773767785" }, short: "Disks go silent", question: "Which of twelve disks stopped?" }, { id: "storage cut", checks: { id: "storage", pack: "1774026232" }, short: "A server disappears", question: "Which server was cut off?" },
+    { id: "storage slow", checks: { id: "storage", pack: "1774292005" }, short: "Everything is slow", question: "Which server slows the others down?" }, { id: "storage program", checks: { id: "storage", pack: "1774844998" }, short: "A program stops", question: "Which server writes too little?" },
+    { id: "storage missed", checks: { id: "storage", pack: "1775270764" }, short: "A failure we missed", question: "What does our method not see?" }] },
+  { id: "heart", name: "Heartbeats", question: "Which heartbeats are different?", also: "Engine cycles, repeated production steps", noFuture: "The next heartbeat cannot be planned like a repair, and a forecast here could look like medical advice. So we make none.", cases: [
+    { id: "heart easy", checks: { id: "heart", pack: "heart_easy" }, short: "Person 1: easy", question: "Which beats have a strange shape?" }, { id: "heart medium", checks: { id: "heart", pack: "heart_medium" }, short: "Person 2: medium", question: "Which beats come too early?" },
+    { id: "heart hard", checks: { id: "heart", pack: "heart_hard" }, short: "Person 3: hard", question: "Which beats differ only a little?" }, { id: "new patient", checks: { id: "new-patient", pack: "patient_good" }, short: "A new person", question: "Something is wrong, but where?" },
+    { id: "new patient failed", checks: { id: "new-patient", pack: "patient_bad" }, short: "A person it fails on", question: "When should you not trust it?" }] },
+  { id: "taxi", name: "City and demand", question: "Which days were not normal days?", also: "Shop sales, website visits, electricity use, bookings", cases: [{ id: "city taxis", checks: { id: "taxi" }, short: "New York taxis", question: "Which days were not normal days?" }] },
+  { id: "more", name: "More fields", question: "Weather sensors, traffic, finance and others", also: "Short examples only, our method is not ready for them", noFuture: "These examples have at most 128 readings and no dates. That is too short to test a forecast.", cases: [
+    { id: "example weather", checks: null, short: "Weather sensor", question: "Is this reading possible?", weak: true }, { id: "example traffic", checks: null, short: "Road traffic", question: "Is this a normal hour?", weak: true },
+    { id: "example finance", checks: null, short: "Exchange rate", question: "Is this jump unusual?", weak: true }, { id: "example iot", checks: null, short: "Connected device", question: "Is this device used normally?", weak: true },
+    { id: "example social", checks: null, short: "Social media", question: "Is this attention normal?", weak: true }] },
+];
+export const FIRST = DOMAINS[0].cases[0].id;
+
+const OLD: Record<string, string> = { taxi: "city taxis", machine: "machine temperature", server: "cloud server", heart: "heart medium", "new-patient": "new patient", storage: "storage disk" };
+
+/** "Checks" is the page that calculates in the browser. Only some recordings have it. */
+export const PHASES = [{ id: "past", name: "Past" }, { id: "current", name: "Current" }, { id: "future", name: "Future" }, { id: "checks", name: "Checks" }] as const;
+export type Phase = (typeof PHASES)[number]["id"];
+
+export function findCase(id: string | undefined) {
+  for (const domain of DOMAINS) for (const one of domain.cases) if (one.id === id) return { domain, one };
+  return null;
+}
+/** What the address asks for: #/inspect/<case>/<phase>/<view>. Anything unknown becomes the first case and the past. */
+export function readPlace(route: string[]) {
+  let name = "";
+  try { name = decodeURIComponent(route[1] ?? ""); } catch { /* a broken address */ }
+  // Addresses from before the three phases, such as #/inspect/taxi, still work.
+  const old = OLD[name];
+  if (old) return { ...findCase(old)!, phase: "checks" as Phase };
+  return { ...(findCase(name) ?? findCase(FIRST)!), phase: PHASES.find((p) => p.id === route[2])?.id ?? "past" as Phase };
+}
+export const architectureLink = (field = "") => `#/architecture${field && `/${field}`}`;
+export const caseLink = (id: string, phase: Phase = "past") => `#/inspect/${encodeURIComponent(id)}/${phase}`;
